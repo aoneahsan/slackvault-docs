@@ -15,15 +15,15 @@
     "url": "git+https://github.com/aoneahsan/slackvault-docs.git"
   },
   "engines": {
-    "node": ">=26.13.1"
+    "node": ">=26.14.0"
   },
   "scripts": {
     "docusaurus": "docusaurus",
-    "start": "docusaurus start --port 5962 --host 0.0.0.0",
+    "start": "docusaurus start --port 5966 --host 127.0.0.1",
     "build": "NODE_OPTIONS=--no-experimental-webstorage docusaurus build",
     "swizzle": "docusaurus swizzle",
     "clear": "docusaurus clear",
-    "serve": "docusaurus serve --port 5963",
+    "serve": "docusaurus serve --port 5965 --host 127.0.0.1",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc --noEmit"
@@ -41,7 +41,7 @@
   "devDependencies": {
     "@docusaurus/module-type-aliases": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "typescript": "~7.0.2"
   },
@@ -57,5 +57,5 @@
       "last 5 safari version"
     ]
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }

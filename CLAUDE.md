@@ -1,8 +1,8 @@
 # SlackVault public docs
 
-**Last Updated:** 2026-10-21
+**Last Updated:** 2026-12-03
 
-<!-- fleet:node-26-13-1 v1 --> Node 26.13.1 LTS (.nvmrc), packages latest — 2026-11-16
+<!-- fleet:node-26-14-0 v1 --> Node 26.14.0 (.nvmrc), packages latest supported — 2026-12-03
 
 **Last context pass:** 2026-10-21. **Next routine context pass:** 2026-11-20. The workspace tracker at `01-code/docs/tracking/project-context-budget-tracker.json` is the fleet record. A new tree, hard cap breach, or proven stale instruction may justify an earlier review.
 
@@ -14,7 +14,7 @@ This separate public `aoneahsan/slackvault-docs` `main` repository contains the 
 
 ## Commands
 
-`yarn install --immutable && yarn typecheck && yarn build`; `yarn serve` previews the built site on port 5963. The 2026-10-21 immutable install, typecheck, Docusaurus build, and clean controlled Chrome desktop/mobile rendering passed after supported package and Pages action updates. Current docs content describes the legacy Firebase architecture; do not silently rewrite product claims for the later Supabase rebuild.
+`yarn install --immutable && yarn typecheck && yarn build`; `yarn serve` previews the built site on registered port 5965. On 2026-12-03, immutable install, typecheck, zero-warning Docusaurus build, production audit and controlled Chrome rendering of home, introduction and browser-extension guide at 1440/390 passed. Node 26.14 and Yarn 4.19 are current; upstream Docusaurus/Algolia peer metadata warnings are recorded in `docs/PACKAGES.md`. Current docs content describes the legacy Firebase architecture; do not silently rewrite product claims for the later Supabase rebuild.
 
 ## Stop-work Git gate
 
