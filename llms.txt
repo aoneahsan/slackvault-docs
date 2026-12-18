@@ -11,8 +11,10 @@
 
 ## Get SlackVault
 
-- [All apps](https://slackvault-docs.aoneahsan.com/apps): every released surface.
-- [SlackVault web app](https://slackvault.aoneahsan.com)
+- [All apps](https://slackvault-docs.aoneahsan.com/apps/): every released surface.
+- [SlackVault web app](https://slackvault.aoneahsan.com/)
+- [Pricing](https://slackvault.aoneahsan.com/pricing): free, one plan, machine-readable at https://slackvault.aoneahsan.com/pricing.md
+- [Download the extension](https://slackvault.aoneahsan.com/install)
 
 ## About
 
@@ -28,47 +30,53 @@ large language models.
 
 ## Getting Started
 
-- [Introduction](https://slackvault-docs.aoneahsan.com/intro): what SlackVault is, who it's for, and the four surfaces (website, extension, worker, Slack app).
-- [Installation](https://slackvault-docs.aoneahsan.com/getting-started/installation): prerequisites and the full setup path (Slack app, Firebase, extension, connect).
-- [Quick Start](https://slackvault-docs.aoneahsan.com/getting-started/quick-start): the 5-minute first backup.
+- [Introduction](https://slackvault-docs.aoneahsan.com/intro/): what SlackVault is, who it's for, and the four surfaces (website, extension, worker, Slack app).
+- [Installation](https://slackvault-docs.aoneahsan.com/getting-started/installation/): prerequisites and the full setup path (Slack app, Firebase, extension, connect).
+- [Quick Start](https://slackvault-docs.aoneahsan.com/getting-started/quick-start/): the 5-minute first backup.
 
 ## White-label & licensing
 
 A business can run SlackVault under its own name on its own domain; we host and update it. The web app is offered
 today. Prices are on https://slackvault.aoneahsan.com/white-label/pricing, read from our licensing service.
 
-- [White-label and licensing](https://slackvault-docs.aoneahsan.com/white-label): what a licence is, and a source buyout (which carries a 7% royalty on the gross revenue SlackVault earns, for as long as it earns). Licences are paid by Wise bank transfer.
-- [What a white-label licence delivers](https://slackvault-docs.aoneahsan.com/white-label/what-you-get): the web group, and why mobile and the extension are not offered yet.
-- [Setting up a white-label copy](https://slackvault-docs.aoneahsan.com/white-label/setup-timeline): domain, branding, Slack app registration, deploy.
-- [Updates and renewals](https://slackvault-docs.aoneahsan.com/white-label/updates-and-renewals): included months and renewals.
-- [Verify a SlackVault licence](https://slackvault-docs.aoneahsan.com/white-label/verify-a-licence): by key or domain; the licence file.
-- [White-label questions](https://slackvault-docs.aoneahsan.com/white-label/faq)
+- [White-label and licensing](https://slackvault-docs.aoneahsan.com/white-label/): what a licence is, and a source buyout (which carries a 7% royalty on the gross revenue SlackVault earns, for as long as it earns). Licences are paid by Wise bank transfer.
+- [What a white-label licence delivers](https://slackvault-docs.aoneahsan.com/white-label/what-you-get/): the web group, and why mobile and the extension are not offered yet.
+- [Setting up a white-label copy](https://slackvault-docs.aoneahsan.com/white-label/setup-timeline/): domain, branding, Slack app registration, deploy.
+- [Updates and renewals](https://slackvault-docs.aoneahsan.com/white-label/updates-and-renewals/): included months and renewals.
+- [Verify a SlackVault licence](https://slackvault-docs.aoneahsan.com/white-label/verify-a-licence/): by key or domain; the licence file.
+- [White-label questions](https://slackvault-docs.aoneahsan.com/white-label/faq/)
 
 ## Guides
 
-- [Create the Slack app](https://slackvault-docs.aoneahsan.com/guides/slack-app-setup): create from manifest, copy credentials, install to workspace.
-- [Configure Firebase](https://slackvault-docs.aoneahsan.com/guides/firebase-setup): create a project, enable Firestore, get the config, set security rules.
-- [Browser extension](https://slackvault-docs.aoneahsan.com/guides/browser-extension): install, configure, sync settings, keyboard shortcuts, troubleshooting.
-- [Syncing & the archive](https://slackvault-docs.aoneahsan.com/guides/syncing-and-archive): how syncs work, incremental sync, browsing channels, threads, files, users.
-- [Search & export](https://slackvault-docs.aoneahsan.com/guides/search-and-export): search filters; JSON / CSV / HTML / Markdown export formats.
+- [Create the Slack app](https://slackvault-docs.aoneahsan.com/guides/slack-app-setup/): create from manifest, copy credentials, install to workspace.
+- [Configure Firebase](https://slackvault-docs.aoneahsan.com/guides/firebase-setup/): create a project, enable Firestore, get the config, set security rules.
+- [Browser extension](https://slackvault-docs.aoneahsan.com/guides/browser-extension/): install, configure, sync settings, keyboard shortcuts, troubleshooting.
+- [Syncing & the archive](https://slackvault-docs.aoneahsan.com/guides/syncing-and-archive/): how syncs work, incremental sync, browsing channels, threads, files, users.
+- [Search & export](https://slackvault-docs.aoneahsan.com/guides/search-and-export/): search filters; JSON / CSV / HTML / Markdown export formats.
 
 ## Reference
 
-- [Feature catalog](https://slackvault-docs.aoneahsan.com/reference/features): every feature with a one-line description.
-- [Architecture](https://slackvault-docs.aoneahsan.com/reference/architecture): the four surfaces and how OAuth, sync, and storage flow between them.
-- [Slack OAuth scopes](https://slackvault-docs.aoneahsan.com/reference/slack-scopes): every requested scope and the data it grants (all read-only).
-- [Data model](https://slackvault-docs.aoneahsan.com/reference/data-model): Firestore collection layout and message/channel/user/file object shapes.
-- [Slack API & rate limits](https://slackvault-docs.aoneahsan.com/reference/api-and-rate-limits): endpoints used, Slack rate-limit tiers, sync-time estimates.
+- [Feature catalog](https://slackvault-docs.aoneahsan.com/reference/features/): every feature with a one-line description.
+- [Architecture](https://slackvault-docs.aoneahsan.com/reference/architecture/): the four surfaces and how OAuth, sync, and storage flow between them.
+- [Slack OAuth scopes](https://slackvault-docs.aoneahsan.com/reference/slack-scopes/): every requested scope and the data it grants (all read-only).
+- [Data model](https://slackvault-docs.aoneahsan.com/reference/data-model/): Firestore collection layout and message/channel/user/file object shapes.
+- [Slack API & rate limits](https://slackvault-docs.aoneahsan.com/reference/api-and-rate-limits/): endpoints used, Slack rate-limit tiers, sync-time estimates.
 
 ## FAQ
 
-- [Frequently asked questions](https://slackvault-docs.aoneahsan.com/faq): security & privacy, data storage, cost, features, and usage.
+- [Frequently asked questions](https://slackvault-docs.aoneahsan.com/faq/): security & privacy, data storage, cost, features, and usage.
 
 ## Moving to SlackVault
 
-- [All comparisons](https://slackvault-docs.aoneahsan.com/compare): guides for moving from Slack's own export, backup tools and other chat apps, with dated sources.
+- [All comparisons](https://slackvault-docs.aoneahsan.com/compare/): guides for moving from Slack's own export, backup tools and other chat apps, with dated sources.
 
 ## Notes
 
 - Zero-cost: Firebase free tier (1 GiB / 50K reads-per-day / 20K writes-per-day), Cloudflare Workers free tier, and client-side processing.
 - Privacy: Slack messages stay in user-controlled storage; file copies, when switched on, are at a public link on FilesHub; message content is never used for analytics; Slack scopes are read-only.
+
+## Discovery
+
+- [Sitemap](https://slackvault-docs.aoneahsan.com/sitemap/): every docs page, grouped by section.
+- [New and changed guides](https://slackvault-docs.aoneahsan.com/feed/): newest change first; RSS at https://slackvault-docs.aoneahsan.com/feed.xml
+- [More from Zaions](https://slackvault-docs.aoneahsan.com/ecosystem/): the other apps built by Ahsan Mahmood and the Zaions team.

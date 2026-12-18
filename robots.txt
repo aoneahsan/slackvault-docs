@@ -97,3 +97,4 @@ Allow: /
 # --- Sitemap discovery ------------------------------------------------------
 
 Sitemap: https://slackvault-docs.aoneahsan.com/sitemap.xml
+Sitemap: https://slackvault-docs.aoneahsan.com/feed.xml

@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkslackvault_docs=globalThis.webpackChunkslackvault_docs||[]).push([[8401],{5140(s,t,a){a.d(t,{A:()=>o});var c=a(7010),l=a(6409),n=a(4848);const e=c.A.a;const o={...c.A,a:function(s){const{href:t}=s;return t&&/^https?:\/\//i.test(t)?(0,n.jsx)("a",{...s,target:"_blank",rel:(0,l.dD)(t)}):(0,n.jsx)(e,{...s})}}}}]);
