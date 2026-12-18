@@ -11,9 +11,9 @@ keywords: [slack search, slack export json csv html markdown, search slack backu
 
 ## Full-text search
 
-SlackVault includes a built-in search that runs across **all** your backed-up messages, files, and
-channels. It's often faster than Slack's native search — especially for free-tier workspaces where
-Slack hides older history.
+SlackVault's search looks through the most recent messages you have synced, newest first, and returns up
+to 50 results per query. It is for finding the thread where something was decided. Older messages are
+still in your archive: open the channel and read back, or export it and search the file.
 
 You can narrow results with filters:
 

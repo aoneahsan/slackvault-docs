@@ -19,8 +19,8 @@ export interface Platform {
 }
 
 export const PLATFORMS: readonly Platform[] = [
-  {id: 'web', name: 'SlackVault web app', href: 'https://slackvault.aoneahsan.com', title: 'In your browser', text: 'Connect your Slack workspace, keep its history, and search it from the web app.', cta: 'Open SlackVault', primary: true, verified: '2026-11-20'},
-  {id: 'docs', name: 'Documentation', href: 'https://slackvault-docs.aoneahsan.com', title: 'These docs', text: 'Installation, a quick start, and how the archive works.', cta: 'Read the docs', verified: '2026-11-20'},
+  {id: 'web', name: 'SlackVault web app', href: 'https://slackvault.aoneahsan.com/', title: 'In your browser', text: 'Connect your Slack workspace, keep its history, and search it from the web app.', cta: 'Open SlackVault', primary: true, verified: '2026-11-20'},
+  {id: 'docs', name: 'Documentation', href: 'https://slackvault-docs.aoneahsan.com/', title: 'These docs', text: 'Installation, a quick start, and how the archive works.', cta: 'Read the docs', verified: '2026-11-20'},
 ];
 
 export const APPS_PAGE = {

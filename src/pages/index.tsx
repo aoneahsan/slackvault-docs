@@ -1,68 +1,42 @@
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
+import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 
+import { DOCS_HOME, DOCS_HOME_UPDATED } from '@site/src/data/home';
 import { OTHER_PLATFORMS } from '@site/src/data/platforms';
 import styles from './index.module.css';
 
-type Feature = {
-  title: string;
-  body: string;
-};
+/** The visible FAQ below, as FAQPage JSON-LD: built from the same list, so the two never differ. */
+const FAQ_JSON_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: DOCS_HOME.faq.map((entry) => ({
+    '@type': 'Question',
+    name: entry.question,
+    acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+  })),
+}).replace(/</g, '\\u003c');
 
-const FEATURES: Feature[] = [
-  {
-    title: 'Complete message backup',
-    body: 'Public channels, private channels, DMs, group DMs, threaded replies, and emoji reactions — captured and preserved from your workspace.',
-  },
-  {
-    title: 'Files & media storage',
-    body: 'Every shared file gets a record in your archive. File copies, when switched on, sit at a public, hard-to-guess link on our file storage, not in your own storage.',
-  },
-  {
-    title: 'Instant full-text search',
-    body: 'Search across every backed-up message, file, and channel, with filters by date, channel, and user — often faster than Slack’s own search.',
-  },
-  {
-    title: 'Export to JSON, CSV, HTML, Markdown',
-    body: 'Export a channel or your whole archive as structured JSON, tabular CSV, or readable HTML and Markdown conversation logs.',
-  },
-  {
-    title: 'Your data, your control',
-    body: 'Messages are stored in your own Firebase project, never on a SlackVault server. Delete them anytime.',
-  },
-  {
-    title: 'Zero ongoing cost',
-    body: 'Runs entirely on free tiers: Firebase free tier, a Cloudflare Worker for OAuth, and a browser extension that syncs locally.',
-  },
-];
+const UPDATED_LABEL = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
+  new Date(`${DOCS_HOME_UPDATED}T00:00:00Z`),
+);
 
 function HomepageHeader(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
   return (
     <header className={clsx('hero', styles.heroBanner)}>
       <div className="container">
-        <h1 className={styles.heroTitle}>{siteConfig.title}</h1>
-        <p className={styles.heroTagline}>{siteConfig.tagline}</p>
+        <h1 className={styles.heroTitle}>{DOCS_HOME.heading}</h1>
+        <p className={styles.heroTagline}>{DOCS_HOME.tagline}</p>
         <div className={styles.buttons}>
-          <Link
-            className="button button--primary button--lg"
-            to="/getting-started/quick-start"
-          >
-            Quick Start — 5 min
+          <Link className="button button--primary button--lg" to="/getting-started/quick-start">
+            Quick Start
           </Link>
-          <Link
-            className="button button--secondary button--lg"
-            to="/intro"
-          >
-            Read the docs
+          <Link className="button button--secondary button--lg" to="/intro">
+            Read the introduction
           </Link>
-          <Link
-            className="button button--outline button--lg"
-            href="https://slackvault.aoneahsan.com"
-          >
+          <Link className="button button--outline button--lg" href={DOCS_HOME.productLinks[0].to}>
             Open the app
           </Link>
         </div>
@@ -78,52 +52,81 @@ function HomepageHeader(): ReactNode {
   );
 }
 
-function HomepageFeatures(): ReactNode {
-  return (
-    <section className={styles.featuresWrap}>
-      <div className="container">
-        <div className="row">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="col col--4" style={{ marginBottom: '1.5rem' }}>
-              <div className={styles.featureCard}>
-                <h3 className={styles.featureTitle}>{f.title}</h3>
-                <p className={styles.featureBody}>{f.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function AuthorStrip(): ReactNode {
-  return (
-    <section className={styles.authorStrip}>
-      <div className="container">
-        <p>
-          Built and maintained by{' '}
-          <Link href="https://aoneahsan.com">Ahsan Mahmood</Link> —{' '}
-          <Link href="https://linkedin.com/in/aoneahsan">LinkedIn</Link> ·{' '}
-          <Link href="https://github.com/aoneahsan">GitHub</Link> ·{' '}
-          <Link href="https://www.npmjs.com/~aoneahsan">npm</Link>
-        </p>
-      </div>
-    </section>
-  );
-}
-
 export default function Home(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
   return (
-    <Layout
-      title={`${siteConfig.title} — Slack backup & archive`}
-      description="Documentation for SlackVault: connect a Slack workspace via OAuth, sync messages, channels, threads, and files to your own Firebase, then search and export your archive — at zero cost."
-    >
+    <Layout title={DOCS_HOME.title} description={DOCS_HOME.description}>
+      <Head>
+        <script type="application/ld+json">{FAQ_JSON_LD}</script>
+      </Head>
       <HomepageHeader />
       <main>
-        <HomepageFeatures />
-        <AuthorStrip />
+        <section className={styles.section}>
+          <div className={clsx('container', styles.intro)}>
+            {DOCS_HOME.intro.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={clsx('container', styles.intro)}>
+            <h2>{DOCS_HOME.startHeading}</h2>
+            <ol className={styles.steps}>
+              {DOCS_HOME.start.map((step) => (
+                <li key={step.to}>
+                  <div>
+                    <Link to={step.to}>{step.title}</Link>
+                    <p>{step.line}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className="container">
+            <h2>{DOCS_HOME.guidesHeading}</h2>
+            <ul className={styles.guides}>
+              {DOCS_HOME.guides.map((guide) => (
+                <li key={guide.to}>
+                  <Link to={guide.to}>{guide.title}</Link>
+                  <p>{guide.line}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={clsx('container', styles.intro, styles.faq)}>
+            <h2>{DOCS_HOME.faqHeading}</h2>
+            {DOCS_HOME.faq.map((entry) => (
+              <div key={entry.question}>
+                <h3>{entry.question}</h3>
+                <p>{entry.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={clsx('container', styles.intro)}>
+            <h2>{DOCS_HOME.productHeading}</h2>
+            <p>{DOCS_HOME.productBody}</p>
+            <div className={styles.productLinks}>
+              {DOCS_HOME.productLinks.map((item) => (
+                <Link key={item.to} className="button button--outline button--md" href={item.to}>
+                  {item.title}
+                </Link>
+              ))}
+            </div>
+            <p className={styles.updated}>
+              Built by <Link href="https://aoneahsan.com/">Ahsan Mahmood</Link> at Zaions. Last updated{' '}
+              <time dateTime={DOCS_HOME_UPDATED}>{UPDATED_LABEL}</time>.
+            </p>
+          </div>
+        </section>
       </main>
     </Layout>
   );

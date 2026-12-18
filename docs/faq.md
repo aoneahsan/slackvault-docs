@@ -119,8 +119,9 @@ Thread relationships are preserved.
 
 ### Can I search old messages?
 
-Yes. SlackVault includes built-in search across all backed-up messages — often faster than Slack's
-native search, especially for free-tier workspaces.
+Yes, within limits. Search covers the most recent messages you have synced, up to 50 results per query,
+and narrows by channel, person and date. Older messages stay readable channel by channel and in every
+export; search is for finding a recent thread, not for e-discovery across the whole archive.
 
 ### What export formats are available?
 

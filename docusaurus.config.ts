@@ -2,6 +2,74 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { OTHER_PLATFORMS } from './src/data/platforms';
+import sitePages from './plugins/site-pages';
+
+/** One URL form for this host (SA-P26): GitHub Pages with `trailingSlash: true`, so every address ends in a slash. */
+const SITE_URL = 'https://slackvault-docs.aoneahsan.com';
+const PRODUCT_URL = 'https://slackvault.aoneahsan.com';
+
+/**
+ * The publisher graph every page carries (fleet standard): the owner as one Person across every Zaions site (profiles
+ * from projects-finalization-record/ecosystem/owner-profile.json, 2026-11-27), Zaions, this docs site, and SlackVault
+ * with its real offer ($0, src/data/pricing.ts in the product repo). Never a canonical here: the theme emits one
+ * per page.
+ */
+const PUBLISHER_GRAPH = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://aoneahsan.com/#person',
+      name: 'Ahsan Mahmood',
+      alternateName: ['aoneahsan', 'a1ahsan'],
+      url: 'https://aoneahsan.com',
+      jobTitle: 'Founder and developer, Zaions',
+      worksFor: { '@id': 'https://zaions.com/#organization' },
+      sameAs: [
+        'https://aoneahsan.com',
+        'https://zaions.com',
+        'https://github.com/aoneahsan',
+        'https://www.linkedin.com/in/aoneahsan',
+        'https://www.npmjs.com/~aoneahsan',
+        'https://www.upwork.com/freelancers/aoneahsan',
+        'https://orcid.org/0009-0006-2311-8687',
+      ],
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://zaions.com/#organization',
+      name: 'Zaions',
+      url: 'https://zaions.com',
+      logo: 'https://zaions.com/assets/logos/zaions-mark.png',
+      founder: { '@id': 'https://aoneahsan.com/#person' },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'SlackVault Documentation',
+      url: `${SITE_URL}/`,
+      inLanguage: 'en',
+      description:
+        'Setup guides and reference for SlackVault: create the Slack app, connect your own Firebase project, load the extension, then sync, search and export.',
+      publisher: { '@id': 'https://zaions.com/#organization' },
+      about: { '@id': `${PRODUCT_URL}/#software` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${PRODUCT_URL}/#software`,
+      name: 'SlackVault',
+      url: `${PRODUCT_URL}/`,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web; Chrome, Edge or Brave (browser extension, loaded unpacked)',
+      image: `${SITE_URL}/img/social-card.png`,
+      description:
+        'Copies the Slack messages, threads and reactions your plan still returns into a Firebase project you own, through a read-only browser extension, then lets you search and export them.',
+      author: { '@id': 'https://aoneahsan.com/#person' },
+      publisher: { '@id': 'https://zaions.com/#organization' },
+      offers: { '@type': 'Offer', name: 'Forever Free', price: '0', priceCurrency: 'USD', url: `${PRODUCT_URL}/pricing` },
+    },
+  ],
+};
 
 // ---------------------------------------------------------------------------
 // SlackVault — Documentation site config
@@ -14,28 +82,23 @@ const config: Config = {
   tagline: 'Your team’s messages, kept in a database you own.',
   favicon: 'img/favicon.svg',
 
-  // Production URL — served from Firebase Hosting site `slackvault-docs`.
-  url: 'https://slackvault-docs.aoneahsan.com',
+  // Production URL: GitHub Pages `gh-pages`, custom domain in static/CNAME.
+  url: SITE_URL,
   baseUrl: '/',
 
   organizationName: 'aoneahsan',
   projectName: 'slackvault-docs',
 
   onBrokenLinks: 'throw',
+  // baseUrl is '/', so the "wrong baseUrl" banner never applies; it only put a third-party link in the home HTML.
+  baseUrlIssueBanner: false,
   onBrokenAnchors: 'warn',
 
-  // SEO + AI-citability head tags. JSON-LD (WebSite, SoftwareApplication,
-  // Organization) helps Google Rich Results, Perplexity, ChatGPT, and Claude
-  // extract structured entity data when citing this documentation.
+  // One sitemap and one feed alternate, the theme colour, and one JSON-LD publisher graph. No canonical here.
   headTags: [
     {
       tagName: 'link',
-      attributes: {
-        rel: 'alternate',
-        type: 'application/xml',
-        title: 'SlackVault Docs sitemap',
-        href: 'https://slackvault-docs.aoneahsan.com/sitemap.xml',
-      },
+      attributes: { rel: 'alternate', type: 'application/rss+xml', title: 'SlackVault Docs: new and changed guides', href: `${SITE_URL}/feed.xml` },
     },
     {
       tagName: 'meta',
@@ -52,70 +115,7 @@ const config: Config = {
     {
       tagName: 'script',
       attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'SlackVault Documentation',
-        url: 'https://slackvault-docs.aoneahsan.com',
-        description:
-          'Documentation for SlackVault, a zero-cost Slack backup and archive platform: connect a Slack workspace, sync messages/channels/files to your own Firebase, then search and export. Author: Ahsan Mahmood.',
-        inLanguage: 'en',
-        publisher: {
-          '@type': 'Person',
-          name: 'Ahsan Mahmood',
-          url: 'https://aoneahsan.com',
-          email: 'aoneahsan@gmail.com',
-          sameAs: [
-            'https://linkedin.com/in/aoneahsan',
-            'https://github.com/aoneahsan',
-            'https://www.npmjs.com/~aoneahsan',
-          ],
-        },
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'SlackVault',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web, Android, Chrome (browser extension)',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
-        url: 'https://slackvault.aoneahsan.com',
-        sameAs: 'https://slackvault-docs.aoneahsan.com',
-        author: {
-          '@type': 'Person',
-          name: 'Ahsan Mahmood',
-          url: 'https://aoneahsan.com',
-        },
-        description:
-          'Zero-cost Slack backup and archive platform. Connect a Slack workspace via OAuth, sync messages, channels, threads, file records, and users through a browser extension, and store them in your own Firebase free tier. Search and export your archive from the web app.',
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: { type: 'application/ld+json' },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'Ahsan Mahmood',
-        alternateName: 'aoneahsan',
-        url: 'https://aoneahsan.com',
-        email: 'aoneahsan@gmail.com',
-        sameAs: [
-          'https://linkedin.com/in/aoneahsan',
-          'https://github.com/aoneahsan',
-          'https://www.npmjs.com/~aoneahsan',
-          'https://aoneahsan.com',
-        ],
-        founder: { '@type': 'Person', name: 'Ahsan Mahmood' },
-      }),
+      innerHTML: JSON.stringify(PUBLISHER_GRAPH),
     },
   ],
 
@@ -124,11 +124,13 @@ const config: Config = {
     locales: ['en'],
   },
 
-  trailingSlash: false,
+  // GitHub Pages 301s `/x` to `/x/` and serves `x/index.html`; `false` would 404 every slashed link (SA-P26).
+  trailingSlash: true,
 
   markdown: {
     mermaid: true,
     hooks: {
+      onBrokenMarkdownLinks: 'throw',
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
@@ -150,6 +152,7 @@ const config: Config = {
             '**/__tests__/**',
             'MANUAL-TASKS.md',
             'PACKAGES.md',
+            'search-consoles/**',
           ],
           routeBasePath: '/',
           editUrl: 'https://github.com/aoneahsan/slackvault-docs/edit/main/',
@@ -162,16 +165,19 @@ const config: Config = {
           customCss: './src/css/custom.css',
         },
         sitemap: {
-          changefreq: 'weekly',
-          priority: 0.7,
+          // Google reads only lastmod: the day the page's words changed (front matter or git), never the build day.
+          changefreq: null,
+          priority: null,
           lastmod: 'date',
         },
       } satisfies Preset.Options,
     ],
   ],
 
+  plugins: [sitePages],
+
   themeConfig: {
-    image: 'img/social-card.svg',
+    image: 'img/social-card.png',
     metadata: [
       { name: 'yandex-verification', content: 'bfb02722189028cf' },
       { name: 'description', content: 'Documentation for SlackVault — a zero-cost Slack backup and archive platform. Connect Slack, sync to your own Firebase, then search and export. Maintained by Ahsan Mahmood.' },
@@ -250,6 +256,8 @@ const config: Config = {
           title: 'Documentation',
           items: [
             { label: 'Introduction', to: '/intro' },
+            { label: 'Sitemap', to: '/sitemap' },
+            { label: 'New and changed guides', to: '/feed' },
             { label: 'Installation', to: '/getting-started/installation' },
             { label: 'Quick Start', to: '/getting-started/quick-start' },
             { label: 'FAQ', to: '/faq' },
@@ -260,14 +268,17 @@ const config: Config = {
         {
           title: 'Product',
           items: [
-            { label: 'Features', href: 'https://slackvault.aoneahsan.com/features' },
-            { label: 'Install', href: 'https://slackvault.aoneahsan.com/install' },
+            { label: 'SlackVault web app', href: `${PRODUCT_URL}/` },
+            { label: 'Pricing', href: `${PRODUCT_URL}/pricing` },
+            { label: 'Download the extension', href: `${PRODUCT_URL}/install` },
+            { label: 'Features', href: `${PRODUCT_URL}/features` },
           ],
         },
         {
           title: 'Built by Ahsan Mahmood',
           items: [
-            { label: 'aoneahsan.com', href: 'https://aoneahsan.com' },
+            { label: 'aoneahsan.com', href: 'https://aoneahsan.com/' },
+            { label: 'More from Zaions', to: '/ecosystem' },
             { label: 'LinkedIn', href: 'https://linkedin.com/in/aoneahsan' },
             { label: 'GitHub', href: 'https://github.com/aoneahsan' },
             { label: 'npm packages', href: 'https://www.npmjs.com/~aoneahsan' },

@@ -1,0 +1,46 @@
+# Search-console fix log: slackvault-docs.aoneahsan.com
+
+Newest first. One section per issue. The daily audit retests from the Retest block and closes the issue once
+Search Console confirms it. Indexing itself is Google's to report; nothing here says "indexed".
+
+## slackvault-docs#1 + projects-finalization-record#2 (A, B): URL-level indexing, AEO and feed · 2026-12-18 · commit pending (main session)
+
+Status: built, deploy pending (main session)
+
+| Box | SA | What was wrong (evidence) | Root fix (file) | Contract test | Live proof |
+|---|---|---|---|---|---|
+| URL form | SA-P26 | `trailingSlash: false` on GitHub Pages; canonicals slashless, files `x.html` | `docusaurus.config.ts` `trailingSlash: true`; slashed URLs in `static/llms.txt`, `src/data/platforms.ts` | config check; canonical = `<route>/` and file is `<route>/index.html` | pending deploy |
+| 1 Home not indexed / (A) docs home | AI-05 | 255 visible words (live, 2026-12-18), a speed claim we cannot back | `src/data/home.ts` read by `src/pages/index.tsx`: 183-word intro, Start here (5), Popular guides (10), FAQ (5) + FAQPage, product/pricing/download links, last updated | `homeProblems` (500+ words, FAQ visible, links, date), `hiddenHomeProblems` | pending deploy |
+| 5 FAQ without FAQPage | AI-05 | `/faq/` had none | `plugins/site-pages.ts` `faqJsonLd` (built from `docs/faq.md` itself) | `faqProblems` (one question per visible `###`) | pending deploy |
+| FEED-1, FEED-2, FEED-3 | SA-P10 | No feed | `plugins/site-pages.ts` (`/feed.xml`, dated by each page's last change, newest first, 50 max), head alternate in `docusaurus.config.ts`, `static/robots.txt` Sitemap line; `/feed` and `/sitemap` pages | `feedProblems`, robots check | pending deploy |
+| (B) More from Zaions + /ecosystem | SA-P22 | Links to 2 of our hosts | `src/theme/Footer/index.tsx` wrapper with `src/components/ecosystem/EcosystemShowcase.tsx`; `src/pages/ecosystem.tsx`; `src/data/ecosystem.ts` + vendored `ecosystem.json` | `pageProblems` (8+ of our products on every page) | pending deploy |
+| (B) Footer: product home, /pricing, download | SA-P22 | Footer had Features and Install only | `docusaurus.config.ts` footer Product column | `homeProblems` links | pending deploy |
+| Publisher graph | SA-P20 | Three blocks; the Organization was named after a person; SVG social card | `docusaurus.config.ts` `PUBLISHER_GRAPH`; `static/img/social-card.png` | `pageProblems` | pending deploy |
+| Link law | SA-P24 | Markdown links to third parties were followed | `plugins/linkPolicy.ts`, `src/theme/MDXComponents.tsx` | `linkLawProblems` | pending deploy |
+| 404 | SA-P11 | `404.html` said `index, follow` with canonical `/404.html/` | `plugins/site-pages.ts` `asNotFoundPage` | 404 check | pending deploy |
+| Unverified claims | AI-07 | "often faster than Slack's own search" (home, FAQ, search guide); search covers 50 recent results | `docs/faq.md`, `docs/guides/search-and-export.md`, home rewrite | n/a | pending deploy |
+| 4 other pages | SA-P32 | thin links | each now linked from 40 pages (home sections, sidebar, footer) | n/a | pending deploy |
+
+Overruled by owner law: box 3 (noindex the white-label pages) → kept indexable and in the sitemap (owner decision
+2026-11-27, link law); they describe SlackVault's own licence, not a fleet template.
+
+### Pending
+
+| Box | Why not done | Who | Next action |
+|---|---|---|---|
+| 2 /compare pages | Rival facts last checked 2026-11-07, past the 30-day ceiling; needs sourced research | agent (main session) | `/comparison-hub` refresh |
+| FEED-4 | Live check after deploy | main session | `curl -sI …/feed.xml`, W3C validator |
+| Ecosystem detail pages | Need `ecosystem/angles.json` entries (record repo) | agent + record repo | add angles, then pages |
+| Build warning "Cannot infer the update date … not tracked by git" | The new pages are uncommitted; it clears once they are committed | main session | rebuild after commit, confirm zero warnings |
+| Deploy, live proof, IndexNow | main session | main session | publish `build/` to `gh-pages`, Retest, IndexNow |
+
+### Retest
+
+```
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://slackvault-docs.aoneahsan.com/intro   # 301 → /intro/
+curl -s https://slackvault-docs.aoneahsan.com/ | grep -o '<link[^>]*canonical[^>]*>'                 # …com/
+curl -s https://slackvault-docs.aoneahsan.com/faq/ | grep -c '"FAQPage"'                            # 1
+curl -sI https://slackvault-docs.aoneahsan.com/feed.xml | grep -i content-type
+curl -s https://slackvault-docs.aoneahsan.com/ | grep -c 'More from Zaions'
+yarn build    # ends with "seo-contract: build/ passes"
+```
