@@ -22,7 +22,7 @@ export const ECOSYSTEM_UPDATED: string = roster.vendored;
 const LINES: Readonly<Record<string, string>> = {
   achat: 'Chat with people you pick, found by username, invite link or QR code; anonymous rooms need no account.',
   callvault: 'Android call recording with a library you can play back, search, annotate and export.',
-  'capacitor-auth-manager': 'A Capacitor package: Google sign-in on web, Android and iOS from one call.',
+  'capacitor-auth-manager': 'A Capacitor package that keeps Firebase out of the sign-in path.',
   clearhire: 'Fifty-plus free career tools, a resume builder and a private tracker for job applications.',
   eatthis: 'Food suggestions by nutrient, mood or time of day, with a cheap pick and a note on when to ask a doctor.',
   empora: 'One WordPress plugin for WooCommerce modules, with a web dashboard for licences and store connections.',

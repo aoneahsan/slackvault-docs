@@ -3,6 +3,16 @@
 Newest first. One section per issue. The daily audit retests from the Retest block and closes the issue once
 Search Console confirms it. Indexing itself is Google's to report; nothing here says "indexed".
 
+## More from Zaions: lines from this site's own angle · 2026-12-18
+
+Status: live-verified 2026-12-18 (gh-pages, below).
+
+| Box | What was wrong (evidence) | Root fix | Check | Live proof |
+|---|---|---|---|---|
+| projects-finalization-record#2 (B), ecosystem law: each host describes each product from its own angle | A cross-host audit of the "More from Zaions" lines (11 hosts, 263 lines) found 171 near-paraphrase pairs: five marketing sites summarised the same roster facts in nearly the same words | `src/data/ecosystem.ts`: the Capacitor Auth Manager line rewritten | every line compared with every other host's line for the same product (sequence ratio under 0.7, different first four words); 0 pairs left across the 11 hosts | live page matches the build; IndexNow sent |
+
+Owner wording behind it: *"instead of repeating one same text … we write it from scratch in a different angle"* (rules-detail/ecosystem-showcase.md).
+
 ## slackvault-docs#1 + projects-finalization-record#2 (A, B): URL-level indexing, AEO and feed · 2026-12-18 · commit `1ee2fc5` · GitHub Pages `gh-pages` `250b0e9`
 
 Status: **live-verified, google-pending**
