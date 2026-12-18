@@ -35,12 +35,12 @@ rendering; it does not test the product's authenticated Slack flows.
 | `src/css/custom.css` | SlackVault brand palette (Slack aubergine). |
 | `src/pages/index.tsx` | Landing page. |
 | `static/` | `robots.txt`, `llms.txt`, `humans.txt`, `.well-known/security.txt`, images. |
-| `.github/workflows/deploy-pages.yml` / `static/CNAME` | GitHub Pages build and custom domain. |
+| `static/CNAME` | GitHub Pages custom domain (served from the `gh-pages` branch). |
 
 ## Deploy
 
-See [`DEPLOY.md`](./DEPLOY.md). A push to `main` builds and deploys the static site to GitHub
-Pages at `slackvault-docs.aoneahsan.com`.
+See [`DEPLOY.md`](./DEPLOY.md): build locally, then publish `build/` to the `gh-pages` branch, served at
+`slackvault-docs.aoneahsan.com`. GitHub Actions are off in this repository.
 
 ## Content rule
 

@@ -3,9 +3,11 @@
 Newest first. One section per issue. The daily audit retests from the Retest block and closes the issue once
 Search Console confirms it. Indexing itself is Google's to report; nothing here says "indexed".
 
-## slackvault-docs#1 + projects-finalization-record#2 (A, B): URL-level indexing, AEO and feed · 2026-12-18 · commit pending (main session)
+## slackvault-docs#1 + projects-finalization-record#2 (A, B): URL-level indexing, AEO and feed · 2026-12-18 · commit `1ee2fc5` · GitHub Pages `gh-pages` `250b0e9`
 
-Status: built, deploy pending (main session)
+Status: **live-verified, google-pending**
+
+Live proof 2026-12-18 (main session): `/`, `/intro/`, `/faq/`, `/ecosystem/`, `/sitemap/`, `/feed/`, `/feed.xml`, `/sitemap.xml`, `/llms.txt` are 200 and byte-identical to `build/`; `/intro` 301s to `/intro/`; an unknown path is 404. Rendered locally at 1440 and 390. IndexNow 200 for `/`, `/faq/`, `/ecosystem/`, `/feed/`, `/sitemap/`. FEED-4 (live feed check) done.
 
 | Box | SA | What was wrong (evidence) | Root fix (file) | Contract test | Live proof |
 |---|---|---|---|---|---|
