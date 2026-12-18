@@ -3,6 +3,7 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { OTHER_PLATFORMS } from './src/data/platforms';
 import sitePages from './plugins/site-pages';
+import localPaths from './plugins/local-paths';
 
 /** One URL form for this host (SA-P26): GitHub Pages with `trailingSlash: true`, so every address ends in a slash. */
 const SITE_URL = 'https://slackvault-docs.aoneahsan.com';
@@ -174,7 +175,7 @@ const config: Config = {
     ],
   ],
 
-  plugins: [sitePages],
+  plugins: [sitePages, localPaths],
 
   themeConfig: {
     image: 'img/social-card.png',
