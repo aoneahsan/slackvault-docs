@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from '@docusaurus/Link';
-import { CURRENT_PRODUCT_ID, ECOSYSTEM_PRODUCTS, type EcosystemProduct } from '@site/src/data/ecosystem';
+import { CURRENT_PRODUCT_ID, ECOSYSTEM_BAND, type EcosystemProduct } from '@site/src/data/ecosystem';
 import { relFor } from '@site/plugins/linkPolicy';
 import styles from './styles.module.css';
 
 /** Seconds per slide, fixed across every Zaions product. */
 const SLIDE_MS = 10_000;
-const PRODUCTS = ECOSYSTEM_PRODUCTS.filter((product) => product.id !== CURRENT_PRODUCT_ID);
+const PRODUCTS = ECOSYSTEM_BAND.filter((product) => product.id !== CURRENT_PRODUCT_ID);
 
 /** One product, with do-follow links to its site and its docs (our own products pass credit). */
 export function EcosystemCard({ product }: { product: EcosystemProduct }): ReactNode {
@@ -16,9 +16,9 @@ export function EcosystemCard({ product }: { product: EcosystemProduct }): React
       <h3>{product.name}</h3>
       <p>{product.line}</p>
       <div className={styles.actions}>
-        <a href={product.liveUrl} target="_blank" rel={relFor(product.liveUrl)}>Visit {product.name}</a>
+        <a href={product.liveUrl} target="_blank" rel={relFor(product.liveUrl)}>Visit {product.visitName}</a>
         {product.docsUrl ? (
-          <a href={product.docsUrl} target="_blank" rel={relFor(product.docsUrl)}>{product.name} docs</a>
+          <a href={product.docsUrl} target="_blank" rel={relFor(product.docsUrl)}>{product.visitName} docs</a>
         ) : null}
       </div>
     </article>

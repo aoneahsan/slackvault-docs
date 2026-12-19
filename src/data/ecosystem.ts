@@ -9,6 +9,7 @@ import roster from './ecosystem.json';
 export interface EcosystemProduct {
   readonly id: string;
   readonly name: string;
+  readonly visitName: string;
   readonly liveUrl: string;
   readonly docsUrl: string | null;
   readonly line: string;
@@ -20,6 +21,7 @@ export const ECOSYSTEM_SOURCE_COMMIT: string = roster.sourceCommit;
 export const ECOSYSTEM_UPDATED: string = roster.vendored;
 
 const LINES: Readonly<Record<string, string>> = {
+  'aoneahsan-portfolio': 'The developer who wrote SlackVault: 29 live products, 25 npm packages and nine services for hire.',
   achat: 'Chat with people you pick, found by username, invite link or QR code; anonymous rooms need no account.',
   callvault: 'Android call recording with a library you can play back, search, annotate and export.',
   'capacitor-auth-manager': 'A Capacitor package that keeps Firebase out of the sign-in path.',
@@ -51,8 +53,12 @@ export const ECOSYSTEM_PRODUCTS: readonly EcosystemProduct[] = roster.products
   .map((product) => ({
     id: product.id,
     name: product.name,
+    visitName: (product as { visitName?: string }).visitName ?? product.name,
     liveUrl: product.liveUrl,
     docsUrl: product.docsUrl ?? null,
     line: LINES[product.id] ?? '',
     logo: `/img/ecosystem/${product.id}.svg`,
   }));
+
+/** The main products in the band above the footer, in the owner's order (2026-12-19). */
+export const ECOSYSTEM_BAND: readonly EcosystemProduct[] = ECOSYSTEM_PRODUCTS.filter((product) => roster.main.includes(product.id));

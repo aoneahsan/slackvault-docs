@@ -21,6 +21,8 @@ import { isOwnedDestination } from './linkPolicy.ts';
 const SITE_URL = 'https://slackvault-docs.aoneahsan.com';
 const PRODUCT_URL = 'https://slackvault.aoneahsan.com';
 const NOT_PAGES = new Set(['404.html']);
+/** SlackVault's page on the builder's portfolio, linked do-follow from the footer of every page. */
+const PROJECT_PAGE_URL = 'https://aoneahsan.com/projects/com.aoneahsan.slackvault';
 const HOME_MIN_WORDS = 500;
 
 function htmlFiles(dir: string, base = dir): string[] {
@@ -103,6 +105,8 @@ export function pageProblems(html: string, file: string): { problems: string[]; 
     );
     if (!html.includes('More from Zaions') || hosts.size < 8) problems.push(`${file}: More from Zaions links ${hosts.size} of our other products (needs 8)`);
   }
+  // Search-audit "raise indexing odds", part 3: every page links the aoneahsan.com project page.
+  if (!html.includes(`href="${PROJECT_PAGE_URL}"`) && !html.includes(`href=${PROJECT_PAGE_URL}`)) problems.push(`${file}: no link to the SlackVault project page`);
   problems.push(...linkLawProblems(html, file));
   return { problems, canonical };
 }

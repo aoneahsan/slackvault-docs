@@ -1,63 +1,14 @@
 {
   "source": "projects-finalization-record/ecosystem/products.json",
-  "sourceCommit": "355b5f1",
-  "vendored": "2026-12-18",
+  "sourceCommit": "18807c9",
+  "vendored": "2026-12-19",
   "products": [
     {
-      "id": "achat",
-      "name": "AchatAI",
+      "id": "rentparty",
+      "name": "RentParty",
       "category": "web-app",
-      "liveUrl": "https://achat.aoneahsan.com",
-      "docsUrl": "https://achat-docs.aoneahsan.com"
-    },
-    {
-      "id": "callvault",
-      "name": "CallVault",
-      "category": "mobile-app",
-      "liveUrl": "https://callvault.aoneahsan.com",
-      "docsUrl": "https://callvault-docs.aoneahsan.com"
-    },
-    {
-      "id": "capacitor-auth-manager",
-      "name": "Capacitor Auth Manager",
-      "category": "package",
-      "liveUrl": "https://www.npmjs.com/package/capacitor-auth-manager",
-      "docsUrl": "https://capacitor-auth-manager-docs.aoneahsan.com"
-    },
-    {
-      "id": "clearhire",
-      "name": "ClearHire",
-      "category": "web-app",
-      "liveUrl": "https://clearhire.aoneahsan.com",
-      "docsUrl": "https://clearhire-docs.aoneahsan.com"
-    },
-    {
-      "id": "eatthis",
-      "name": "Eat This",
-      "category": "mobile-app",
-      "liveUrl": "https://eatthis.aoneahsan.com/",
-      "docsUrl": "https://eatthis-docs.aoneahsan.com/"
-    },
-    {
-      "id": "empora",
-      "name": "Empora",
-      "category": "wordpress-plugin-saas",
-      "liveUrl": "https://empora.aoneahsan.com",
-      "docsUrl": "https://empora-docs.aoneahsan.com"
-    },
-    {
-      "id": "habitforge",
-      "name": "HabitForge",
-      "category": "web-app",
-      "liveUrl": "https://habitforge.aoneahsan.com",
-      "docsUrl": "https://habitforge-docs.aoneahsan.com"
-    },
-    {
-      "id": "labflow",
-      "name": "LabFlow",
-      "category": "web-app",
-      "liveUrl": "https://labflow.aoneahsan.com",
-      "docsUrl": "https://labflow-docs.aoneahsan.com"
+      "liveUrl": "https://rentparty.aoneahsan.com",
+      "docsUrl": "https://rentparty-docs.aoneahsan.com"
     },
     {
       "id": "lifewell",
@@ -67,25 +18,61 @@
       "docsUrl": "https://lifewell-docs.aoneahsan.com"
     },
     {
-      "id": "linux-cleanup",
-      "name": "linux-cleanup",
-      "category": "desktop-app-cli",
-      "liveUrl": "https://linux-cleanup.aoneahsan.com/",
-      "docsUrl": "https://linux-cleanup-docs.aoneahsan.com/"
-    },
-    {
-      "id": "macleanup",
-      "name": "macleanup",
-      "category": "desktop-app-cli",
-      "liveUrl": "https://github.com/aoneahsan/macleanup",
-      "docsUrl": null
-    },
-    {
       "id": "native-update",
       "name": "Native Update",
       "category": "saas-package",
       "liveUrl": "https://nativeupdate.aoneahsan.com",
       "docsUrl": "https://nativeupdate-docs.aoneahsan.com"
+    },
+    {
+      "id": "aoneahsan-portfolio",
+      "name": "Ahsan Mahmood",
+      "category": "portfolio",
+      "liveUrl": "https://aoneahsan.com",
+      "docsUrl": "https://docs.aoneahsan.com",
+      "visitName": "aoneahsan.com"
+    },
+    {
+      "id": "labflow",
+      "name": "LabFlow",
+      "category": "web-app",
+      "liveUrl": "https://labflow.aoneahsan.com",
+      "docsUrl": "https://labflow-docs.aoneahsan.com"
+    },
+    {
+      "id": "video-controls-plus",
+      "name": "Video Controls Plus",
+      "category": "browser-extension",
+      "liveUrl": "https://vcpeai.aoneahsan.com",
+      "docsUrl": "https://vcpeai-docs.aoneahsan.com"
+    },
+    {
+      "id": "ztools",
+      "name": "ZTools",
+      "category": "web-app",
+      "liveUrl": "https://ztools.zaions.com",
+      "docsUrl": "https://ztools-docs.zaions.com"
+    },
+    {
+      "id": "windowsweep",
+      "name": "windowsweep",
+      "category": "desktop-app-cli",
+      "liveUrl": "https://windowsweep.aoneahsan.com",
+      "docsUrl": null
+    },
+    {
+      "id": "achat",
+      "name": "AchatAI",
+      "category": "web-app",
+      "liveUrl": "https://achat.aoneahsan.com",
+      "docsUrl": "https://achat-docs.aoneahsan.com"
+    },
+    {
+      "id": "clearhire",
+      "name": "ClearHire",
+      "category": "web-app",
+      "liveUrl": "https://clearhire.aoneahsan.com",
+      "docsUrl": "https://clearhire-docs.aoneahsan.com"
     },
     {
       "id": "netcage",
@@ -95,6 +82,34 @@
       "docsUrl": "https://netcage-docs.aoneahsan.com"
     },
     {
+      "id": "habitforge",
+      "name": "HabitForge",
+      "category": "web-app",
+      "liveUrl": "https://habitforge.aoneahsan.com",
+      "docsUrl": "https://habitforge-docs.aoneahsan.com"
+    },
+    {
+      "id": "empora",
+      "name": "Empora",
+      "category": "wordpress-plugin-saas",
+      "liveUrl": "https://empora.aoneahsan.com",
+      "docsUrl": "https://empora-docs.aoneahsan.com"
+    },
+    {
+      "id": "trizlink",
+      "name": "Trizlink",
+      "category": "web-app",
+      "liveUrl": "https://trizlink.com",
+      "docsUrl": "https://docs.trizlink.com"
+    },
+    {
+      "id": "callvault",
+      "name": "CallVault",
+      "category": "mobile-app",
+      "liveUrl": "https://callvault.aoneahsan.com",
+      "docsUrl": "https://callvault-docs.aoneahsan.com"
+    },
+    {
       "id": "pregnancypal",
       "name": "PregnancyPal",
       "category": "web-app",
@@ -102,11 +117,46 @@
       "docsUrl": "https://pregnancypal-docs.aoneahsan.com"
     },
     {
-      "id": "rentparty",
-      "name": "RentParty",
+      "id": "tilawah",
+      "name": "Tilawah",
       "category": "web-app",
-      "liveUrl": "https://rentparty.aoneahsan.com",
-      "docsUrl": "https://rentparty-docs.aoneahsan.com"
+      "liveUrl": "https://tilawah.aoneahsan.com",
+      "docsUrl": null
+    },
+    {
+      "id": "macleanup",
+      "name": "macleanup",
+      "category": "desktop-app-cli",
+      "liveUrl": "https://github.com/aoneahsan/macleanup",
+      "docsUrl": null
+    },
+    {
+      "id": "linux-cleanup",
+      "name": "linux-cleanup",
+      "category": "desktop-app-cli",
+      "liveUrl": "https://linux-cleanup.aoneahsan.com/",
+      "docsUrl": "https://linux-cleanup-docs.aoneahsan.com/"
+    },
+    {
+      "id": "waylock",
+      "name": "Waylock",
+      "category": "mobile-app",
+      "liveUrl": "https://waylock.aoneahsan.com",
+      "docsUrl": "https://waylock-docs.aoneahsan.com"
+    },
+    {
+      "id": "capacitor-auth-manager",
+      "name": "Capacitor Auth Manager",
+      "category": "package",
+      "liveUrl": "https://www.npmjs.com/package/capacitor-auth-manager",
+      "docsUrl": "https://capacitor-auth-manager-docs.aoneahsan.com"
+    },
+    {
+      "id": "eatthis",
+      "name": "Eat This",
+      "category": "mobile-app",
+      "liveUrl": "https://eatthis.aoneahsan.com/",
+      "docsUrl": "https://eatthis-docs.aoneahsan.com/"
     },
     {
       "id": "smsapp",
@@ -121,48 +171,28 @@
       "category": "package",
       "liveUrl": "https://www.npmjs.com/package/strata-storage",
       "docsUrl": "https://stratastorage-docs.aoneahsan.com"
-    },
-    {
-      "id": "tilawah",
-      "name": "Tilawah",
-      "category": "web-app",
-      "liveUrl": "https://tilawah.aoneahsan.com",
-      "docsUrl": null
-    },
-    {
-      "id": "trizlink",
-      "name": "Trizlink",
-      "category": "web-app",
-      "liveUrl": "https://trizlink.com",
-      "docsUrl": "https://docs.trizlink.com"
-    },
-    {
-      "id": "video-controls-plus",
-      "name": "Video Controls Plus",
-      "category": "browser-extension",
-      "liveUrl": "https://vcpeai.aoneahsan.com",
-      "docsUrl": "https://vcpeai-docs.aoneahsan.com"
-    },
-    {
-      "id": "waylock",
-      "name": "Waylock",
-      "category": "mobile-app",
-      "liveUrl": "https://waylock.aoneahsan.com",
-      "docsUrl": "https://waylock-docs.aoneahsan.com"
-    },
-    {
-      "id": "windowsweep",
-      "name": "windowsweep",
-      "category": "desktop-app-cli",
-      "liveUrl": "https://windowsweep.aoneahsan.com",
-      "docsUrl": null
-    },
-    {
-      "id": "ztools",
-      "name": "ZTools",
-      "category": "web-app",
-      "liveUrl": "https://ztools.zaions.com",
-      "docsUrl": "https://ztools-docs.zaions.com"
     }
+  ],
+  "main": [
+    "rentparty",
+    "lifewell",
+    "native-update",
+    "aoneahsan-portfolio",
+    "labflow",
+    "video-controls-plus",
+    "ztools",
+    "windowsweep",
+    "achat",
+    "clearhire",
+    "netcage",
+    "habitforge",
+    "empora",
+    "trizlink",
+    "callvault",
+    "pregnancypal",
+    "tilawah",
+    "macleanup",
+    "linux-cleanup",
+    "waylock"
   ]
 }

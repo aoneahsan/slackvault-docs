@@ -279,6 +279,7 @@ const config: Config = {
           title: 'Built by Ahsan Mahmood',
           items: [
             { label: 'aoneahsan.com', href: 'https://aoneahsan.com/' },
+            { label: 'The SlackVault project page', href: 'https://aoneahsan.com/projects/com.aoneahsan.slackvault' },
             { label: 'More from Zaions', to: '/ecosystem' },
             { label: 'LinkedIn', href: 'https://linkedin.com/in/aoneahsan' },
             { label: 'GitHub', href: 'https://github.com/aoneahsan' },
