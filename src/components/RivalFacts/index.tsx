@@ -94,7 +94,15 @@ export function OurLimits(): ReactNode {
 }
 
 export function LastChecked(): ReactNode {
-  return <strong>Last checked {longDate(facts.lastChecked)}.</strong>;
+  const newest = facts.rivals.map((rival) => rival.lastChecked).sort().at(-1) ?? facts.lastChecked;
+  const older = facts.rivals.filter((rival) => rival.lastChecked !== newest);
+  return (
+    <>
+      <strong>Last checked {longDate(newest)}.</strong>
+      {older.length > 0 &&
+        ` The site for ${new Intl.ListFormat('en', {type: 'conjunction'}).format(older.map((rival) => rival.name))} did not open that day, so those facts are from ${longDate(older.map((rival) => rival.lastChecked).sort()[0])}.`}
+    </>
+  );
 }
 
 /**
