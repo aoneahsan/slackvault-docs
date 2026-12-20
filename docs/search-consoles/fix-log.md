@@ -5,13 +5,15 @@ Search Console confirms it. Indexing itself is Google's to report; nothing here 
 
 ## 2026-12-20 — "Moving to SlackVault" guides: rival facts checked again
 
+Status: live since 2026-12-20, commit `29bc25c`, gh-pages `b0a0f1e3`. Rendered at 1440 and 390; live pages match the build; IndexNow 200.
+
 **Why.** The rival prices and features on these guides were last read on 2026-11-07, past the 30-day limit.
 
 **Fix.** `src/data/compare-facts.json` now carries the facts read on 2026-12-20 for 11 of the 13 rivals: Pumble's paid prices, Zulip's two self-hosted paid plans, SysCloud's new starting price and its private-channel and search rows, Rocket.Chat's 50-user Starter and new plan names, SpinBackup's direct-message and thread rows, ProBackup's new page address and storage tiers. `docs/compare/syscloud.md` no longer says its exports are CSV, which its page stopped stating, and gives the 100-license minimum as its page words it. Backupery's site did not open, so its two guides keep the 7 November 2026 facts and say so above the table.
 
 **Retest.** Open `/compare/pumble`: three paid prices and "Last checked December 20, 2026". Open `/compare/backupery-for-slack`: the line about 7 November 2026 sits above the table. The index keeps "Last checked November 7, 2026", the oldest rival date, until Backupery is read again.
 
-**Live proof.** pending deploy (gh-pages).
+**Live proof.** See the status line.
 
 ## 2026-12-19 — "More from Zaions" in the owner's order
 
