@@ -3,9 +3,9 @@
 Newest first. One section per issue. The daily audit retests from the Retest block and closes the issue once
 Search Console confirms it. Indexing itself is Google's to report; nothing here says "indexed".
 
-## 2026-12-20 — projects-finalization-record#2: the home-page check · pending deploy
+## 2026-12-20 — projects-finalization-record#2: the home-page check
 
-Status: pending deploy.
+Status: live since 2026-12-20, commit `8a2dcee`, gh-pages `3252835e`. Seen at 1440 and 390; live pages match the build; IndexNow 200.
 
 The vendored roster's `source` line no longer names a private repository (`src/data/ecosystem.json`).
 
