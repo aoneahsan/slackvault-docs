@@ -5,7 +5,7 @@ sidebar_label: "slack-export-viewer"
 description: "slack-export-viewer shows an export you already hold. SlackVault loads that same export as one JSON file, then keeps copying new messages, private channels and DMs included."
 keywords: [slack-export-viewer, view slack export]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 

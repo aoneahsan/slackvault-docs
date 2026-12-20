@@ -5,7 +5,7 @@ sidebar_label: "Slackdump"
 description: "Going from Slackdump archives to SlackVault: export in Slack's format, merge to one JSON file, then let a browser extension keep it current with no terminal."
 keywords: [slackdump, slack command line archive]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 

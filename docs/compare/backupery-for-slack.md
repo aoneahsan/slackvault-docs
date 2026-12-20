@@ -5,7 +5,7 @@ sidebar_label: "Backupery for Slack"
 description: "From Backupery for Slack's exported files to a live SlackVault archive: your HTML stays readable, new messages go to Firebase, and a Slack-format JSON export may import."
 keywords: [backupery slack, slack backup desktop]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 
@@ -24,5 +24,7 @@ SlackVault suits a team that would rather pay nothing and keep a live archive in
 4. **Try the JSON export.** Backupery's pages say its JSON export is compatible with Slack's import tools. If yours keeps Slack's layout, with `users.json`, `channels.json` and a folder per channel, try the merge below. We haven't tested it on a Backupery file, so check the counts on the Import page before relying on it.
 
 <MergeSlackExport />
+
+Backupery's site did not open for us on 20 December 2026, so the facts below are the ones we read on 7 November 2026. Open its page for today's prices.
 
 <RivalFacts slug="backupery-for-slack" verdict={false} />

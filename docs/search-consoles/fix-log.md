@@ -3,6 +3,16 @@
 Newest first. One section per issue. The daily audit retests from the Retest block and closes the issue once
 Search Console confirms it. Indexing itself is Google's to report; nothing here says "indexed".
 
+## 2026-12-20 — "Moving to SlackVault" guides: rival facts checked again
+
+**Why.** The rival prices and features on these guides were last read on 2026-11-07, past the 30-day limit.
+
+**Fix.** `src/data/compare-facts.json` now carries the facts read on 2026-12-20 for 11 of the 13 rivals: Pumble's paid prices, Zulip's two self-hosted paid plans, SysCloud's new starting price and its private-channel and search rows, Rocket.Chat's 50-user Starter and new plan names, SpinBackup's direct-message and thread rows, ProBackup's new page address and storage tiers. `docs/compare/syscloud.md` no longer says its exports are CSV, which its page stopped stating, and gives the 100-license minimum as its page words it. Backupery's site did not open, so its two guides keep the 7 November 2026 facts and say so above the table.
+
+**Retest.** Open `/compare/pumble`: three paid prices and "Last checked December 20, 2026". Open `/compare/backupery-for-slack`: the line about 7 November 2026 sits above the table. The index keeps "Last checked November 7, 2026", the oldest rival date, until Backupery is read again.
+
+**Live proof.** pending deploy (gh-pages).
+
 ## 2026-12-19 — "More from Zaions" in the owner's order
 
 The vendored roster follows the owner's order of 2026-12-19 (`projects-finalization-record` commit `18807c9`). The band before the footer shows every product with a `mainOrder`, lowest number first, without this host's own product. `/ecosystem` shows every product, main ones first, then the rest by id. aoneahsan.com (button "Visit aoneahsan.com") joined the list with a line written for this site.

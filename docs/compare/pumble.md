@@ -5,7 +5,7 @@ sidebar_label: "Pumble"
 description: "Pumble's free plan states unlimited history, but using it means moving the team off Slack. SlackVault keeps the team where it is. No migration between them; where to start."
 keywords: [pumble, free team chat]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 

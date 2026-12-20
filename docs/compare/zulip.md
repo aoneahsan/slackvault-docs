@@ -5,7 +5,7 @@ sidebar_label: "Zulip"
 description: "Zulip is a different chat model, hosted or self-hosted; SlackVault is for a team staying in Slack. Nothing imports between them. Where to start if Slack stays."
 keywords: [zulip, team chat history]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 

@@ -5,7 +5,7 @@ sidebar_label: "Slack's own plans"
 description: "Staying on Slack and adding SlackVault: sync before old messages slide out of your plan's window, load an owner's export if there is one, and what never flows back."
 keywords: [slack export, slack free plan history]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 

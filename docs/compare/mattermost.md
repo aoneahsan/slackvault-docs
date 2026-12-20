@@ -5,7 +5,7 @@ sidebar_label: "Mattermost"
 description: "Mattermost is where a team goes to leave Slack and host its own chat; SlackVault is for a team that stays. No migration between them, and where to start if you're staying."
 keywords: [mattermost, self hosted chat]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 

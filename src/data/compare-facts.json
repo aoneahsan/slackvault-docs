@@ -87,7 +87,7 @@
       "name": "Slack (own plans and export)",
       "officialUrl": "https://slack.com/pricing",
       "whatItIs": "The team chat itself, with its own plan tiers, history limits and a built-in export for workspace owners.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Free",
@@ -96,7 +96,7 @@
           "period": "month",
           "note": "free forever; 90 days of message history",
           "source": "https://slack.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Pro",
@@ -105,7 +105,7 @@
           "period": "month",
           "note": "per user, when paying monthly; $7.25 per user per month when paying annually; a 50% off for 3 months promotion was shown on the page",
           "source": "https://slack.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Business+",
@@ -114,7 +114,7 @@
           "period": "month",
           "note": "per user, when paying monthly; $15 per user per month when paying annually; a 50% off for 3 months promotion was shown on the page",
           "source": "https://slack.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Enterprise+",
@@ -123,25 +123,25 @@
           "period": "month",
           "note": "Quote only (Contact sales)",
           "source": "https://slack.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "public-channels": {
           "status": "yes",
           "source": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "private-channels": {
           "status": "partial",
           "source": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Business+ and Enterprise only, and owners must apply for this export type"
         },
         "direct-messages": {
           "status": "partial",
           "source": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Business+ and Enterprise only, and owners must apply for this export type"
         },
         "threads": {
@@ -150,49 +150,49 @@
         "files": {
           "status": "partial",
           "source": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "exports carry file links, not the files; free workspaces get links from the last 90 days only"
         },
         "automatic-schedule": {
           "status": "partial",
           "source": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "recurring exports on Business+ only, after approval"
         },
         "own-storage": {
           "status": "yes",
           "source": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "a ZIP you download"
         },
         "search": {
           "status": "partial",
           "source": "https://slack.com/pricing",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "90-day limit on the Free plan; unlimited on paid plans"
         },
         "export-formats": {
           "status": "yes",
           "source": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "JSON"
         },
         "no-admin-needed": {
           "status": "no",
           "source": "https://slack.com/help/articles/201658943-Export-your-workspace-data",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Workspace Owners and Admins run exports"
         },
         "restore-to-slack": {
           "status": "yes",
           "source": "https://slack.com/help/articles/204897248-Guide-to-Slack-import-and-export-tools",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "import tool moves member, message and channel data between workspaces"
         },
         "free-plan": {
           "status": "yes",
           "source": "https://slack.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose Slack's own plans if your team can pay per user; the paid plans keep unlimited history inside Slack, searchable where people already work, with nothing extra to run.",
@@ -364,7 +364,7 @@
       "name": "Slackdump",
       "officialUrl": "https://github.com/rusq/slackdump",
       "whatItIs": "An open-source command-line tool that archives public and private Slack messages, threads, files and emojis to your computer without admin rights.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Open source",
@@ -373,35 +373,35 @@
           "period": "one-time",
           "note": "GNU Affero General Public License v3.0",
           "source": "https://github.com/rusq/slackdump/blob/master/LICENSE",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "public-channels": {
           "status": "yes",
           "source": "https://github.com/rusq/slackdump",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "private-channels": {
           "status": "yes",
           "source": "https://github.com/rusq/slackdump",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "direct-messages": {
           "status": "yes",
           "source": "https://github.com/rusq/slackdump",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "private conversations"
         },
         "threads": {
           "status": "yes",
           "source": "https://github.com/rusq/slackdump",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "files": {
           "status": "yes",
           "source": "https://github.com/rusq/slackdump",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "automatic-schedule": {
           "status": "not-stated"
@@ -409,25 +409,25 @@
         "own-storage": {
           "status": "yes",
           "source": "https://github.com/rusq/slackdump",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "saved locally"
         },
         "search": {
           "status": "yes",
           "source": "https://github.com/rusq/slackdump",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "search mode for messages and files"
         },
         "export-formats": {
           "status": "yes",
           "source": "https://github.com/rusq/slackdump",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Slack Export, Mattermost mode, dump, SQLite or json+gz archive"
         },
         "no-admin-needed": {
           "status": "yes",
           "source": "https://github.com/rusq/slackdump",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "restore-to-slack": {
           "status": "not-stated"
@@ -435,7 +435,7 @@
         "free-plan": {
           "status": "yes",
           "source": "https://github.com/rusq/slackdump/blob/master/LICENSE",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose Slackdump if you are comfortable on the command line and want a free, local, scriptable archive with its own viewer, search and format converters, no browser extension or cloud account involved.",
@@ -446,7 +446,7 @@
       "name": "slack-archive",
       "officialUrl": "https://github.com/felixrieseberg/slack-archive",
       "whatItIs": "An open-source Node tool that pulls channels, DMs and files with a user token and writes a static HTML archive plus JSON.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Open source",
@@ -455,24 +455,24 @@
           "period": "one-time",
           "note": "No cloud, free",
           "source": "https://github.com/felixrieseberg/slack-archive",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "public-channels": {
           "status": "yes",
           "source": "https://github.com/felixrieseberg/slack-archive",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "private-channels": {
           "status": "yes",
           "source": "https://github.com/felixrieseberg/slack-archive",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "direct-messages": {
           "status": "yes",
           "source": "https://github.com/felixrieseberg/slack-archive",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "DMs and multi-person DMs"
         },
         "threads": {
@@ -481,7 +481,7 @@
         "files": {
           "status": "yes",
           "source": "https://github.com/felixrieseberg/slack-archive",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "automatic-schedule": {
           "status": "not-stated"
@@ -489,18 +489,18 @@
         "own-storage": {
           "status": "yes",
           "source": "https://github.com/felixrieseberg/slack-archive",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "search": {
           "status": "yes",
           "source": "https://github.com/felixrieseberg/slack-archive",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "basic search"
         },
         "export-formats": {
           "status": "yes",
           "source": "https://github.com/felixrieseberg/slack-archive",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "static HTML and JSON"
         },
         "no-admin-needed": {
@@ -512,7 +512,7 @@
         "free-plan": {
           "status": "yes",
           "source": "https://github.com/felixrieseberg/slack-archive",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose slack-archive if you want one free run that leaves you plain HTML files meant to open decades from now, with incremental re-runs when you choose to do them.",
@@ -523,13 +523,13 @@
       "name": "slack-export-viewer",
       "officialUrl": "https://github.com/hfaran/slack-export-viewer",
       "whatItIs": "An open-source Python viewer that turns the Slack export ZIP into a browsable web page or a static site.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [],
       "features": {
         "public-channels": {
           "status": "yes",
           "source": "https://github.com/hfaran/slack-export-viewer",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "views whatever the export holds; Slack's free export is public channels"
         },
         "private-channels": {
@@ -550,7 +550,7 @@
         "own-storage": {
           "status": "yes",
           "source": "https://github.com/hfaran/slack-export-viewer",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "runs on your machine or your own server"
         },
         "search": {
@@ -559,7 +559,7 @@
         "export-formats": {
           "status": "yes",
           "source": "https://github.com/hfaran/slack-export-viewer",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "HTML for a static website"
         },
         "no-admin-needed": {
@@ -578,18 +578,18 @@
     {
       "slug": "probackup",
       "name": "ProBackup for Slack",
-      "officialUrl": "https://www.probackup.io/demo/slack",
+      "officialUrl": "https://www.probackup.io/backup/slack",
       "whatItIs": "A paid SaaS backup service that snapshots channels, DMs, threads and files every 24 hours and can restore copies back into Slack.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Plus",
           "amount": 25,
           "currency": "USD",
           "period": "month",
-          "note": "billed annually; $31 billed monthly; priced by storage, the storage amount did not render in the page we read; 6 month backup history",
+          "note": "billed annually; $31 billed monthly; priced by storage, with tiers listed from 10 GB to 2,500 GB; 6 month backup history",
           "source": "https://www.probackup.io/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Pro",
@@ -598,67 +598,69 @@
           "period": "month",
           "note": "billed annually; $47 billed monthly; 2 year backup history",
           "source": "https://www.probackup.io/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Premium",
           "amount": 69,
           "currency": "USD",
           "period": "month",
-          "note": "billed annually; $86 billed monthly; 4 year backup history",
+          "note": "billed annually; $86 billed monthly; storage tiers listed from 25 GB; 4 year backup history",
           "source": "https://www.probackup.io/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "public-channels": {
           "status": "yes",
-          "source": "https://www.probackup.io/demo/slack",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.probackup.io/backup/slack",
+          "checkedOn": "2026-12-20",
+          "note": "on workspaces connected since 29 May 2025 the backup holds the latest messages from before connecting and everything after"
         },
         "private-channels": {
           "status": "yes",
-          "source": "https://www.probackup.io/demo/slack",
-          "checkedOn": "2026-11-07",
-          "note": "those the connected admin can access"
+          "source": "https://www.probackup.io/backup/slack",
+          "checkedOn": "2026-12-20",
+          "note": "those the connected user can access"
         },
         "direct-messages": {
           "status": "yes",
-          "source": "https://www.probackup.io/demo/slack",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.probackup.io/backup/slack",
+          "checkedOn": "2026-12-20",
+          "note": "those the connected user can access"
         },
         "threads": {
           "status": "yes",
-          "source": "https://www.probackup.io/demo/slack",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.probackup.io/backup/slack",
+          "checkedOn": "2026-12-20"
         },
         "files": {
           "status": "yes",
-          "source": "https://www.probackup.io/demo/slack",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.probackup.io/backup/slack",
+          "checkedOn": "2026-12-20"
         },
         "automatic-schedule": {
           "status": "yes",
-          "source": "https://www.probackup.io/demo/slack",
-          "checkedOn": "2026-11-07",
+          "source": "https://www.probackup.io/backup/slack",
+          "checkedOn": "2026-12-20",
           "note": "every 24 hours"
         },
         "own-storage": {
           "status": "partial",
-          "source": "https://www.probackup.io/demo/slack",
-          "checkedOn": "2026-11-07",
-          "note": "stored encrypted in their AWS region of your choice; Sync to Google Drive on Pro and above"
+          "source": "https://www.probackup.io/backup/slack",
+          "checkedOn": "2026-12-20",
+          "note": "stored encrypted in the AWS region you choose; Sync to Google Drive on Pro and Premium"
         },
         "search": {
           "status": "partial",
           "source": "https://www.probackup.io/pricing",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Global search from the Pro plan"
         },
         "export-formats": {
           "status": "yes",
           "source": "https://www.probackup.io/pricing",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Excel export"
         },
         "no-admin-needed": {
@@ -666,8 +668,9 @@
         },
         "restore-to-slack": {
           "status": "yes",
-          "source": "https://www.probackup.io/demo/slack",
-          "checkedOn": "2026-11-07"
+          "source": "https://www.probackup.io/backup/slack",
+          "checkedOn": "2026-12-20",
+          "note": "messages and channels come back as new copies; nothing existing is overwritten"
         },
         "free-plan": {
           "status": "not-stated"
@@ -681,7 +684,7 @@
       "name": "SpinBackup for Slack (Spin.AI)",
       "officialUrl": "https://spin.ai/platform/slack/",
       "whatItIs": "An enterprise SaaS backup and security platform that takes daily Slack snapshots and restores messages to original or new channels.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "SpinBackup",
@@ -690,41 +693,45 @@
           "period": "month",
           "note": "per user; minimum subscription $5,000 per year; Contact Sales",
           "source": "https://spin.ai/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "public-channels": {
           "status": "yes",
           "source": "https://spin.ai/platform/slack/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "private-channels": {
           "status": "yes",
           "source": "https://spin.ai/platform/slack/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "direct-messages": {
-          "status": "not-stated"
+          "status": "yes",
+          "source": "https://spin.ai/platform/slack/",
+          "checkedOn": "2026-12-20"
         },
         "threads": {
-          "status": "not-stated"
+          "status": "yes",
+          "source": "https://spin.ai/platform/slack/",
+          "checkedOn": "2026-12-20"
         },
         "files": {
           "status": "yes",
           "source": "https://spin.ai/platform/slack/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "automatic-schedule": {
           "status": "yes",
           "source": "https://spin.ai/platform/slack/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "1x or 3x daily"
         },
         "own-storage": {
           "status": "partial",
           "source": "https://spin.ai/platform/slack/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "AWS, GCP, Azure or bring your own storage"
         },
         "search": {
@@ -733,7 +740,7 @@
         "export-formats": {
           "status": "yes",
           "source": "https://spin.ai/platform/slack/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "local downloads of backed-up data and metadata"
         },
         "no-admin-needed": {
@@ -742,7 +749,7 @@
         "restore-to-slack": {
           "status": "yes",
           "source": "https://spin.ai/platform/slack/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "free-plan": {
           "status": "not-stated"
@@ -756,60 +763,63 @@
       "name": "SysCloud Backup for Slack",
       "officialUrl": "https://www.syscloud.com/saas-data-protection-center/slack/slack-backup/",
       "whatItIs": "A per-license SaaS backup service with unlimited retention that backs up Slack channels, threads and messages and restores them to Slack.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
-          "plan": "Slack backup",
-          "amount": 36,
+          "plan": "Backup license",
+          "amount": 25,
           "currency": "USD",
           "period": "year",
-          "note": "per license, yearly plan ($48 list, 25% discount with yearly); minimum 100 licenses to move from trial to paid",
-          "source": "https://www.syscloud.com/pricing",
-          "checkedOn": "2026-11-07"
+          "note": "the page's own summary says backup starts at $25 per license per year across the apps it covers, with volume discounts up to 47%; the Slack figure sits in a calculator we could not read; a new account needs at least 100 licenses across all apps",
+          "source": "https://www.syscloud.com/cloud-backup-pricing/",
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
         "public-channels": {
           "status": "yes",
           "source": "https://www.syscloud.com/saas-data-protection-center/slack/slack-backup/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "private-channels": {
-          "status": "not-stated"
+          "status": "yes",
+          "source": "https://www.syscloud.com/saas-data-protection-center/slack/slack-backup/",
+          "checkedOn": "2026-12-20"
         },
         "direct-messages": {
           "status": "yes",
           "source": "https://www.syscloud.com/saas-data-protection-center/slack/slack-backup/",
-          "checkedOn": "2026-11-07",
-          "note": "export of direct messages in JSON"
+          "checkedOn": "2026-12-20"
         },
         "threads": {
           "status": "yes",
           "source": "https://www.syscloud.com/saas-data-protection-center/slack/slack-backup/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "files": {
           "status": "yes",
           "source": "https://www.syscloud.com/saas-data-protection-center/slack/slack-backup/",
-          "checkedOn": "2026-11-07",
-          "note": "files in their original format"
+          "checkedOn": "2026-12-20"
         },
         "automatic-schedule": {
           "status": "yes",
           "source": "https://www.syscloud.com/saas-data-protection-center/slack/slack-backup/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "own-storage": {
           "status": "not-stated"
         },
         "search": {
-          "status": "not-stated"
+          "status": "yes",
+          "source": "https://www.syscloud.com/saas-data-protection-center/slack/slack-backup/",
+          "checkedOn": "2026-12-20",
+          "note": "keyword search across conversations, files, channels and user groups"
         },
         "export-formats": {
           "status": "yes",
           "source": "https://www.syscloud.com/saas-data-protection-center/slack/slack-backup/",
-          "checkedOn": "2026-11-07",
-          "note": "CSV and JSON"
+          "checkedOn": "2026-12-20",
+          "note": "JSON"
         },
         "no-admin-needed": {
           "status": "not-stated"
@@ -817,13 +827,13 @@
         "restore-to-slack": {
           "status": "yes",
           "source": "https://www.syscloud.com/saas-data-protection-center/slack/slack-backup/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         "free-plan": {
           "status": "not-stated"
         }
       },
-      "strongerThere": "Choose SysCloud if you have at least 100 seats and want unlimited retention, point-in-time snapshots and restore into Slack handled by a vendor.",
+      "strongerThere": "Choose SysCloud if you can buy at least 100 licenses across the apps it backs up and want unlimited retention, point-in-time snapshots and restore into Slack handled by a vendor.",
       "strongerHere": "Choose SlackVault if you are a small team well under 100 people and want the archive for free in your own Firebase project rather than a per-license contract."
     },
     {
@@ -831,7 +841,7 @@
       "name": "Mattermost",
       "officialUrl": "https://mattermost.com/pricing/",
       "whatItIs": "A self-hosted team chat some teams move to so their history lives on their own servers.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Entry",
@@ -840,16 +850,16 @@
           "period": "month",
           "note": "a free limited-use edition of Enterprise Advanced for technical evaluation",
           "source": "https://mattermost.com/download/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Professional",
           "amount": null,
           "currency": "USD",
           "period": "month",
-          "note": "Quote only: the page lists plans and limits (up to 250 users) without a readable price",
+          "note": "Quote only (Contact Sales); up to 250 users",
           "source": "https://mattermost.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Enterprise",
@@ -858,7 +868,7 @@
           "period": "month",
           "note": "Quote only (Contact sales)",
           "source": "https://mattermost.com/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
@@ -883,19 +893,19 @@
         "own-storage": {
           "status": "yes",
           "source": "https://mattermost.com/pricing/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "self-hosted: your data stays on your infrastructure"
         },
         "search": {
           "status": "yes",
           "source": "https://mattermost.com/pricing/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "core search up to 3 million posts; Elasticsearch beyond"
         },
         "export-formats": {
           "status": "partial",
           "source": "https://mattermost.com/pricing/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "compliance export and channel export listed under Enterprise"
         },
         "no-admin-needed": {
@@ -907,7 +917,7 @@
         "free-plan": {
           "status": "partial",
           "source": "https://mattermost.com/download/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Entry is free and limited-use, for evaluation"
         }
       },
@@ -917,27 +927,36 @@
     {
       "slug": "rocket-chat",
       "name": "Rocket.Chat",
-      "officialUrl": "https://www.rocket.chat/pricing",
+      "officialUrl": "https://rocketchat.com/plans",
       "whatItIs": "An open-source team chat with a free self-managed edition and paid enterprise plans, kept on your own infrastructure.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
-          "plan": "Community / Starter",
+          "plan": "Starter",
           "amount": 0,
           "currency": "USD",
           "period": "month",
-          "note": "free self-managed workspace",
-          "source": "https://www.rocket.chat/pricing",
-          "checkedOn": "2026-11-07"
+          "note": "self-managed; free for up to 50 users",
+          "source": "https://rocketchat.com/get-started",
+          "checkedOn": "2026-12-20"
         },
         {
-          "plan": "Enterprise plans",
+          "plan": "Community Edition",
+          "amount": 0,
+          "currency": "USD",
+          "period": "month",
+          "note": "free; its plans page says it is not suited to production use by organizations that depend on it",
+          "source": "https://rocketchat.com/get-started",
+          "checkedOn": "2026-12-20"
+        },
+        {
+          "plan": "Commercial, Government and Defense plans",
           "amount": null,
           "currency": "USD",
           "period": "month",
-          "note": "Quote only: no per-user price readable on the page",
-          "source": "https://www.rocket.chat/pricing",
-          "checkedOn": "2026-11-07"
+          "note": "Quote only (Get pricing)",
+          "source": "https://rocketchat.com/plans",
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
@@ -961,21 +980,21 @@
         },
         "own-storage": {
           "status": "yes",
-          "source": "https://www.rocket.chat/pricing",
-          "checkedOn": "2026-11-07",
+          "source": "https://rocketchat.com/get-started",
+          "checkedOn": "2026-12-20",
           "note": "self-managed workspace"
         },
         "search": {
           "status": "yes",
-          "source": "https://www.rocket.chat/pricing",
-          "checkedOn": "2026-11-07",
-          "note": "full-text search across past messages and files"
+          "source": "https://rocketchat.com/plans",
+          "checkedOn": "2026-12-20",
+          "note": "searchable chat history; message search and export"
         },
         "export-formats": {
           "status": "yes",
-          "source": "https://www.rocket.chat/pricing",
-          "checkedOn": "2026-11-07",
-          "note": "message search and export; compliance-ready exports"
+          "source": "https://rocketchat.com/plans",
+          "checkedOn": "2026-12-20",
+          "note": "message search and export; compliance-ready reports and exports"
         },
         "no-admin-needed": {
           "status": "not-stated"
@@ -985,8 +1004,9 @@
         },
         "free-plan": {
           "status": "yes",
-          "source": "https://www.rocket.chat/pricing",
-          "checkedOn": "2026-11-07"
+          "source": "https://rocketchat.com/get-started",
+          "checkedOn": "2026-12-20",
+          "note": "Starter is free up to 50 users"
         }
       },
       "strongerThere": "Choose Rocket.Chat if you want an open-source chat you host yourself, with retention policies and exports built in and a free edition to start on.",
@@ -997,7 +1017,7 @@
       "name": "Zulip",
       "officialUrl": "https://zulip.com/plans/",
       "whatItIs": "An open-source team chat offered as a cloud service or self-hosted, with history limits set out plainly per plan.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Zulip Cloud Free",
@@ -1006,7 +1026,7 @@
           "period": "month",
           "note": "10,000 messages of search history; 5 GB file storage total",
           "source": "https://zulip.com/plans/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Zulip Cloud Standard",
@@ -1015,7 +1035,7 @@
           "period": "month",
           "note": "per user, billed annually; $8 billed monthly; unlimited search history; 5 GB per user",
           "source": "https://zulip.com/plans/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Zulip Cloud Plus",
@@ -1024,7 +1044,7 @@
           "period": "month",
           "note": "per user, billed annually; $12 billed monthly; 25 GB per user",
           "source": "https://zulip.com/plans/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
           "plan": "Self-hosted Free",
@@ -1033,16 +1053,25 @@
           "period": "month",
           "note": "all Zulip features included",
           "source": "https://zulip.com/plans/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
-          "plan": "Self-hosted Business",
+          "plan": "Self-hosted Basic",
           "amount": 3.5,
           "currency": "USD",
           "period": "month",
           "note": "per user, billed monthly",
           "source": "https://zulip.com/plans/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
+        },
+        {
+          "plan": "Self-hosted Business",
+          "amount": 6.67,
+          "currency": "USD",
+          "period": "month",
+          "note": "per user, billed annually; $8 billed monthly; 25 users minimum",
+          "source": "https://zulip.com/plans/",
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
@@ -1067,19 +1096,19 @@
         "own-storage": {
           "status": "yes",
           "source": "https://zulip.com/plans/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "self-hosting on your own servers"
         },
         "search": {
           "status": "partial",
           "source": "https://zulip.com/plans/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "Cloud Free: 10,000 messages of search history; Standard and above unlimited"
         },
         "export-formats": {
           "status": "yes",
           "source": "https://zulip.com/plans/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "export and import tools to move between cloud and self-hosting"
         },
         "no-admin-needed": {
@@ -1091,7 +1120,7 @@
         "free-plan": {
           "status": "yes",
           "source": "https://zulip.com/plans/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose Zulip if you are open to a different chat model and want a free self-hosted option where every feature is included and your history stays on your server.",
@@ -1102,25 +1131,43 @@
       "name": "Pumble",
       "officialUrl": "https://pumble.com/pricing",
       "whatItIs": "A hosted team chat whose free plan states unlimited users and unlimited message history.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-20",
       "prices": [
         {
           "plan": "Free",
           "amount": 0,
           "currency": "USD",
           "period": "month",
-          "note": "unlimited users, unlimited chat history, 10 GB total file storage, free forever",
+          "note": "unlimited users, unlimited chat history, 10 GB storage per workspace, free forever",
           "source": "https://pumble.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         },
         {
-          "plan": "Pro / Business / Enterprise",
-          "amount": null,
+          "plan": "Pro",
+          "amount": 2.49,
           "currency": "USD",
           "period": "month",
-          "note": "Quote only: priced per seat; the amounts are shown in a region-based currency widget that did not render in the page we read",
+          "note": "per seat, billed annually; $2.99 billed monthly; 10 GB storage per seat",
           "source": "https://pumble.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
+        },
+        {
+          "plan": "Business",
+          "amount": 3.99,
+          "currency": "USD",
+          "period": "month",
+          "note": "per seat, billed annually; $4.99 billed monthly; 20 GB storage per seat",
+          "source": "https://pumble.com/pricing",
+          "checkedOn": "2026-12-20"
+        },
+        {
+          "plan": "Enterprise",
+          "amount": 6.99,
+          "currency": "USD",
+          "period": "month",
+          "note": "per seat, billed annually; $7.99 billed monthly; 100 GB storage per seat",
+          "source": "https://pumble.com/pricing",
+          "checkedOn": "2026-12-20"
         }
       ],
       "features": {
@@ -1139,8 +1186,8 @@
         "files": {
           "status": "partial",
           "source": "https://pumble.com/pricing",
-          "checkedOn": "2026-11-07",
-          "note": "10 GB total on Free; 10, 20 or 100 GB per seat on paid plans"
+          "checkedOn": "2026-12-20",
+          "note": "10 GB per workspace on Free; 10, 20 or 100 GB per seat on paid plans"
         },
         "automatic-schedule": {
           "status": "not-stated"
@@ -1151,7 +1198,7 @@
         "search": {
           "status": "partial",
           "source": "https://pumble.com/pricing",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-20",
           "note": "files can be searched later via the File browser"
         },
         "export-formats": {
@@ -1166,7 +1213,7 @@
         "free-plan": {
           "status": "yes",
           "source": "https://pumble.com/pricing",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-20"
         }
       },
       "strongerThere": "Choose Pumble if you would rather switch to a hosted chat whose free plan keeps unlimited history for unlimited users, with nothing to run yourself.",

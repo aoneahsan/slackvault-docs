@@ -5,7 +5,7 @@ sidebar_label: "Backupery for Slack Export"
 description: "Backupery for Slack Export reads the ZIP Slack gives you; SlackVault can load the same ZIP, then keeps copying new messages without waiting for another admin export."
 keywords: [slack export zip, slack export viewer]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 
@@ -25,5 +25,7 @@ SlackVault doesn't wait for an admin export. It copies the history continuously 
 <MergeSlackExport />
 
 4. **Sync, so messages newer than the export keep arriving.** [Syncing & your archive](/guides/syncing-and-archive) explains what each run picks up.
+
+Backupery's site did not open for us on 20 December 2026, so the facts below are the ones we read on 7 November 2026. Open its page for today's prices.
 
 <RivalFacts slug="backupery-for-slack-export" verdict={false} />

@@ -5,15 +5,15 @@ sidebar_label: "SysCloud Backup for Slack"
 description: "SysCloud's CSV and JSON exports don't import into SlackVault, so this is a fresh start: keep the exports, start a sync, and check what Slack still returns before ending the contract."
 keywords: [syscloud slack backup, slack backup license]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';
 
-SysCloud is a per-license backup service with unlimited retention, point-in-time snapshots and restore into Slack, for organisations of 100 seats and up. SlackVault suits a small team well under 100 people that wants the archive for free in its own Firebase project.
+SysCloud is a per-license backup service with unlimited retention, point-in-time snapshots and restore into Slack, and a new account needs at least 100 licenses across the apps it backs up. SlackVault suits a small team well under 100 people that wants the archive for free in its own Firebase project.
 
-SysCloud's exports are CSV and JSON in its own layout, which SlackVault's importer doesn't read. So this is a fresh start, with your old exports kept beside it.
+SysCloud's page names JSON exports of threads, channels and direct messages. They follow its own layout, which SlackVault's importer doesn't read. So this is a fresh start, with your old exports kept beside it.
 
 ## A fresh start, with your exports kept
 

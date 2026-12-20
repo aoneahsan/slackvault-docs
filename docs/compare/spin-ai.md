@@ -5,7 +5,7 @@ sidebar_label: "SpinBackup for Slack"
 description: "SpinBackup is a security platform with retention policies, an SLA and restore into Slack. For a small team that only needs a copy of its messages: what to download before you go."
 keywords: [spinbackup slack, spin.ai slack backup]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 

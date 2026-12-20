@@ -5,7 +5,7 @@ sidebar_label: "ProBackup for Slack"
 description: "ProBackup restores into Slack and SlackVault does not. If budget is why you are moving: run both for a while, download ProBackup's export, then cancel."
 keywords: [probackup slack, slack saas backup]
 last_update:
-  date: 2026-11-07
+  date: 2026-12-20
   author: Ahsan Mahmood
 ---
 
