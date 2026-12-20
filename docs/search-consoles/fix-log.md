@@ -3,6 +3,12 @@
 Newest first. One section per issue. The daily audit retests from the Retest block and closes the issue once
 Search Console confirms it. Indexing itself is Google's to report; nothing here says "indexed".
 
+## 2026-12-20 — projects-finalization-record#2: the home-page check · pending deploy
+
+Status: pending deploy.
+
+The vendored roster's `source` line no longer names a private repository (`src/data/ecosystem.json`).
+
 ## 2026-12-20 — "Moving to SlackVault" guides: rival facts checked again
 
 Status: live since 2026-12-20, commit `29bc25c`, gh-pages `b0a0f1e3`. Rendered at 1440 and 390; live pages match the build; IndexNow 200.
