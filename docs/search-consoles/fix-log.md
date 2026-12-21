@@ -90,3 +90,10 @@ curl -sI https://slackvault-docs.aoneahsan.com/feed.xml | grep -i content-type
 curl -s https://slackvault-docs.aoneahsan.com/ | grep -c 'More from Zaions'
 yarn build    # ends with "seo-contract: build/ passes"
 ```
+
+### 2026-12-21 · seo-submit · docs
+
+- IndexNow: 40 addresses, 200
+- Google sitemap: sc-domain:aoneahsan.com, 204
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)
