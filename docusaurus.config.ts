@@ -22,7 +22,7 @@ const PUBLISHER_GRAPH = {
       '@type': 'Person',
       '@id': 'https://aoneahsan.com/#person',
       name: 'Ahsan Mahmood',
-      alternateName: ['aoneahsan', 'a1ahsan'],
+      alternateName: ['Ahsan', 'aoneahsan', 'a1ahsan', 'A1 Ahsan', 'AOne Ahsan'],
       url: 'https://aoneahsan.com',
       jobTitle: 'Founder and developer, Zaions',
       worksFor: { '@id': 'https://zaions.com/#organization' },
@@ -278,6 +278,7 @@ const config: Config = {
         {
           title: 'Built by Ahsan Mahmood',
           items: [
+            { label: 'About the developer', to: '/about-developer' },
             { label: 'aoneahsan.com', href: 'https://aoneahsan.com/' },
             { label: 'The SlackVault project page', href: 'https://aoneahsan.com/projects/com.aoneahsan.slackvault' },
             { label: 'More from Zaions', to: '/ecosystem' },
@@ -287,7 +288,8 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Ahsan Mahmood. Built with Docusaurus.`,
+      // Fleet credit: the product's name, made by the Zaions team; the copyright belongs to the product.
+      copyright: `SlackVault — developed with love by the Zaions team · © ${new Date().getFullYear()} SlackVault`,
     },
     prism: {
       theme: prismThemes.github,

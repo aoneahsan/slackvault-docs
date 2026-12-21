@@ -9,6 +9,7 @@ const EXTRA: readonly SitePage[] = [
   { title: 'Get SlackVault', description: 'Every place SlackVault is released.', permalink: '/apps/', section: 'docs', updated: null },
   { title: 'More from Zaions', description: 'The other apps built by Ahsan Mahmood and the Zaions team.', permalink: '/ecosystem/', section: 'docs', updated: null },
   { title: 'Updates feed', description: 'New and changed guides, newest first.', permalink: '/feed/', section: 'docs', updated: null },
+  { title: 'About the developer', description: 'Who builds SlackVault, why, and its dated journey.', permalink: '/about-developer/', section: 'docs', updated: '2026-12-21' },
 ];
 
 /** Lower-case words, so "Firebse setup" still finds "Firebase setup": every typed word may miss one letter. */

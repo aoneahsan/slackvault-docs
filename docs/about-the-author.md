@@ -23,6 +23,8 @@ Full-stack engineer focused on React, Capacitor, and zero-cost, privacy-respecti
 
 </div>
 
+Why he built SlackVault, and its dated journey, are on [About the developer](/about-developer/).
+
 ## About SlackVault
 
 SlackVault grew out of a simple idea: your Slack history is *your* data, and keeping a portable,
