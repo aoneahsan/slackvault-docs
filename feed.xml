@@ -5,8 +5,88 @@
     <link>https://slackvault-docs.aoneahsan.com/</link>
     <description>Guides and reference pages for SlackVault, a Slack archive that lives in your own Firebase project, newest change first.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://slackvault-docs.aoneahsan.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>About the author</title>
+      <link>https://slackvault-docs.aoneahsan.com/about-the-author/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/about-the-author/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>docs</category>
+      <description>SlackVault is built and maintained by Ahsan Mahmood, a full-stack engineer focused on React, Capacitor and zero-cost, privacy-respecting products.</description>
+    </item>
+    <item>
+      <title>Frequently asked questions</title>
+      <link>https://slackvault-docs.aoneahsan.com/faq/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/faq/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>docs</category>
+      <description>SlackVault questions and answers: security and privacy, where your archive is stored, what it costs, what it supports and how it behaves from day to day.</description>
+    </item>
+    <item>
+      <title>The browser extension</title>
+      <link>https://slackvault-docs.aoneahsan.com/guides/browser-extension/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/guides/browser-extension/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>guides</category>
+      <description>Install the SlackVault browser extension, the Manifest V3 part that runs the Slack sync from your browser: loading it unpacked, the popup and troubleshooting.</description>
+    </item>
+    <item>
+      <title>Search &amp; export</title>
+      <link>https://slackvault-docs.aoneahsan.com/guides/search-and-export/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/guides/search-and-export/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>guides</category>
+      <description>Search your backed-up Slack messages, files, people and channels in the web app, then export a channel or the whole archive to JSON, CSV, HTML or Markdown.</description>
+    </item>
+    <item>
+      <title>Syncing &amp; browsing your archive</title>
+      <link>https://slackvault-docs.aoneahsan.com/guides/syncing-and-archive/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/guides/syncing-and-archive/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>guides</category>
+      <description>How a SlackVault sync works, a full pass first and then only what is new, what each run captures, and how to browse archived channels, threads and files.</description>
+    </item>
+    <item>
+      <title>Introduction to SlackVault</title>
+      <link>https://slackvault-docs.aoneahsan.com/intro/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/intro/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>docs</category>
+      <description>SlackVault is a zero-cost Slack backup: connect a workspace, sync messages to your own Firebase project from a browser extension, then search and export them.</description>
+    </item>
+    <item>
+      <title>Slack API &amp; rate limits</title>
+      <link>https://slackvault-docs.aoneahsan.com/reference/api-and-rate-limits/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/reference/api-and-rate-limits/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>reference</category>
+      <description>The Slack Web API endpoints SlackVault reads from, the rate-limit tiers Slack puts them in, how a sync paces itself, and how long a first sync takes by size.</description>
+    </item>
+    <item>
+      <title>Architecture</title>
+      <link>https://slackvault-docs.aoneahsan.com/reference/architecture/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/reference/architecture/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>reference</category>
+      <description>How SlackVault&apos;s four parts, the website, the browser extension, a Cloudflare Worker and the Slack app, work together to back up Slack with no server costs.</description>
+    </item>
+    <item>
+      <title>Archive data model</title>
+      <link>https://slackvault-docs.aoneahsan.com/reference/data-model/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/reference/data-model/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>reference</category>
+      <description>How SlackVault lays out your Slack backup in Cloud Firestore: the collections it writes, and the shape of each message, channel, member and file record.</description>
+    </item>
+    <item>
+      <title>Slack OAuth scopes</title>
+      <link>https://slackvault-docs.aoneahsan.com/reference/slack-scopes/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/reference/slack-scopes/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <category>reference</category>
+      <description>Every Slack OAuth scope SlackVault requests and the data each one grants. All twelve are read scopes, so SlackVault cannot post, edit or delete anything.</description>
+    </item>
     <item>
       <title>Moving to SlackVault</title>
       <link>https://slackvault-docs.aoneahsan.com/compare/</link>
@@ -120,22 +200,6 @@
       <description>Zulip is a different chat model, hosted or self-hosted; SlackVault is for a team staying in Slack. Nothing imports between them. Where to start if Slack stays.</description>
     </item>
     <item>
-      <title>Frequently asked questions</title>
-      <link>https://slackvault-docs.aoneahsan.com/faq/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/faq/</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-      <category>docs</category>
-      <description>SlackVault questions and answers: security and privacy, where your archive is stored, what it costs, what it supports and how it behaves from day to day.</description>
-    </item>
-    <item>
-      <title>Search &amp; export</title>
-      <link>https://slackvault-docs.aoneahsan.com/guides/search-and-export/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/guides/search-and-export/</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-      <category>guides</category>
-      <description>Search your backed-up Slack messages, files, people and channels in the web app, then export a channel or the whole archive to JSON, CSV, HTML or Markdown.</description>
-    </item>
-    <item>
       <title>White-label and licensing</title>
       <link>https://slackvault-docs.aoneahsan.com/white-label/</link>
       <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/white-label/</guid>
@@ -200,60 +264,12 @@
       <description>The condensed 5-minute path to your first Slack backup with SlackVault — create the Slack app, configure Firebase, install the extension, and connect.</description>
     </item>
     <item>
-      <title>The browser extension</title>
-      <link>https://slackvault-docs.aoneahsan.com/guides/browser-extension/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/guides/browser-extension/</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
-      <category>guides</category>
-      <description>Install the SlackVault browser extension, the Manifest V3 part that runs the Slack sync from your browser: loading it unpacked, the popup and troubleshooting.</description>
-    </item>
-    <item>
-      <title>Syncing &amp; browsing your archive</title>
-      <link>https://slackvault-docs.aoneahsan.com/guides/syncing-and-archive/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/guides/syncing-and-archive/</guid>
-      <pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate>
-      <category>guides</category>
-      <description>How a SlackVault sync works, a full pass first and then only what is new, what each run captures, and how to browse archived channels, threads and files.</description>
-    </item>
-    <item>
-      <title>Introduction to SlackVault</title>
-      <link>https://slackvault-docs.aoneahsan.com/intro/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/intro/</guid>
-      <pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate>
-      <category>docs</category>
-      <description>SlackVault is a zero-cost Slack backup: connect a workspace, sync messages to your own Firebase project from a browser extension, then search and export them.</description>
-    </item>
-    <item>
-      <title>Architecture</title>
-      <link>https://slackvault-docs.aoneahsan.com/reference/architecture/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/reference/architecture/</guid>
-      <pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate>
-      <category>reference</category>
-      <description>How SlackVault&apos;s four parts, the website, the browser extension, a Cloudflare Worker and the Slack app, work together to back up Slack with no server costs.</description>
-    </item>
-    <item>
-      <title>Archive data model</title>
-      <link>https://slackvault-docs.aoneahsan.com/reference/data-model/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/reference/data-model/</guid>
-      <pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate>
-      <category>reference</category>
-      <description>How SlackVault lays out your Slack backup in Cloud Firestore: the collections it writes, and the shape of each message, channel, member and file record.</description>
-    </item>
-    <item>
       <title>Feature catalog</title>
       <link>https://slackvault-docs.aoneahsan.com/reference/features/</link>
       <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/reference/features/</guid>
       <pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate>
       <category>reference</category>
       <description>Every SlackVault feature — message backup, file storage, full-text search, exports, automatic sync, granular control, and full data ownership.</description>
-    </item>
-    <item>
-      <title>About the author</title>
-      <link>https://slackvault-docs.aoneahsan.com/about-the-author/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/about-the-author/</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 GMT</pubDate>
-      <category>docs</category>
-      <description>SlackVault is built and maintained by Ahsan Mahmood, a full-stack engineer focused on React, Capacitor and zero-cost, privacy-respecting products.</description>
     </item>
     <item>
       <title>Configure Firebase</title>
@@ -270,22 +286,6 @@
       <pubDate>Tue, 23 Jun 2026 00:00:00 GMT</pubDate>
       <category>guides</category>
       <description>Create a Slack app from the SlackVault manifest, copy your credentials, and install it to your workspace. All requested OAuth scopes are read-only.</description>
-    </item>
-    <item>
-      <title>Slack API &amp; rate limits</title>
-      <link>https://slackvault-docs.aoneahsan.com/reference/api-and-rate-limits/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/reference/api-and-rate-limits/</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 GMT</pubDate>
-      <category>reference</category>
-      <description>The Slack Web API endpoints SlackVault reads from, the rate-limit tiers Slack puts them in, how a sync paces itself, and how long a first sync takes by size.</description>
-    </item>
-    <item>
-      <title>Slack OAuth scopes</title>
-      <link>https://slackvault-docs.aoneahsan.com/reference/slack-scopes/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/reference/slack-scopes/</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 GMT</pubDate>
-      <category>reference</category>
-      <description>Every Slack OAuth scope SlackVault requests and the data each one grants. All twelve are read scopes, so SlackVault cannot post, edit or delete anything.</description>
     </item>
   </channel>
 </rss>

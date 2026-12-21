@@ -80,3 +80,4 @@ today. Prices are on https://slackvault.aoneahsan.com/white-label/pricing, read 
 - [Sitemap](https://slackvault-docs.aoneahsan.com/sitemap/): every docs page, grouped by section.
 - [New and changed guides](https://slackvault-docs.aoneahsan.com/feed/): newest change first; RSS at https://slackvault-docs.aoneahsan.com/feed.xml
 - [More from Zaions](https://slackvault-docs.aoneahsan.com/ecosystem/): the other apps built by Ahsan Mahmood and the Zaions team.
+- [About the developer](https://slackvault-docs.aoneahsan.com/about-developer/): who builds SlackVault (Ahsan Mahmood and the Zaions team), why, and its dated journey; the website's copy is https://slackvault.aoneahsan.com/about-developer
