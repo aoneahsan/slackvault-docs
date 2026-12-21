@@ -1,0 +1,2718 @@
+# SlackVault docs
+
+> SlackVault copies the messages, threads and reactions your Slack plan still returns into a Firebase project that belongs to you.
+
+# SlackVault documentation
+
+Source: https://slackvault-docs.aoneahsan.com/
+
+SlackVault copies the messages, threads and reactions your Slack plan still returns into a Firebase project that belongs to you, and gives you a web app to read, search and export them. It never writes to Slack, and it is not made by or connected to Slack.
+These docs are for the person doing the setup: usually whoever looks after the workspace, with permission to install a Slack app and a Google account for Firebase. Nothing here needs a server or a paid plan. You create three things that stay yours (a Slack app, a Firebase project and the browser extension) and SlackVault connects them.
+Read them in order the first time and the whole setup is one sitting. Later, come back for the reference pages: which Slack scopes do what, how the archive is laid out in Firestore, why a sync of a large workspace takes the time it does, and how to move over from Slack’s own export or another backup tool. When something here disagrees with what you see in the app, the app is right and this page is the bug.
+
+## Start here
+
+- Check what you need A workspace where you can install an app, a Google account, and Chrome, Edge or Brave.
+
+- Create the Slack app From the SlackVault manifest, with read-only scopes, installed to your workspace.
+
+- Connect your Firebase project Turn on Firestore, copy the web config, and set the rules that keep it yours.
+
+- Load the browser extension It does the syncing, every 15 minutes while your browser is open.
+
+- Run the first sync A full pass first, then only what is new; then browse what it kept.
+
+## How the pieces fit together
+
+Five things take part in a SlackVault setup, and three of them are yours. Most confusion during setup comes from not knowing which piece is talking to which, so here they are with what each one can see.
+
+- The Slack app. Slack’s record of what SlackVault may do in your workspace: twelve read scopes and nothing else. It is what you approve on Slack’s consent screen. Read more
+- The web app at slackvault.aoneahsan.com. Where you sign in with Google, start the Slack connection, paste your Firebase config, and later read, search, export and import. It reads your archive straight from your Firebase project. Read more
+- The browser extension. The only piece that calls Slack’s API and the only piece that writes the archive. It runs in Chrome, Edge or Brave, every 15 minutes, while the browser is open. Read more
+- The Cloudflare Worker. A small piece of ours that swaps Slack’s sign-in code for a token, and an expiring token for a fresh one. It holds the Slack app secret so neither the website nor the extension has to, and it never sees a message. Read more
+- Your Firebase project. Cloud Firestore in a project you create with your own Google account. The archive lives here and nowhere else; we have no access to it. Read more
+The website and the extension talk through a channel Chrome only opens to the SlackVault website, so no other page you visit can hand the extension a token or read one from it. Once you see that the extension is the worker and the website is the window, most of the troubleshooting map further down explains itself.
+
+## Setup in one sitting
+
+Have these ready before you start: permission to install an app in the Slack workspace, a Google account for Firebase (the same one you will sign in to SlackVault with is simplest), and Chrome, Edge or Brave on a computer that is usually on during the working day. The extension can only sync while that browser is open, so a laptop that lives in a drawer makes a poor host.
+
+- Sign in to the web app with Google and open Get Started. It shows three steps: Connect Slack, Configure Firebase and Install Extension, and each opens only once the one before it is done.
+- Connect Slack. Slack shows its consent screen with the read scopes; approve, and you come back to the web app with the workspace connected. Read more
+- Create the Firebase project and switch on Cloud Firestore. Pick the database location with care: Firestore does not let you move it later. Firebase may offer a test mode while creating the database; it leaves the data open for a while, so replace it with SlackVault’s rules in step 5 before the first sync. Read more
+- Paste the project’s web config into Configure Firebase. Paste the object itself, the part between the braces with apiKey, authDomain and projectId, not the whole script around it. SlackVault tries the project before saving.
+- Publish the security rules. The Firebase setup page in the web app prints them with your Google address already in place, so only that account can read or write the archive. Copy them into the Rules tab of Firestore and publish. Read more
+- Load the extension: download the ZIP from the install page, unpack it to a folder you will keep, turn on developer mode on your browser’s extensions page and choose Load unpacked. Read more
+- Go back to the web app. It hands the extension your Slack connection and a sign-in to your Firebase project; the extension popup should now show your workspace instead of “Setup Required”.
+- Start the first sync with Sync Now in the popup. Leave the browser open until it finishes; the progress bar in the popup and on the dashboard shows how far it has got.
+Deleting the unpacked folder later removes the extension, so put it somewhere you will not tidy away. When a new version comes out, it is loaded the same way, because an unpacked extension does not update itself.
+
+## Your first task: find one old decision
+
+A fresh archive is easiest to trust once you have used it for something real. A good first task is the one SlackVault was built for: find a decision that is about to drop out of Slack’s window, and keep a copy you can hand to someone.
+
+- Open the archive in the web app and pick the channel where the decision was made.
+- Scroll back. Messages load newest first, a page at a time, and a message with replies opens its thread with the replies in the order they were written.
+- If you remember a word from it, use search and hold it to that channel. Search checks the newest 50 messages that fit, so the channel filter is what lets it reach back.
+- Export that channel as Markdown or HTML for a person to read, or as JSON if a script will read it. Pick a date range to keep the file small. Read more
+If the thread is not there at all, check the first sync finished, then check the date: anything older than your Slack plan showed on the day of the first sync was already out of reach.
+
+## Bringing older history in
+
+The sync starts from whatever Slack still returns on the day you install it. If a workspace owner downloaded a Slack export earlier, or you exported from SlackVault in another browser, the Import page can add that history to the same archive.
+Import reads one JSON file, not a ZIP. A SlackVault export is already one file. A Slack export is a ZIP of many small files, one folder per channel, so it has to be merged into one file first; the comparison page on Slack’s own plans has a short command that does it with jq, for public channels. Private channels and direct messages come in separate export files that the command does not cover.
+Connect the workspace before importing: the Import page writes into a connected workspace and says so if there is none. It then asks how to treat what is already there.
+
+- Merge: adds new records and updates the ones that already exist. The safe choice almost every time.
+- Skip Duplicates: only adds new records and leaves existing ones untouched.
+- Replace: deletes all existing data for the workspace and imports the file fresh. Use it only when you mean it.
+When it finishes, the page lists how many messages, files, users and channels came in, how many were skipped as duplicates and how many errors there were. Messages from the import and from the sync sit side by side, so search and export treat them the same.
+
+## Popular guides
+
+- Quick start The whole setup on one page, for when you have done this before.
+
+- Search and export Find a thread by channel, person and date, and export to JSON, CSV, HTML or Markdown.
+
+- Slack OAuth scopes Every scope SlackVault asks for, what it reads, and why none of them can write.
+
+- Data model How messages, channels, members and file records are laid out in Firestore.
+
+- Architecture The website, the extension, the Cloudflare Worker and the Slack app, and what each one sees.
+
+- Slack API and rate limits Which Slack endpoints are read and roughly how long a first sync takes by workspace size.
+
+- Feature catalog Everything SlackVault does today, and the parts it leaves out on purpose.
+
+- Moving to SlackVault Coming from Slack’s export, Slackdump, Backupery or another chat app, with dated prices and sources.
+
+- White-label and licensing Running SlackVault for the teams you look after, under your own name.
+
+- Frequently asked questions Privacy, where the data sits, costs and what is supported.
+
+## What happens every 15 minutes
+
+The extension sets a browser alarm for every 15 minutes. Each time it fires, the extension makes one run through the workspace: it checks it still holds a sign-in for your Firebase project, reads the workspace details and member list, lists every conversation it can see, then asks each one only for what arrived since the last run, and fetches the replies of new threads.
+Slack limits how fast any app may read, so the extension waits 200 milliseconds between conversations and 400 milliseconds between thread fetches. If Slack still says “too many requests” for a thread, that thread is skipped for the run and noted in the log; the run does not fail. A Firebase sign-in lasts about an hour, and the extension renews it during long runs.
+You can watch a run happen. The popup shows a progress bar and may name the channel it is reading. An open dashboard tab in the web app shows the same progress live, but only as a phase and counts: a message passed to a web page can be read by any script on that page, so private channel names stay inside the extension. When a run ends, the totals and the time of the next scheduled sync update in both places.
+If the browser was closed overnight, nothing ran overnight. The next run asks for everything since the last one, so a gap closes by itself, as long as the missing messages are still inside your Slack plan’s window. If the extension has no Firebase project for the workspace, the run stops and says so rather than writing anywhere else.
+
+## Where things live in your Firestore
+
+Open Firestore in the Firebase console and you will find the archive in plain collections whose names start with sv_: sv_workspaces, sv_channels, sv_messages, sv_users, sv_files and sv_sync_status. Each message is its own document with its workspace, channel, author, timestamp and thread, so you can query them from your own code as easily as SlackVault does.
+The web app always asks Firestore for a limited page (20 documents by default, 50 at most), which keeps a busy archive inside the free tier’s daily reads. If a query you run yourself asks for an index, Firestore’s error message includes a link that creates it.
+
+### Files are the exception
+
+sv_files holds a record of every shared file: its name, type and the channels it appeared in. The bytes are not in your project. When file copying is switched on in the extension build, each file is uploaded to FilesHub, our file storage, at a public link that is hard to guess but opens for anyone who has it.
+
+## Glossary
+
+The terms these docs use, in the sense they use them.
+
+- Archive: the sv_ collections in your Firestore for one or more workspaces.
+- Incremental run: any run after the first, which asks Slack only for what is new.
+- User token: the Slack token SlackVault reads with. It acts as you, so it sees the private channels and direct messages you can see, and no others.
+- Token rotation: Slack’s setting that makes tokens expire; the Worker refreshes them.
+- Web config: the block of Firebase settings, apiKey to appId, that names your project.
+- Security rules: Firestore’s access rules. SlackVault’s allow one Google account and nobody else.
+- Unpacked extension: an extension loaded from a folder in developer mode instead of from a store.
+- Workspace: one connected Slack workspace. Its records carry its workspace ID, so two workspaces in one project never mix.
+- Sync Now: the popup button that starts a run straight away instead of waiting for the next 15-minute mark.
+- Popup: the small window that opens from the extension’s toolbar icon, with Sync Now and the last sync time.
+- Slack export: the archive a workspace owner downloads from Slack. Merged into one JSON file, it can be imported.
+
+## Troubleshooting map
+
+Find what you are seeing, then go where it points. Most problems are one of these.
+
+- The popup says “Setup Required”. The extension has no Slack connection yet. Authorise SlackVault on the website; the workspace is handed to the extension by itself.
+- The popup says “Almost there”. Slack is connected but the extension does not know your Firebase project. Finish Configure Firebase on the website.
+- “Invalid JSON format” when pasting the config. Paste only the config object, braces included, not the surrounding JavaScript. Read more
+- “Could not connect to Firebase”. Check the projectId is right and that Cloud Firestore has been created in that project. Read more
+- “Could not reach the extension” on the website. The extension is not loaded in this browser, or it was removed with its folder. Load it again from the install page. Read more
+- Writes fail with “permission denied”. The rules were not published, or you are signed in with a different Google account from the one in the rules.
+- A private channel is missing. SlackVault reads as you, so it only sees private channels you are a member of. Read more
+- Old messages are missing. They were outside your Slack plan’s window before the first sync, and no app can fetch them now. The page on Slack’s own plans explains the window. Read more
+- Search does not find an old message. Search checks the newest 50 messages that fit. Hold it to the channel, or open the channel and scroll. Read more
+- Nothing synced since yesterday. The browser with the extension was closed. Open it; the next run catches up. Read more
+- A new version came out but nothing changed. Unpacked extensions do not update themselves. Load the new build the same way you loaded the first. Read more
+
+## Keeping it healthy, a few minutes a week
+
+An archive nobody looks at can stop growing without anyone noticing, usually because the browser that ran it moved to another machine. A short weekly look catches that.
+
+- Open the popup or Settings in the web app and read the last sync time. Anything older than a working day means the browser has not been running.
+- Glance at the storage figures in Settings, which split the archive into messages, files and attachments, user profiles, and metadata and indexes.
+- Once a month, open Usage in the Firebase console. Your project’s quota is yours, and Google, not us, bills anything past the free tier.
+- Check the install page now and then: it always carries the current extension build, and an unpacked extension never fetches one by itself. Read more
+
+## Pausing or leaving cleanly
+
+There are two switches in Settings and they do different things. Disconnect Workspace stops automatic syncing and removes your Slack token, and keeps everything already backed up: right for a project that has ended. Delete all data removes messages and threads, files and attachments, member profiles, channel information and sync history from the archive, after you type a confirmation.
+Removing every trace takes three separate steps, because the pieces sit in places you control: revoke the app in Slack, delete the archive from your Firebase project (or the whole project), then delete your SlackVault account. The product site’s account deletion page walks through each one.
+
+## Limits to know before you rely on it
+
+SlackVault is read-only, so there is no way to send the archive back into Slack. It cannot fetch what Slack no longer returns to apps. It does not run in Firefox or Safari, it is not in any extension store yet, and it does not sync from a server. Search is for recent things; export is for everything. It offers no legal hold or e-discovery.
+If one of those is a deal-breaker, the comparison pages in these docs cover the alternatives fairly, including when Slack’s own paid plans are the simpler answer.
+
+## Before you start
+
+### Do I need to be a Slack admin?
+
+You need permission to install an app in the workspace. On many workspaces that is an admin or owner; others let members install apps that only read.
+
+### How long does the setup take?
+
+Most of it is creating the Slack app and the Firebase project, each a few minutes in their consoles. The first sync of a large workspace takes longer because Slack limits how fast any app can read.
+
+### Where do my messages end up?
+
+In Cloud Firestore inside your Firebase project. SlackVault has no database of its own holding them. File copies, when switched on, go to FilesHub at a public, hard-to-guess link instead.
+
+### Does the archive keep growing if I close my browser?
+
+No. The extension does the syncing, so nothing runs while the browser is closed. The next run catches up on whatever Slack still returns.
+
+### What does SlackVault cost?
+
+Nothing. Your Firebase project is free within Google’s free tier; past it, Google bills you directly for your own project.
+
+## The app, the price and the download
+
+The archive itself lives in the web app. The extension install page has the current build and the steps for loading it, since it is not in a browser store yet.
+Open the SlackVault web app See SlackVault pricing Download the browser extension
+Built by Ahsan Mahmood at Zaions. Last updated December 21, 2026 .
+
+---
+
+# About the author
+
+Source: https://slackvault-docs.aoneahsan.com/about-the-author/
+
+SlackVault is built and maintained by Ahsan Mahmood .
+Full-stack engineer focused on React, Capacitor, and zero-cost, privacy-respecting products.
+
+- Portfolio: aoneahsan.com
+
+- LinkedIn: linkedin.com/in/aoneahsan
+
+- GitHub: github.com/aoneahsan
+
+- npm: npmjs.com/~aoneahsan
+
+- Email: aoneahsan@gmail.com
+
+## About SlackVault
+
+SlackVault grew out of a simple idea: your Slack history is your data, and keeping a portable,
+searchable copy of it shouldn't cost money or hand control to a vendor. The result is a zero-cost
+platform where the browser does the work and your archive lives in your own Firebase project.
+
+- Product / web app: slackvault.aoneahsan.com
+
+- Documentation: you're reading it.
+
+## Support the project
+
+If SlackVault saved you time, you can support continued development at
+aoneahsan.com/payment .
+
+Edit this page
+Last updated on Jun 23, 2026 by Ahsan Mahmood
+
+---
+
+# Get SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/apps/
+
+Run your archive from the web app, and keep these docs a tab away.
+SlackVault web app
+
+## In your browser
+
+Connect your Slack workspace, keep its history, and search it from the web app.
+Open SlackVault Documentation
+
+## These docs
+
+Installation, a quick start, and how the archive works.
+You're reading it
+
+---
+
+# Moving to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/
+
+If you already use something to keep your Slack history, find it below. Each guide says what carries over, what doesn't, and the
+steps, with that product's plans and features from its own pages. Some have no real path between them, and those pages say so.
+
+Last checked December 20, 2026. The site for Backupery for Slack and Backupery for Slack Export did not open that day, so those facts are from November 7, 2026. SlackVault is not affiliated with or endorsed by Slack.
+
+- Slack (own plans and export)
+- Backupery for Slack
+- Backupery for Slack Export
+- Slackdump
+- slack-archive
+- slack-export-viewer
+- ProBackup for Slack
+- SpinBackup for Slack (Spin.AI)
+- SysCloud Backup for Slack
+- Mattermost
+- Rocket.Chat
+- Zulip
+- Pumble
+
+To see them side by side, the product site has the comparison hub .
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Moving from Backupery for Slack to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/backupery-for-slack/
+
+Backupery for Slack is a paid desktop and cloud exporter: scheduled runs, exports per user, and HTML you can open offline. If a mature exporter that leaves files on a machine is what you want, it already does that.
+
+SlackVault suits a team that would rather pay nothing and keep a live archive in a Firebase project it owns, searched and exported from a web app instead of from files on one computer.
+
+## From exported files to a live archive
+
+- Leave your Backupery exports where they are. The HTML stays readable on its own, so there is nothing to convert for reading.
+
+- Send new messages to Firebase instead. That takes the Slack app , a Firebase project ( Firebase setup ) and the browser extension ; Syncing & your archive covers the first run.
+
+- Keep your last Backupery export as the record of anything older than Slack's API still returns.
+
+- Try the JSON export. Backupery's pages say its JSON export is compatible with Slack's import tools. If yours keeps Slack's layout, with users.json , channels.json and a folder per channel, try the merge below. We haven't tested it on a Backupery file, so check the counts on the Import page before relying on it.
+
+SlackVault's Import page reads one JSON file , not a ZIP, so a Slack export needs merging first. Unzip it and run this
+inside the folder that holds users.json and channels.json , with jq installed:
+
+```
+jq -n --slurpfile users users.json --slurpfile channels channels.json \
+
+--slurpfile msgs slackvault-import.json
+```
+
+Then upload slackvault-import.json on the Import page of the web app, as described in
+Search & export . Merge mode adds new records and updates
+existing ones. Private channels and DMs need their own export files, which this command doesn't cover.
+
+Backupery's site did not open for us on 20 December 2026, so the facts below are the ones we read on 7 November 2026. Open its page for today's prices.
+
+Last checked November 7, 2026. Check Backupery for Slack for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+Standard and Pro licenses | No listed price | Quote only: the pricing pages state that taxes may be added, but the price table itself did not render in the page we read | Their page |
+
+## Side by side
+
+What you need | SlackVault | Backupery for Slack |
+Saves public channel messages | Yes | Yes Their page |
+Saves private channel messages | Yes | Yes Their page |
+Saves direct messages and group DMs | Yes | Yes Their page |
+Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Yes : release notes cover thread presentation and pinned items from threads Their page |
+Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Yes Their page |
+Runs on its own on a schedule | Yes : Every 15 minutes, while the browser runs | Yes Their page |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Partly : desktop version writes to your disk; the cloud version's main storage is Backblaze B2 Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Not stated on the pages we checked |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : self-contained HTML and Slack-compatible JSON Their page |
+Works without workspace admin rights | Partly : No admin scopes, though a workspace can require approval for new apps | Yes : Synthetic mode in the desktop version Their page |
+Puts records back into Slack | No : No way yet to send records back into Slack | Partly : JSON export is compatible with Slack's import tools; re-import is done with Slack's tool Their page |
+Free plan with no time limit | Yes | Not stated on the pages we checked |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Moving from Backupery for Slack Export to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/backupery-for-slack-export/
+
+Backupery for Slack Export starts from the ZIP Slack gives a workspace, even a very large one, and turns it into readable HTML, downloading the files it links to. For e-discovery or records work on an export you already hold, that is exactly its job.
+
+SlackVault doesn't wait for an admin export. It copies the history continuously into your own storage while the workspace is in use. Both can start from the same ZIP.
+
+## Starting from the ZIP you already hold
+
+- Keep Backupery's HTML for reading. Nothing here replaces it.
+
+- Get SlackVault running: the Slack app first, then Firebase setup , then the browser extension .
+
+- Load the same ZIP:
+
+SlackVault's Import page reads one JSON file , not a ZIP, so a Slack export needs merging first. Unzip it and run this
+inside the folder that holds users.json and channels.json , with jq installed:
+
+```
+jq -n --slurpfile users users.json --slurpfile channels channels.json \
+
+--slurpfile msgs slackvault-import.json
+```
+
+Then upload slackvault-import.json on the Import page of the web app, as described in
+Search & export . Merge mode adds new records and updates
+existing ones. Private channels and DMs need their own export files, which this command doesn't cover.
+
+- Sync, so messages newer than the export keep arriving. Syncing & your archive explains what each run picks up.
+
+Backupery's site did not open for us on 20 December 2026, so the facts below are the ones we read on 7 November 2026. Open its page for today's prices.
+
+Last checked November 7, 2026. Check Backupery for Slack Export for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+License | No listed price | Quote only: no price table was readable on the product page; a customer quote on the page mentions a purchase but that is not a price list | Their page |
+
+## Side by side
+
+What you need | SlackVault | Backupery for Slack Export |
+Saves public channel messages | Yes | Yes : processes any Slack export, Free plan included Their page |
+Saves private channel messages | Yes | Partly : only what the Slack export already contains; selective processing of channels and DMs Their page |
+Saves direct messages and group DMs | Yes | Partly : only what the Slack export already contains Their page |
+Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Not stated on the pages we checked |
+Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Yes Their page |
+Runs on its own on a schedule | Yes : Every 15 minutes, while the browser runs | Not stated on the pages we checked |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Yes : self-contained HTML viewed offline Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Not stated on the pages we checked |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : HTML Their page |
+Works without workspace admin rights | Partly : No admin scopes, though a workspace can require approval for new apps | Not stated on the pages we checked |
+Puts records back into Slack | No : No way yet to send records back into Slack | Partly : transforms Enterprise Grid exports so they can be imported into a Slack workspace Their page |
+Free plan with no time limit | Yes | Not stated on the pages we checked |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Mattermost and SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/mattermost/
+
+Mattermost is self-hosted team chat; teams move to it so their history lives on their own servers. If you're ready to leave Slack and run the chat yourself, with retention and compliance export under your control, that is the move to make.
+
+SlackVault is for the other decision: the team keeps using Slack as it is, and only its messages are copied into your own Firebase project. SlackVault has no import from Mattermost and no export built for it.
+
+## If the team is staying on Slack
+
+Start with the Slack app , connect a Firebase project ( Firebase setup ), and load the browser extension . Syncing & your archive walks through the first sync.
+
+Mattermost's pages did not state whether it saves Slack's public or private channels, DMs, threads or files, runs on a schedule, works without admin rights, or puts records back into Slack. Those rows are hidden below.
+
+Last checked December 20, 2026. Check Mattermost for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+Entry | $0 / month | a free limited-use edition of Enterprise Advanced for technical evaluation | Their page |
+Professional | No listed price | Quote only (Contact Sales); up to 250 users | Their page |
+Enterprise | No listed price | Quote only (Contact sales) | Their page |
+
+## Side by side
+
+What you need | SlackVault | Mattermost |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Yes : self-hosted: your data stays on your infrastructure Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Yes : core search up to 3 million posts; Elasticsearch beyond Their page |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Partly : compliance export and channel export listed under Enterprise Their page |
+Free plan with no time limit | Yes | Partly : Entry is free and limited-use, for evaluation Their page |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Moving from ProBackup for Slack to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/probackup/
+
+ProBackup is a paid backup service that snapshots channels, DMs, threads and files every 24 hours and can restore copies back into Slack. If restoring is why you pay for it, stay: SlackVault can't restore into Slack, and it can't read a ProBackup backup either.
+
+SlackVault suits a team without a backup budget yet that wants its messages in a Firebase project it owns, with no monthly fee. Moving for that reason means a period with both running.
+
+## Overlapping, then cancelling
+
+- Start SlackVault beside ProBackup. Set up the Slack app , Firebase setup and the browser extension , then run the first sync ( Syncing & your archive ).
+
+- Leave both running for a while.
+
+- Before you cancel, download what you want to keep through ProBackup's own export, and keep that file. SlackVault's importer won't read it.
+
+- Cancel on ProBackup's side once your Firebase project holds what you need.
+
+Last checked December 20, 2026. Check ProBackup for Slack for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+Plus | $25 / month | billed annually; $31 billed monthly; priced by storage, with tiers listed from 10 GB to 2,500 GB; 6 month backup history | Their page |
+Pro | $38 / month | billed annually; $47 billed monthly; 2 year backup history | Their page |
+Premium | $69 / month | billed annually; $86 billed monthly; storage tiers listed from 25 GB; 4 year backup history | Their page |
+
+## Side by side
+
+What you need | SlackVault | ProBackup for Slack |
+Saves public channel messages | Yes | Yes : on workspaces connected since 29 May 2025 the backup holds the latest messages from before connecting and everything after Their page |
+Saves private channel messages | Yes | Yes : those the connected user can access Their page |
+Saves direct messages and group DMs | Yes | Yes : those the connected user can access Their page |
+Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Yes Their page |
+Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Yes Their page |
+Runs on its own on a schedule | Yes : Every 15 minutes, while the browser runs | Yes : every 24 hours Their page |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Partly : stored encrypted in the AWS region you choose; Sync to Google Drive on Pro and Premium Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Partly : Global search from the Pro plan Their page |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : Excel export Their page |
+Works without workspace admin rights | Partly : No admin scopes, though a workspace can require approval for new apps | Not stated on the pages we checked |
+Puts records back into Slack | No : No way yet to send records back into Slack | Yes : messages and channels come back as new copies; nothing existing is overwritten Their page |
+Free plan with no time limit | Yes | Not stated on the pages we checked |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Pumble and SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/pumble/
+
+Pumble is hosted team chat whose free plan states unlimited users and unlimited message history, with nothing to run yourself. Getting that means switching the team to Pumble.
+
+SlackVault suits a team whose integrations, habits and partners are in Slack, where the goal is to keep that history safe rather than move everyone to another app. It has no import from Pumble.
+
+## Where to start
+
+Set up the Slack app , point it at a Firebase project ( Firebase setup ) and load the browser extension ; the first sync is in Syncing & your archive .
+
+Pumble's pages did not state whether it saves Slack's public or private channels, DMs or threads, runs on a schedule, keeps the copy in storage you control, exports to open formats, works without admin rights, or puts records back into Slack. Those rows are left out.
+
+Last checked December 20, 2026. Check Pumble for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+Free | $0 / month | unlimited users, unlimited chat history, 10 GB storage per workspace, free forever | Their page |
+Pro | $2.49 / month | per seat, billed annually; $2.99 billed monthly; 10 GB storage per seat | Their page |
+Business | $3.99 / month | per seat, billed annually; $4.99 billed monthly; 20 GB storage per seat | Their page |
+Enterprise | $6.99 / month | per seat, billed annually; $7.99 billed monthly; 100 GB storage per seat | Their page |
+
+## Side by side
+
+What you need | SlackVault | Pumble |
+Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Partly : 10 GB per workspace on Free; 10, 20 or 100 GB per seat on paid plans Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Partly : files can be searched later via the File browser Their page |
+Free plan with no time limit | Yes | Yes Their page |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Rocket.Chat and SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/rocket-chat/
+
+Rocket.Chat is open-source team chat you host yourself, with retention policies and exports built in and a free edition to start on. If you want to own the chat itself, it is a real option, and it means moving the team.
+
+SlackVault is for when leaving Slack isn't on the table and the only thing missing is a lasting copy of what was said and shared. It copies Slack's messages into your Firebase project and has no import from Rocket.Chat.
+
+## Starting with SlackVault instead
+
+Three pieces: a Slack app you own ( Slack app ), a Firebase project ( Firebase setup ) and the browser extension . Then follow Syncing & your archive for the first run.
+
+Rocket.Chat's pages did not say whether it saves Slack's public or private channels, DMs, threads or files, syncs on a schedule, works without admin rights, or sends records back into Slack, so those rows are not in the table.
+
+Last checked December 20, 2026. Check Rocket.Chat for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+Starter | $0 / month | self-managed; free for up to 50 users | Their page |
+Community Edition | $0 / month | free; its plans page says it is not suited to production use by organizations that depend on it | Their page |
+Commercial, Government and Defense plans | No listed price | Quote only (Get pricing) | Their page |
+
+## Side by side
+
+What you need | SlackVault | Rocket.Chat |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Yes : self-managed workspace Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Yes : searchable chat history; message search and export Their page |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : message search and export; compliance-ready reports and exports Their page |
+Free plan with no time limit | Yes | Yes : Starter is free up to 50 users Their page |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Moving from Slack's own export to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/slack/
+
+Slack is the chat itself. Its paid plans keep unlimited history inside Slack, searchable where people already work, and if your team can pay per user, that is the simplest answer with nothing extra to run.
+
+SlackVault is for a team staying on the free plan for now. It copies messages and threads into your own Firebase project every 15 minutes while a browser with the extension is running. You don't leave Slack for this, and nobody on the team changes how they work.
+
+## The steps
+
+- Sync soon, because the window moves. SlackVault can copy only what Slack's API still returns for your plan, and anything that slides out before a sync saves it is out of reach. Create the Slack app , your Firebase project ( Firebase setup ) and the browser extension , then run the first sync as Syncing & your archive describes.
+
+- Load an export if a workspace owner or admin has one from Slack. Merge it into one file first:
+
+SlackVault's Import page reads one JSON file , not a ZIP, so a Slack export needs merging first. Unzip it and run this
+inside the folder that holds users.json and channels.json , with jq installed:
+
+```
+jq -n --slurpfile users users.json --slurpfile channels channels.json \
+
+--slurpfile msgs slackvault-import.json
+```
+
+Then upload slackvault-import.json on the Import page of the web app, as described in
+Search & export . Merge mode adds new records and updates
+existing ones. Private channels and DMs need their own export files, which this command doesn't cover.
+
+- Know what happens if you upgrade later. There is no way yet to send records back into Slack. The history in your Firebase project stays there and doesn't flow back.
+
+Last checked December 20, 2026. Check Slack (own plans and export) for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+Free | $0 / month | free forever; 90 days of message history | Their page |
+Pro | $8.75 / month | per user, when paying monthly; $7.25 per user per month when paying annually; a 50% off for 3 months promotion was shown on the page | Their page |
+Business+ | $18 / month | per user, when paying monthly; $15 per user per month when paying annually; a 50% off for 3 months promotion was shown on the page | Their page |
+Enterprise+ | No listed price | Quote only (Contact sales) | Their page |
+
+## Side by side
+
+What you need | SlackVault | Slack (own plans and export) |
+Saves public channel messages | Yes | Yes Their page |
+Saves private channel messages | Yes | Partly : Business+ and Enterprise only, and owners must apply for this export type Their page |
+Saves direct messages and group DMs | Yes | Partly : Business+ and Enterprise only, and owners must apply for this export type Their page |
+Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Not stated on the pages we checked |
+Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Partly : exports carry file links, not the files; free workspaces get links from the last 90 days only Their page |
+Runs on its own on a schedule | Yes : Every 15 minutes, while the browser runs | Partly : recurring exports on Business+ only, after approval Their page |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Yes : a ZIP you download Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Partly : 90-day limit on the Free plan; unlimited on paid plans Their page |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : JSON Their page |
+Works without workspace admin rights | Partly : No admin scopes, though a workspace can require approval for new apps | No : Workspace Owners and Admins run exports Their page |
+Puts records back into Slack | No : No way yet to send records back into Slack | Yes : import tool moves member, message and channel data between workspaces Their page |
+Free plan with no time limit | Yes | Yes Their page |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Moving from slack-archive to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/slack-archive/
+
+slack-archive is an open-source Node tool. One run with a user token pulls channels, DMs and files into a static HTML archive plus JSON, meant to open decades from now, and you re-run it when you choose. For a free, one-off copy, that is all you need.
+
+SlackVault is for when nobody should have to remember a run: a copy every 15 minutes, searchable from a web app rather than a folder of files.
+
+## Running the two side by side
+
+There's no import path. slack-archive's JSON isn't in the shape SlackVault's importer reads, and its HTML files keep working as they are, so nothing needs converting.
+
+- Keep the folder slack-archive wrote. It is your record of anything Slack's API no longer returns, and it holds the files too.
+
+- Install the pieces: a Slack app ( Slack app ), a Firebase project ( Firebase setup ) and the browser extension .
+
+- Run a first sync. It starts from what Slack's API returns today, so expect overlap with your HTML archive, not a join between the two. Syncing & your archive has the details.
+
+Last checked December 20, 2026. Check slack-archive for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+Open source | $0 / one time | No cloud, free | Their page |
+
+## Side by side
+
+What you need | SlackVault | slack-archive |
+Saves public channel messages | Yes | Yes Their page |
+Saves private channel messages | Yes | Yes Their page |
+Saves direct messages and group DMs | Yes | Yes : DMs and multi-person DMs Their page |
+Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Not stated on the pages we checked |
+Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Yes Their page |
+Runs on its own on a schedule | Yes : Every 15 minutes, while the browser runs | Not stated on the pages we checked |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Yes Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Yes : basic search Their page |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : static HTML and JSON Their page |
+Works without workspace admin rights | Partly : No admin scopes, though a workspace can require approval for new apps | Not stated on the pages we checked |
+Puts records back into Slack | No : No way yet to send records back into Slack | Not stated on the pages we checked |
+Free plan with no time limit | Yes | Yes Their page |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Moving from slack-export-viewer to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/slack-export-viewer/
+
+slack-export-viewer is an open-source Python viewer that turns a Slack export ZIP into a browsable page or a static site. If you already have an export and only need a quick way to scroll it, or to host it for the team, it does that well.
+
+SlackVault answers a different problem: getting the history out in the first place, continuously, private channels and DMs included. The export you view today is exactly what its importer needs.
+
+## Loading the export you already view
+
+- Set SlackVault up once: Slack app , Firebase setup , then the browser extension .
+
+- Merge and load the same export:
+
+SlackVault's Import page reads one JSON file , not a ZIP, so a Slack export needs merging first. Unzip it and run this
+inside the folder that holds users.json and channels.json , with jq installed:
+
+```
+jq -n --slurpfile users users.json --slurpfile channels channels.json \
+
+--slurpfile msgs slackvault-import.json
+```
+
+Then upload slackvault-import.json on the Import page of the web app, as described in
+Search & export . Merge mode adds new records and updates
+existing ones. Private channels and DMs need their own export files, which this command doesn't cover.
+
+- Sync, so history keeps building after the export's date. See Syncing & your archive .
+
+slack-export-viewer's pages did not state whether it covers private channels, DMs, threads or files, runs on a schedule, searches, needs admin rights, puts records back into Slack or has a free plan, so those rows are left out of the table below.
+
+Last checked December 20, 2026. Check slack-export-viewer for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+No price is stated on the pages we checked.
+
+## Side by side
+
+What you need | SlackVault | slack-export-viewer |
+Saves public channel messages | Yes | Yes : views whatever the export holds; Slack's free export is public channels Their page |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Yes : runs on your machine or your own server Their page |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : HTML for a static website Their page |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Moving from Slackdump to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/slackdump/
+
+Slackdump is an open-source command-line tool that archives public and private messages, threads, files and emojis to your computer without admin rights. If you're at home in a terminal and want a free, local, scriptable archive with its own viewer and converters, it is hard to improve on.
+
+SlackVault suits a team where nobody wants to run a terminal. The archive keeps itself current from a browser extension, and the whole team reads it in a web app.
+
+## Bringing a Slackdump archive across
+
+- Use Slackdump's Slack Export format. Its README lists that format, and it is the one to use; Slackdump's own archive and SQLite formats aren't something SlackVault's importer reads. Its README has the commands.
+
+- Set up the receiving end. Slack app , Firebase setup and the browser extension , in that order.
+
+- Unzip the result and merge it. We haven't tested this on a Slackdump file, so check the counts on the Import page:
+
+SlackVault's Import page reads one JSON file , not a ZIP, so a Slack export needs merging first. Unzip it and run this
+inside the folder that holds users.json and channels.json , with jq installed:
+
+```
+jq -n --slurpfile users users.json --slurpfile channels channels.json \
+
+--slurpfile msgs slackvault-import.json
+```
+
+Then upload slackvault-import.json on the Import page of the web app, as described in
+Search & export . Merge mode adds new records and updates
+existing ones. Private channels and DMs need their own export files, which this command doesn't cover.
+
+- Sync, and keep your Slackdump archive. From then on the extension copies new messages while your browser runs ( Syncing & your archive ). Your Slackdump folder holds real copies of your files on disk, and SlackVault handles files differently (see the limits below), so don't delete it.
+
+Last checked December 20, 2026. Check Slackdump for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+Open source | $0 / one time | GNU Affero General Public License v3.0 | Their page |
+
+## Side by side
+
+What you need | SlackVault | Slackdump |
+Saves public channel messages | Yes | Yes Their page |
+Saves private channel messages | Yes | Yes Their page |
+Saves direct messages and group DMs | Yes | Yes : private conversations Their page |
+Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Yes Their page |
+Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Yes Their page |
+Runs on its own on a schedule | Yes : Every 15 minutes, while the browser runs | Not stated on the pages we checked |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Yes : saved locally Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Yes : search mode for messages and files Their page |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : Slack Export, Mattermost mode, dump, SQLite or json+gz archive Their page |
+Works without workspace admin rights | Partly : No admin scopes, though a workspace can require approval for new apps | Yes Their page |
+Puts records back into Slack | No : No way yet to send records back into Slack | Not stated on the pages we checked |
+Free plan with no time limit | Yes | Yes Their page |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Moving from SpinBackup for Slack to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/spin-ai/
+
+SpinBackup is an enterprise backup and security platform. It takes daily Slack snapshots and restores messages to original or new channels, with retention policies, an SLA and a choice of cloud regions. SlackVault doesn't replace that.
+
+It suits a small team for which a $5,000 a year minimum is out of reach and a searchable copy of its messages in its own Firebase project is enough.
+
+## Before the subscription ends
+
+- Be sure you can do without restore. SlackVault has no retention policies or SLA, and it can't put messages back into Slack.
+
+- Run SlackVault beside SpinBackup. The Slack app , Firebase setup and browser extension pages take you to a first sync; Syncing & your archive explains it.
+
+- Download what you need through SpinBackup's local downloads while you still can. SlackVault's importer won't read those files, so keep them as they are.
+
+Last checked December 20, 2026. Check SpinBackup for Slack (Spin.AI) for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+SpinBackup | $3 / month | per user; minimum subscription $5,000 per year; Contact Sales | Their page |
+
+## Side by side
+
+What you need | SlackVault | SpinBackup for Slack (Spin.AI) |
+Saves public channel messages | Yes | Yes Their page |
+Saves private channel messages | Yes | Yes Their page |
+Saves direct messages and group DMs | Yes | Yes Their page |
+Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Yes Their page |
+Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Yes Their page |
+Runs on its own on a schedule | Yes : Every 15 minutes, while the browser runs | Yes : 1x or 3x daily Their page |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Partly : AWS, GCP, Azure or bring your own storage Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Not stated on the pages we checked |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : local downloads of backed-up data and metadata Their page |
+Works without workspace admin rights | Partly : No admin scopes, though a workspace can require approval for new apps | Not stated on the pages we checked |
+Puts records back into Slack | No : No way yet to send records back into Slack | Yes Their page |
+Free plan with no time limit | Yes | Not stated on the pages we checked |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Moving from SysCloud Backup for Slack to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/syscloud/
+
+SysCloud is a per-license backup service with unlimited retention, point-in-time snapshots and restore into Slack, and a new account needs at least 100 licenses across the apps it backs up. SlackVault suits a small team well under 100 people that wants the archive for free in its own Firebase project.
+
+SysCloud's page names JSON exports of threads, channels and direct messages. They follow its own layout, which SlackVault's importer doesn't read. So this is a fresh start, with your old exports kept beside it.
+
+## A fresh start, with your exports kept
+
+- Export what you want to keep from SysCloud, and store those files somewhere safe.
+
+- Connect SlackVault to your workspace: Slack app , Firebase setup , then the browser extension .
+
+- Run a first sync and compare. It copies what Slack's API returns for your plan today, which may be less than SysCloud holds. Weigh that before ending the contract. Syncing & your archive covers what a sync captures.
+
+Last checked December 20, 2026. Check SysCloud Backup for Slack for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+Backup license | $25 / year | the page's own summary says backup starts at $25 per license per year across the apps it covers, with volume discounts up to 47%; the Slack figure sits in a calculator we could not read; a new account needs at least 100 licenses across all apps | Their page |
+
+## Side by side
+
+What you need | SlackVault | SysCloud Backup for Slack |
+Saves public channel messages | Yes | Yes Their page |
+Saves private channel messages | Yes | Yes Their page |
+Saves direct messages and group DMs | Yes | Yes Their page |
+Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Yes Their page |
+Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Yes Their page |
+Runs on its own on a schedule | Yes : Every 15 minutes, while the browser runs | Yes Their page |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Not stated on the pages we checked |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Yes : keyword search across conversations, files, channels and user groups Their page |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : JSON Their page |
+Works without workspace admin rights | Partly : No admin scopes, though a workspace can require approval for new apps | Not stated on the pages we checked |
+Puts records back into Slack | No : No way yet to send records back into Slack | Yes Their page |
+Free plan with no time limit | Yes | Not stated on the pages we checked |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# Zulip and SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/compare/zulip/
+
+Zulip is open-source team chat, offered as a cloud service or self-hosted, with its own way of organising conversations and history limits set out plainly per plan. If the team is open to a different chat model, its free self-hosted option includes every feature and keeps history on your server.
+
+SlackVault is for a team that's staying in Slack and wants its channel and DM messages kept in its own Firebase project. Nothing imports from Zulip.
+
+## Keeping Slack and its history
+
+Create the Slack app , then a Firebase project ( Firebase setup ), then add the browser extension . Syncing & your archive picks up from there.
+
+Zulip's pages did not state whether it saves Slack's public or private channels, DMs, threads or files, runs on a schedule, works without admin rights, or puts records back into Slack. We left those rows out.
+
+Last checked December 20, 2026. Check Zulip for yourself . SlackVault is not affiliated with or endorsed by Slack.
+
+## Prices
+
+Plan | Price | Terms as listed | Source |
+Zulip Cloud Free | $0 / month | 10,000 messages of search history; 5 GB file storage total | Their page |
+Zulip Cloud Standard | $6.67 / month | per user, billed annually; $8 billed monthly; unlimited search history; 5 GB per user | Their page |
+Zulip Cloud Plus | $10 / month | per user, billed annually; $12 billed monthly; 25 GB per user | Their page |
+Self-hosted Free | $0 / month | all Zulip features included | Their page |
+Self-hosted Basic | $3.50 / month | per user, billed monthly | Their page |
+Self-hosted Business | $6.67 / month | per user, billed annually; $8 billed monthly; 25 users minimum | Their page |
+
+## Side by side
+
+What you need | SlackVault | Zulip |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Yes : self-hosting on your own servers Their page |
+Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Partly : Cloud Free: 10,000 messages of search history; Standard and above unlimited Their page |
+Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : export and import tools to move between cloud and self-hosting Their page |
+Free plan with no time limit | Yes | Yes Their page |
+
+## What SlackVault does not do
+
+- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
+- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
+- There is no way yet to send records back into Slack.
+- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
+- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
+- If saving one thread fails, the sync logs it and moves on without retrying those replies.
+- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
+- The extension and the Android app have no store listing yet, and the source code is in a private repository.
+
+Edit this page
+Last updated on Dec 20, 2026 by Ahsan Mahmood
+
+---
+
+# More from Zaions
+
+Source: https://slackvault-docs.aoneahsan.com/ecosystem/
+
+SlackVault is one of 25 products Ahsan Mahmood builds at Zaions. Most of them keep their own documentation site like this one; each card links to the product and, where there is one, to its docs.
+
+-
+
+## Rent Party
+
+A property game where the bank is handled for you and deeds stay put when play resumes.
+Visit Rent Party Rent Party docs
+
+-
+
+## LifeWell
+
+Keep what the people in your life told you and like, with a family tree across generations.
+Visit LifeWell LifeWell docs
+
+-
+
+## Native Update
+
+Live bundle updates for Capacitor, plus Flutter and React Native SDKs, with in-app review prompts.
+Visit Native Update Native Update docs
+
+-
+
+## Ahsan Mahmood
+
+The developer who wrote SlackVault: 29 live products, 25 npm packages and nine services for hire.
+Visit aoneahsan.com aoneahsan.com docs
+
+-
+
+## LabFlow
+
+Run a diagnostic lab: validation from draft to released, with billing, inventory and quality control.
+Visit LabFlow LabFlow docs
+
+-
+
+## Video Controls Plus
+
+A browser extension with audio boost to 400%, colour correction, notes and 40+ shortcuts.
+Visit Video Controls Plus Video Controls Plus docs
+
+-
+
+## ZTools
+
+Browser-friendly utilities on the web, Google Play and the Chrome Web Store, including a fair random picker.
+Visit ZTools ZTools docs
+
+-
+
+## windowsweep
+
+A Windows cleanup in 33 numbered sections, run with npx, that makes no network calls of its own.
+Visit windowsweep
+
+-
+
+## AchatAI
+
+Chat with people you pick, found by username, invite link or QR code; anonymous rooms need no account.
+Visit AchatAI AchatAI docs
+
+-
+
+## ClearHire
+
+Fifty-plus free career tools, a resume builder and a private tracker for job applications.
+Visit ClearHire ClearHire docs
+
+-
+
+## NetCage
+
+Android profiles that block Wi-Fi, mobile data or both for chosen apps on chosen days and times.
+Visit NetCage NetCage docs
+
+-
+
+## HabitForge
+
+Habit check-ins with friends, challenges and a leaderboard you can leave, on web and Android.
+Visit HabitForge HabitForge docs
+
+-
+
+## Empora
+
+One WordPress plugin for WooCommerce modules, with a web dashboard for licences and store connections.
+Visit Empora Empora docs
+
+-
+
+## Trizlink
+
+Link-in-bio pages, chosen slugs and a best-effort click count for every short link.
+Visit Trizlink Trizlink docs
+
+-
+
+## CallVault
+
+Android call recording with a library you can play back, search, annotate and export.
+Visit CallVault CallVault docs
+
+-
+
+## PregnancyPal
+
+Weekly pregnancy notes on nutrition and exercise, and a one-page report for doctor visits on paid plans.
+Visit PregnancyPal PregnancyPal docs
+
+-
+
+## Tilawah
+
+Self-paced Tajweed and Tafseer lessons with progress tracking, and booked one-on-one recitation.
+Visit Tilawah
+
+-
+
+## macleanup
+
+macOS cleanup where sections that delete ask first, and some move files to the Trash instead.
+Visit macleanup macleanup docs
+
+-
+
+## linux-cleanup
+
+An x86_64 Linux desktop app and an MIT command line; scan and dry run never delete.
+Visit linux-cleanup linux-cleanup docs
+
+-
+
+## Waylock
+
+Plans a route through your stops on Android and hands it to Google Maps; internal testing only so far.
+Visit Waylock Waylock docs
+
+-
+
+## Capacitor Auth Manager
+
+A Capacitor package that keeps Firebase out of the sign-in path.
+Visit Capacitor Auth Manager Capacitor Auth Manager docs
+
+-
+
+## Eat This
+
+Food suggestions by nutrient, mood or time of day, with a cheap pick and a note on when to ask a doctor.
+Visit Eat This Eat This docs
+
+-
+
+## SMS App
+
+Bulk texts from your own Android SIM, built from contacts or a CSV, held until you release them.
+Visit SMS App SMS App docs
+
+-
+
+## Strata Storage
+
+Zero-dependency storage for web, iOS and Android, with Keychain and encrypted preferences for secrets.
+Visit Strata Storage Strata Storage docs
+
+From the Zaions product roster, commit 18807c9, updated 2026-12-19.
+
+---
+
+# Frequently asked questions
+
+Source: https://slackvault-docs.aoneahsan.com/faq/
+
+## Security & privacy
+
+### Is my Slack data secure?
+
+Yes. Your data is stored in your Firebase project — SlackVault never sees, stores, or has
+access to it. The extension runs entirely in your browser, and data transfers happen directly
+between your browser and Slack / Firebase.
+
+### Who can access my backed-up data?
+
+Only you, and anyone you grant Firebase access to. Since the data lives in your own Firebase
+project, you control access through Firebase's security rules. SlackVault operators cannot access
+your Firebase project.
+
+### What happens to my Slack credentials?
+
+Your Slack OAuth token is stored locally in your browser's extension storage, and never sent to a SlackVault server. The token has read-only permissions — it cannot
+modify your Slack workspace.
+
+### Do you collect analytics on my Slack content?
+
+No. Slack message content is never used for analytics. The product website may use standard,
+blockable web analytics, but your archived Slack content is not analyzed.
+
+### What if SlackVault disappears?
+
+Your messages are safe. Because they're stored in your Firebase, you keep full access even if SlackVault
+stops existing. You can export it any time, and it's in standard formats (JSON / Firestore) that any
+tool can read.
+
+## Data storage
+
+### Where is my data stored?
+
+In your personal Firebase Firestore database. During setup you provide your own Firebase config, and
+all messages, users, channels, and file metadata go directly there. SlackVault has no database of
+your messages.
+
+### What about file attachments?
+
+File metadata is stored in Firestore. When file copying is switched on in our extension build, each file uploads to our file storage with public visibility: a hard-to-guess link that anyone holding it can open. It isn't private storage, and it isn't your Firebase project or Google Drive. Where copying is off, your archive keeps the file's details and Slack's link, which works only while Slack serves that file.
+
+### How much data can I store?
+
+Firebase's free Spark plan includes ~1 GiB of Firestore storage — roughly 500,000 messages. If you
+need more, Firebase's pay-as-you-go Blaze plan is about $0.18/GiB/month.
+
+### Can I delete my backed-up data?
+
+Yes, completely. You have full control over your Firebase project — delete individual messages,
+entire channels, or everything. SlackVault also offers a "Delete All Data" option that removes its
+collections from your Firebase.
+
+### Does SlackVault modify data in Slack?
+
+Never. SlackVault only has read permissions; the OAuth scopes it requests are strictly read-only.
+
+### What happens to deleted Slack messages?
+
+Once a message is backed up it stays in your Firebase even if the original is deleted from Slack —
+SlackVault captures the state at sync time. You can manually delete it from your backup if you want.
+
+## Cost
+
+### Is SlackVault really free?
+
+Yes. There's no charge for the extension, website, or OAuth service. The only potential cost is
+from your own Firebase project (the free tier is usually enough).
+
+### How can it be free if it costs money to run?
+
+A zero-server architecture: the extension runs in your browser, OAuth is a Cloudflare Worker (free
+tier), the website is on Cloudflare Pages (free tier), and your messages go to your Firebase. The
+operator's compute cost is effectively zero.
+
+### Are there hidden costs?
+
+No hidden costs. The only variable is your own Firebase usage — a very large workspace (100K+
+messages) or very frequent syncing could exceed the free tier. You can monitor usage in the Firebase
+console.
+
+## Features & usage
+
+### Which Slack plans are supported?
+
+All of them: Free, Pro, Business+, and Enterprise Grid. How far back you can back up depends on your
+Slack retention settings, not on SlackVault.
+
+### Can I back up channels I'm not a member of?
+
+No. You can only back up channels you have access to. Private channels require membership — a Slack
+API limitation for privacy.
+
+### How often does SlackVault sync?
+
+You choose: manual only, every 6 hours, every 12 hours, or daily. The first sync captures all
+history; later syncs are incremental.
+
+### Can I sync multiple workspaces?
+
+Yes. Each workspace stores data in a separate collection in your Firebase, keyed by workspace ID.
+Connect as many as you like from the same extension.
+
+### Does it back up threads and reactions?
+
+Yes — full thread support including all replies, and all emoji reactions with user attribution.
+Thread relationships are preserved.
+
+### Can I search old messages?
+
+Yes, within limits. Search covers the most recent messages you have synced, up to 50 results per query,
+and narrows by channel, person and date. Older messages stay readable channel by channel and in every
+export; search is for finding a recent thread, not for e-discovery across the whole archive.
+
+### What export formats are available?
+
+JSON (full data + metadata), CSV (tabular for spreadsheets), and HTML or Markdown (readable
+conversation logs). Export a single channel or your entire backup.
+
+Still stuck? See the troubleshooting section, or reach
+the author at aoneahsan@gmail.com .
+
+Edit this page
+Last updated on Dec 18, 2026 by Ahsan Mahmood (aoneahsan)
+
+---
+
+# Installation & prerequisites
+
+Source: https://slackvault-docs.aoneahsan.com/getting-started/installation/
+
+Setting up SlackVault means connecting three things: a Slack app (so SlackVault can read your
+workspace), a Firebase project (where your data is stored), and the browser extension
+(which does the syncing). This page is the orientation; each step has its own detailed guide.
+
+## Prerequisites
+
+Requirement | Why |
+A Slack workspace with admin or owner access | You need permission to install an app into the workspace. |
+A Firebase account (free tier is enough) | Your backup is stored in your own Firestore database. |
+A Chromium browser (Chrome or Edge) | The SlackVault extension runs here. Edge loads the same unpacked build as Chrome. |
+~5 minutes | Estimated first-time setup. |
+
+## The setup path
+
+There are four steps, in order. Each links to its full guide:
+
+- Create your Slack app — create an app from the provided manifest so SlackVault can read your workspace. The manifest pre-configures all the read-only OAuth scopes, so there's no manual permission wiring.
+
+- Configure Firebase — create a Firebase project, enable Firestore, and copy your config. All your data stays in your own Firebase.
+
+- Install the browser extension — add SlackVault to your browser. It works locally; no external servers handle your data.
+
+- Connect everything — paste your Firebase config into the extension, click Connect to Slack to run OAuth, authorize, and start your first sync.
+
+tip
+Your credentials (Firebase config + Slack OAuth token) are stored locally in your browser's
+extension storage. They never leave your machine for a SlackVault server.
+
+## Where things are stored
+
+- Messages, channels, users, file metadata → your Firebase Firestore database.
+
+- File attachments → not your storage. When file copying is switched on in our extension build, each file uploads to our file storage with public visibility: a hard-to-guess link that anyone holding it can open. It isn't private storage, and it isn't your Firebase project or Google Drive. Where copying is off, your archive keeps the file's details and Slack's link, which works only while Slack serves that file.
+
+- Your Slack OAuth token → your browser's extension storage.
+
+## Common first-setup issues
+
+Symptom | Fix |
+invalid_client_id during OAuth | Re-copy the Client ID from the Slack app's Basic Information page (not the App ID). |
+Firebase "permission denied" on first sync | Firestore security rules are blocking writes. See Firebase setup → security rules . |
+Extension icon is grayed out | The extension isn't configured yet — open it and enter your Firebase config + connect to Slack. |
+Sync stuck at 0% | Usually a network or permission issue — check the browser console and confirm your Slack token hasn't expired. |
+
+Ready? Continue to the Quick Start for the condensed 5-minute path.
+
+Edit this page
+Last updated on Nov 8, 2026 by Ahsan Mahmood (aoneahsan)
+
+---
+
+# Quick Start — back up Slack in 5 minutes
+
+Source: https://slackvault-docs.aoneahsan.com/getting-started/quick-start/
+
+This is the condensed path. Each step links to its full guide if you want more detail.
+
+## Step 1 — Create your Slack app
+
+SlackVault reads your workspace through a Slack app you own. We only request read permissions.
+
+- Go to api.slack.com/apps and click Create New App .
+
+- Choose From an app manifest for easy setup.
+
+- Select your workspace from the dropdown (you must be an admin or owner).
+
+- Paste the SlackVault manifest (see Create the Slack app ).
+
+- Review the permissions and click Create .
+
+tip
+The app manifest pre-configures every OAuth scope SlackVault needs — no manual configuration.
+
+## Step 2 — Configure Firebase
+
+Create a Firebase project to store your Slack data. It stays in your Firebase — SlackVault never sees it.
+
+- Go to console.firebase.google.com and click Add project .
+
+- In the Build section, enable Firestore Database .
+
+- Open Project Settings → General , scroll down, and copy your Firebase config object.
+
+tip
+Firebase's free tier includes 50,000 reads and 20,000 writes per day — more than enough for most teams.
+
+## Step 3 — Install the browser extension
+
+The extension runs in your browser and handles all syncing, locally.
+
+- Load SlackVault unpacked (see Browser extension ); it is not in any extension store yet.
+
+- Click the puzzle icon and pin SlackVault.
+
+- Click the SlackVault icon to open setup.
+
+tip
+The extension only acts when you trigger a sync — there are no surprise background processes.
+
+## Step 4 — Connect everything
+
+The final step ties your Slack app and Firebase to the extension.
+
+- In the extension, paste your Firebase config .
+
+- Click Connect to Slack to start OAuth.
+
+- Authorize the app in your Slack workspace.
+
+- Click Start Sync to begin backing up.
+
+tip
+Your credentials are stored locally in your browser — they never leave your machine.
+
+## What happens next
+
+The first sync captures your history; subsequent syncs are incremental (only new messages),
+so they're much faster. A workspace with ~10,000 messages typically takes 2–5 minutes for the
+first sync. Watch progress on the extension dashboard, then open the
+archive viewer to browse, search , and
+export.
+
+## Troubleshooting
+
+Issue | Fix |
+invalid_client_id | Re-copy the Client ID from Basic Information (not the App ID). |
+Firebase permission denied | Update Firestore security rules — see Firebase setup . |
+Extension not loading | Disable and re-enable it in chrome://extensions . |
+Sync stuck at 0% | Check the browser console; usually a network or permission issue. |
+
+Need the long version of any step? See Installation and the
+Guides .
+
+Edit this page
+Last updated on Nov 8, 2026 by Ahsan Mahmood (aoneahsan)
+
+---
+
+# The browser extension
+
+Source: https://slackvault-docs.aoneahsan.com/guides/browser-extension/
+
+The SlackVault browser extension is where the actual syncing happens. It's a Manifest V3
+extension that runs locally in your browser — data moves directly between your browser and
+Slack / your Firebase. There's no SlackVault server in the path.
+
+## Installation
+
+SlackVault is not in the Chrome Web Store or any other extension store yet. Until a listing goes
+live, install it unpacked. Chrome and Edge both take the same build.
+
+### Load unpacked
+
+- Download the extension build.
+
+- Go to chrome://extensions .
+
+- Enable the Developer mode toggle.
+
+- Click Load unpacked and select the extension folder.
+
+## Initial configuration
+
+- Open the extension — click the SlackVault icon. If you don't see it, click the puzzle icon and pin SlackVault.
+
+- Enter your Firebase config — paste the config object from Firebase setup . The extension validates it automatically.
+
+- Connect to Slack — click Connect to Slack to start OAuth; you'll be redirected to Slack to authorize.
+
+- Start your first sync — click Start Sync . The first sync may take a while depending on workspace size.
+
+tip
+A workspace with ~10,000 messages typically takes 2–5 minutes for the first sync. Later syncs are
+incremental and much faster.
+
+## Sync settings
+
+Setting | Options | Default | Description |
+Auto-sync interval | Manual only · Every 6 hours · Every 12 hours · Daily | Daily | How often to automatically sync new messages |
+Include private channels | Yes / No | Yes | Back up private channels you have access to |
+Include DMs | Yes / No | Yes | Back up direct messages |
+Message history depth | Last 30 days · Last 90 days · Last year · All time | All time | How far back to sync |
+
+## The dashboard
+
+The extension dashboard shows:
+
+- Workspace info (name, icon, member count)
+
+- Last sync time and next scheduled sync
+
+- Totals: messages, channels, and files backed up
+
+- Firebase storage usage
+
+- Sync status and a live progress bar
+
+## Manual sync
+
+- Click the SlackVault icon.
+
+- Click Sync Now .
+
+- Watch the progress bar as data is backed up.
+
+## Keyboard shortcuts (popup open)
+
+Shortcut | Action |
+Ctrl / Cmd + S | Start manual sync |
+Ctrl / Cmd + F | Focus the search bar |
+Ctrl / Cmd + E | Open the export menu |
+Esc | Close the popup |
+
+## Troubleshooting
+
+Symptom | Fix |
+Extension icon is grayed out | The extension needs configuration first — open it and enter your Firebase config + Slack credentials. |
+Sync stuck at 0% | Check your connection and that your Slack token hasn't expired. Try disconnecting and reconnecting to Slack. |
+"Permission denied" error | Your Firestore rules may be blocking writes — see Firebase setup → security rules . |
+Missing channels in backup | You can only back up channels you're a member of. Join them, then run a full sync. |
+Slow sync | Large workspaces take longer on the first sync; later syncs are incremental. Try off-peak hours. |
+Extension crashed | Reload it from chrome://extensions (refresh icon). If it persists, clear extension data and reconfigure. |
+
+Next: learn how syncing works and how to browse your archive .
+
+Edit this page
+Last updated on Nov 8, 2026 by Ahsan Mahmood (aoneahsan)
+
+---
+
+# Configure Firebase
+
+Source: https://slackvault-docs.aoneahsan.com/guides/firebase-setup/
+
+Your Slack backup is stored in your own Firebase Firestore database. When you set up SlackVault
+you provide your Firebase config; all messages, users, channels, and file metadata go directly
+there. SlackVault has no database of your content.
+
+## Step 1 — Create a Firebase project
+
+- Open the Firebase Console and sign in with your Google account.
+
+- Click Add project and enter a name (e.g. slackvault-backup ).
+
+- Follow the wizard. You can disable Google Analytics — it isn't needed. Click Create project .
+
+tip
+Use a descriptive name like slackvault-mycompany so you can identify it later.
+
+## Step 2 — Enable Firestore Database
+
+- In the console, click Build → Firestore Database .
+
+- Click Create database . When prompted for rules, select Start in test mode for now (you'll secure it below).
+
+- Choose a location close to you for best performance — this cannot be changed later .
+
+Region | Location ID | Best for |
+US (multi-region) | nam5 | US-based teams |
+Europe (multi-region) | eur3 | EU-based teams |
+Asia (multi-region) | asia-south1 | Asia-based teams |
+
+warning
+Test mode allows anyone to read/write for 30 days. Update your security rules before relying on it
+in production (Step 4).
+
+## Step 3 — Get your Firebase config
+
+- Click the gear icon → Project settings .
+
+- Under Your apps , click the web icon ( </> ) to add a web app. Give it a nickname (e.g. "SlackVault Extension") and Register app .
+
+- Copy the config object and keep it safe — you'll paste it into the SlackVault extension during setup.
+
+```
+const firebaseConfig = {
+
+apiKey: "AIzaSyA...",
+
+authDomain: "your-project.firebaseapp.com",
+
+projectId: "your-project",
+
+storageBucket: "your-project.appspot.com",
+
+messagingSenderId: "123456789",
+
+appId: "1:123456789:web:abc123..."
+
+};
+```
+
+## Step 4 — Security rules
+
+For initial testing you can start permissive:
+
+```
+rules_version = '2';
+
+service cloud.firestore {
+
+match /databases/{database}/documents {
+
+match /slackvault/{document=**} {
+
+allow read, write: if true; // testing only
+
+}
+
+}
+
+}
+```
+
+For production , lock it down to authenticated users / matching workspace:
+
+```
+rules_version = '2';
+
+service cloud.firestore {
+
+match /databases/{database}/documents {
+
+match /slackvault/{workspaceId}/{document=**} {
+
+allow read, write: if request.auth != null
+
+&& request.auth.token.workspace == workspaceId;
+
+}
+
+match /slackvault_users/{userId} {
+
+allow read, write: if request.auth != null
+
+&& request.auth.uid == userId;
+
+}
+
+}
+
+}
+```
+
+warning
+Never keep test rules in production — anyone could read or delete your Slack backup.
+
+## Free-tier limits
+
+Resource | Free limit | Enough for |
+Stored data | 1 GiB | ~500K messages |
+Document reads | 50K/day | Heavy search usage |
+Document writes | 20K/day | ~20K new messages/day |
+Document deletes | 20K/day | Cleanup operations |
+Network egress | 10 GiB/month | Normal usage |
+
+tip
+Most teams under ~50 members never exceed the free tier. SlackVault is optimized to minimize reads
+and writes. If you do exceed it, Firebase's pay-as-you-go Blaze plan is a few cents to a few dollars
+per month for heavy usage.
+
+## Optional — indexes
+
+For optimal search you can pre-create indexes on messages (by channelId + ts and userId + ts ).
+Otherwise Firestore prompts you to create an index the first time a query needs one.
+
+For the full collection layout and object shapes, see the Data model
+reference.
+
+Next: install the browser extension .
+
+Edit this page
+Last updated on Jun 23, 2026 by Ahsan Mahmood
+
+---
+
+# Search & export
+
+Source: https://slackvault-docs.aoneahsan.com/guides/search-and-export/
+
+## Full-text search
+
+SlackVault's search looks through the most recent messages you have synced, newest first, and returns up
+to 50 results per query. It is for finding the thread where something was decided. Older messages are
+still in your archive: open the channel and read back, or export it and search the file.
+
+You can narrow results with filters:
+
+- By channel — limit to one or more channels.
+
+- By user — messages from a specific person.
+
+- By date range — within a window.
+
+Click any result to open the message in full context (including its thread).
+
+## Importing existing Slack exports
+
+If you have a Slack export, SlackVault can import it so your older history sits alongside what the
+extension syncs. The Import page reads one JSON file, not a ZIP, so merge the export first:
+the command is here .
+
+note
+Slack exports keep messages inside per-channel folders. The importer expects them in one messages
+field, keyed by channel ID, beside users and channels .
+
+## Export formats
+
+You can export an individual channel or your entire backup in four formats:
+
+Format | Best for | Structure |
+JSON | Programmatic access, data migration, full backup | Nested objects matching the Slack API responses, with all metadata |
+CSV | Spreadsheet analysis, simple imports | Flat columns: timestamp, user, channel, text, etc. |
+HTML | Reading in a browser, sharing | Chronological messages with user names |
+Markdown | Notes and plain-text archives | Chronological messages with user names |
+
+### JSON export shape
+
+```
+{
+
+"workspace": {
+
+"id": "T1234567890",
+
+"name": "My Workspace",
+
+"domain": "myworkspace",
+
+"exported_at": "2024-01-15T12:00:00Z"
+
+},
+
+"channels": [
+
+{ "id": "C1234567890", "name": "general", "messages": [] }
+
+],
+
+"users": [],
+
+"files": []
+
+}
+```
+
+### CSV columns (messages)
+
+timestamp (ISO 8601) · channel_id · channel_name · user_id · user_name · text ·
+thread_ts (parent thread, if a reply) · has_files (boolean) · reaction_count (integer).
+
+## Your data is portable
+
+Because everything lives in your own Firebase in standard formats, you're never locked in. Even if
+you stop using SlackVault, you can export your archive at any time and process it with any tool.
+
+See the Data model reference for the exact object shapes, or the
+FAQ for storage and cost questions.
+
+Edit this page
+Last updated on Dec 18, 2026 by Ahsan Mahmood (aoneahsan)
+
+---
+
+# Create the Slack app
+
+Source: https://slackvault-docs.aoneahsan.com/guides/slack-app-setup/
+
+SlackVault reads your workspace through a Slack app you create and own. Every scope it
+requests is read-only — the app cannot post messages, modify channels, or make any change to
+your workspace.
+
+## Step 1 — Create app from manifest
+
+The fastest way to get a correctly-configured app is the pre-built manifest.
+
+- Open the Slack API portal and click Create New App .
+
+- Choose From an app manifest .
+
+- Select the workspace you want to back up. You must be an admin or owner of that workspace.
+
+- Choose YAML and paste the manifest:
+
+```
+display_information:
+
+name: SlackVault Backup
+
+description: Backup your Slack workspace to Firebase
+
+background_color: "#06070a"
+
+features:
+
+bot_user:
+
+display_name: SlackVault
+
+always_online: false
+
+oauth_config:
+
+redirect_urls:
+
+- https://slackvault.aoneahsan.com/oauth/callback
+
+scopes:
+
+user:
+
+- channels:history
+
+- channels:read
+
+- groups:history
+
+- groups:read
+
+- im:history
+
+- im:read
+
+- mpim:history
+
+- mpim:read
+
+- users:read
+
+- users:read.email
+
+- files:read
+
+- team:read
+
+settings:
+
+org_deploy_enabled: false
+
+socket_mode_enabled: false
+
+token_rotation_enabled: false
+```
+
+- Review the permission summary and click Create .
+
+note
+The redirect_urls value must match the OAuth callback your SlackVault deployment uses. If you
+self-host the OAuth worker, replace it with your own callback URL. The hosted SlackVault uses its
+own worker callback.
+
+## Step 2 — Get your credentials
+
+After creating the app, open Basic Information in the left sidebar and scroll to App
+Credentials :
+
+Credential | Description |
+Client ID | Public identifier for your app (safe to expose). |
+Client Secret | Private OAuth key — keep it secure. |
+Signing Secret | Used to verify requests (optional for SlackVault). |
+
+warning
+Never share your Client Secret publicly. In SlackVault the OAuth exchange happens server-side
+in the Cloudflare Worker, so the secret never reaches the website or extension.
+
+## Step 3 — Install to your workspace
+
+- In the Slack API portal, go to Install App and click Install to Workspace .
+
+- Review the permissions and authorize .
+
+- After installation you'll see OAuth tokens generated — confirmation that the app is connected.
+
+- In Slack, open Apps and verify SlackVault Backup appears in your installed apps.
+
+## OAuth scopes — what each one grants
+
+All scopes are read-only . See the full table on the Slack OAuth scopes
+reference page. In short: channels:* / groups:* / im:* / mpim:* read public, private,
+direct, and group-DM messages and metadata; users:read[.email] reads the user directory;
+files:read reads file metadata; team:read reads workspace info.
+
+## Common issues
+
+Message | Cause / fix |
+"This app is not approved for your workspace" | Your workspace may require admin approval for new apps. Contact your admin or check Settings → Manage Apps in Slack. |
+"Invalid redirect_uri parameter" | The redirect URL in your app must exactly match the one SlackVault uses. If self-hosting, update both the manifest and your OAuth service config. |
+"Missing scope" error | Re-install the app to your workspace — scope changes only take effect after reinstalling. |
+
+Next: Configure Firebase so the extension has somewhere to store data.
+
+Edit this page
+Last updated on Jun 23, 2026 by Ahsan Mahmood
+
+---
+
+# Syncing & browsing your archive
+
+Source: https://slackvault-docs.aoneahsan.com/guides/syncing-and-archive/
+
+## How syncing works
+
+The first time you sync, SlackVault captures your full available history. After that, syncs are
+incremental — they only fetch new messages — so they finish much faster. You control the
+cadence in the extension's sync settings : manual only,
+every 6 hours, every 12 hours, or daily.
+
+Behind the scenes the extension calls Slack's Web API with conservative pacing (one request at a
+time, ~1.2 seconds apart) and automatic back-off if it hits a rate limit, so a sync pauses and
+resumes cleanly rather than failing. See Slack API & rate limits
+for the details and sync-time estimates.
+
+## What gets captured
+
+Data | Captured |
+Public channels | Messages, timestamps, reactions, threads |
+Private channels | If you're a member |
+Direct messages & group DMs | If included in settings |
+Threads | Full reply chains, relationships preserved |
+Reactions | Emoji name + the users who reacted |
+Files | Metadata always; a copy on our file storage at a public, hard-to-guess link when copying is switched on in our extension build |
+Users | The full workspace directory — names, profiles, roles, emails |
+Workspace | Name, domain, icon |
+
+note
+Once a message is backed up it stays in your Firebase even if the original is later deleted from
+Slack — SlackVault captures the state at sync time. You can manually delete from your backup any
+time.
+
+## Multiple workspaces
+
+You can connect as many workspaces as you like from the same extension. Each workspace stores its
+data in a separate collection in your Firebase, keyed by workspace ID, so they never mix.
+
+## Browsing the archive
+
+Open the SlackVault web app (or the extension's Browse Archive ) to explore what you've backed
+up:
+
+- Workspaces — pick a workspace to view its channels, users, and stats.
+
+- Channels — browse channel-by-channel; each shows its message history.
+
+- Messages & threads — messages render with their author, timestamp, reactions, and any
+attached files. Click a threaded message to open the thread pane with full context.
+
+- Files — a file browser/grid with previews, backed by the file metadata and its links.
+
+- Users — the workspace user directory with profiles and contact info.
+
+## Sync status
+
+While a sync runs, the dashboard's status widget shows live progress, and you can trigger a manual
+sync at any time. After it finishes, the totals (messages / channels / files) and the "next
+scheduled sync" time update.
+
+Next: search and export your archive .
+
+Edit this page
+Last updated on Nov 7, 2026 by Ahsan Mahmood (aoneahsan)
+
+---
+
+# Introduction to SlackVault
+
+Source: https://slackvault-docs.aoneahsan.com/intro/
+
+SlackVault is a zero-cost Slack backup and archive platform. It lets you save every message
+and conversation your Slack plan still returns into your own Firebase
+project, and then browse, search, and export that archive whenever you need
+it.
+
+SlackVault never stores your messages on a SlackVault server. The
+browser extension syncs locally, a small Cloudflare Worker handles only the Slack OAuth handshake,
+and messages end up in your Firebase project. File copies are the exception: see What SlackVault does not do . If SlackVault disappeared tomorrow, your archive
+would still be sitting in your Firebase, in standard formats you can read with any tool.
+
+## Why SlackVault exists
+
+Slack is very good, and its paid plans keep unlimited history. Its Free plan keeps 90 days, which is hard on a team with no
+revenue yet. SlackVault is not affiliated with or endorsed by Slack. It works on three principles:
+
+- Your messages stay yours. Messages, channels, users and file records live in your own Firebase project. SlackVault has no database of your messages.
+
+- Zero ongoing cost. It runs entirely on free tiers — Firebase free tier, a Cloudflare Worker for OAuth, and a browser extension that does the work locally.
+
+- Fast setup. A typical first-time setup takes about five minutes.
+
+## The four surfaces
+
+SlackVault is one product made of four cooperating pieces:
+
+Surface | What it does |
+Website / web app | Product site, onboarding, and the archive viewer (browse, search, export). Lives at slackvault.aoneahsan.com . Also ships as an Android app. |
+Browser extension | A Manifest V3 extension that performs the actual Slack sync, locally in your browser. |
+Cloudflare Worker | Handles ONLY the Slack OAuth code exchange and token refresh — your Slack client secret never reaches the website or extension. |
+Slack app | The Slack app definition (manifest + read-only OAuth scopes) you install into your workspace. |
+
+For how these connect, see Architecture .
+
+## What SlackVault does not do
+
+Honesty matters more than hype:
+
+- It cannot modify your Slack workspace. Every OAuth scope it requests is read-only — it cannot post messages, delete content, or change settings.
+
+- It can only back up channels you have access to. Private channels require you to be a member.
+
+- It is not a real-time mirror. You choose the sync cadence (manual, every 6/12 hours, or daily); the first sync captures history, later syncs are incremental.
+
+- Very large workspaces can exceed Firebase's free tier; see Firebase setup for the limits.
+
+## Where to go next
+
+- New here? Start with the Installation overview, then the Quick Start .
+
+- Setting up the pieces? See Create the Slack app , Configure Firebase , and the Browser extension guide.
+
+- Want the full picture? Read the Feature catalog and Architecture .
+
+- Got a question? The FAQ covers security, storage, cost, and usage.
+
+Built and maintained by Ahsan Mahmood .
+
+Edit this page
+Last updated on Nov 7, 2026 by Ahsan Mahmood (aoneahsan)
+
+---
+
+# Slack API & rate limits
+
+Source: https://slackvault-docs.aoneahsan.com/reference/api-and-rate-limits/
+
+This page documents the Slack Web API endpoints SlackVault reads from and how it stays within
+Slack's rate limits.
+
+## Endpoints used
+
+All endpoints are read-only GET -style Web API methods.
+
+Method | Purpose |
+conversations.list | List all channels (public, private, DMs) you can access |
+conversations.history | Fetch message history for a channel |
+conversations.replies | Fetch thread replies for a parent message |
+users.list | List all workspace members |
+users.info | Detailed info for a specific user |
+files.list | List files shared in the workspace |
+team.info | Workspace information |
+
+tip
+SlackVault handles rate limits automatically with exponential back-off. If it hits a limit, syncing
+pauses and resumes on its own.
+
+## Slack rate-limit tiers
+
+Tier | Requests/min | Example methods |
+Tier 1 | 1 | most restrictive ( admin.* ) |
+Tier 2 | 20 | conversations.list , users.list |
+Tier 3 | 50 | conversations.history , users.info |
+Special | 100+ | auth.test , api.test |
+
+SlackVault uses a queue-based approach : one request at a time with ~1.2 seconds between
+requests. That yields roughly 50 requests/minute , staying safely under the Tier 3 limit while
+maximizing throughput.
+
+## Sync time by workspace size
+
+These are rough estimates — actual time depends on history depth and network conditions:
+
+Workspace | Size | Approx. first sync |
+Small | <50 channels, <100K messages | ~30 minutes |
+Medium | 50–200 channels, 100K–1M messages | 2–4 hours |
+Large | 200–1000 channels, 1M–10M messages | 12–24 hours |
+Enterprise | 1000+ channels, 10M+ messages | multiple days |
+
+The first sync is the slow one because it pulls full history. Incremental syncs afterward only
+fetch new messages, so they finish in a fraction of the time.
+
+For the captured object shapes and error codes, see the Data model .
+
+Edit this page
+Last updated on Jun 23, 2026 by Ahsan Mahmood
+
+---
+
+# Architecture
+
+Source: https://slackvault-docs.aoneahsan.com/reference/architecture/
+
+SlackVault is a zero-server product in the sense that it keeps none of your data: the work
+happens in your browser and in your own cloud accounts. It's built from four cooperating surfaces.
+
+## The four surfaces
+
+Surface | Responsibility | Tech |
+Website / web app | Product site, onboarding, archive viewer (browse / search / export). Also an Android app. | React 19, TypeScript, Vite, Radix UI, TanStack Router/Query, Capacitor, Firebase |
+Browser extension | Performs the actual Slack sync locally; talks to the Slack Web API and writes to your Firebase. | WXT, Manifest V3, React, TypeScript |
+Cloudflare Worker | Handles only the Slack OAuth code exchange and token refresh — so the Slack client secret never reaches the browser. | Cloudflare Workers, TypeScript |
+Slack app | The app definition + read-only OAuth scopes you install into your workspace. | Slack app manifest |
+
+## How the pieces connect
+
+## The OAuth flow
+
+- The extension starts OAuth and sends the user to Slack to authorize.
+
+- Slack redirects back with a temporary code .
+
+- The extension passes the code to the Cloudflare Worker , which exchanges it with Slack using
+the client secret (held only in the worker).
+
+- The worker returns the access token to the extension, which stores it in browser
+storage.
+
+- The worker also handles token refresh when needed.
+
+This split is the whole point of the worker: Slack API calls happen only in the extension, and
+the Slack client secret lives only in the worker — never in the website or the extension bundle.
+
+## Where data lives
+
+- Firestore (your project) — messages, channels, users, file metadata, workspace meta.
+
+- FilesHub — our file storage, not yours. Copies of file attachments, at a public, hard-to-guess link, when copying is switched on in our extension build.
+
+- Browser extension storage — your Slack OAuth token.
+
+SlackVault operators never see any of it.
+
+## Zero-cost design
+
+Every surface fits within a free tier:
+
+- Firebase free tier (1 GiB storage, 50K reads/day, 20K writes/day).
+
+- Cloudflare Workers free tier for the OAuth exchange.
+
+- The extension does the heavy lifting client-side, so there's no server compute to pay for.
+
+SlackVault does not store files in your Google Drive today. When file copying is switched on in our extension build, each file uploads to our file storage with public visibility: a hard-to-guess link that anyone holding it can open. It isn't private storage, and it isn't your Firebase project or Google Drive. Where copying is off, your archive keeps the file's details and Slack's link, which works only while Slack serves that file.
+
+For the exact Firestore layout, see the Data model ; for Slack API usage and
+limits, see Slack API & rate limits .
+
+Edit this page
+Last updated on Nov 7, 2026 by Ahsan Mahmood (aoneahsan)
+
+---
+
+# Data model
+
+Source: https://slackvault-docs.aoneahsan.com/reference/data-model/
+
+This page documents how SlackVault stores your backup in Firestore and the shape of the objects it
+captures. Everything lives in your Firebase project.
+
+## Firestore collections
+
+```
+slackvault/
+
+└── {workspaceId}/
+
+├── meta/ # workspace metadata + sync status (doc: info)
+
+├── channels/ # one doc per channel ({channelId})
+
+├── users/ # one doc per user ({userId})
+
+├── messages/ # one doc per message ({message ts})
+
+└── files/ # one doc per file ({fileId})
+
+slackvault_users/ # per-user preferences/settings ({userId})
+```
+
+Collection | Document ID | Purpose |
+slackvault/{workspaceId}/meta | info | Workspace metadata and sync status |
+slackvault/{workspaceId}/channels | channel ID | Channel information and settings |
+slackvault/{workspaceId}/users | user ID | User profiles and contact info |
+slackvault/{workspaceId}/messages | message ts | All messages with full metadata |
+slackvault/{workspaceId}/files | file ID | File metadata and storage URLs |
+slackvault_users | user ID | User preferences and settings |
+
+Each connected workspace gets its own {workspaceId} subtree, so multiple workspaces never mix.
+
+## Object shapes
+
+### Message
+
+```
+{
+
+"type": "message",
+
+"user": "U1234567890",
+
+"text": "Hello, world!",
+
+"ts": "1234567890.123456",
+
+"thread_ts": "1234567890.123456",
+
+"reply_count": 5,
+
+"reactions": [
+
+{ "name": "thumbsup", "users": ["U1234", "U5678"], "count": 2 }
+
+],
+
+"attachments": [],
+
+"files": [],
+
+"blocks": []
+
+}
+```
+
+note
+Slack uses the unique timestamp ( ts ) as the message ID — a Unix timestamp with microseconds,
+e.g. 1234567890.123456 .
+
+### Channel
+
+```
+{
+
+"id": "C1234567890",
+
+"name": "general",
+
+"is_channel": true,
+
+"is_private": false,
+
+"is_archived": false,
+
+"created": 1234567890,
+
+"creator": "U1234567890",
+
+"topic": { "value": "Company announcements", "creator": "U1234567890", "last_set": 1234567890 },
+
+"purpose": { "value": "General discussions", "creator": "U1234567890", "last_set": 1234567890 },
+
+"num_members": 150
+
+}
+```
+
+### User
+
+```
+{
+
+"id": "U1234567890",
+
+"team_id": "T1234567890",
+
+"name": "john.doe",
+
+"real_name": "John Doe",
+
+"profile": {
+
+"display_name": "John",
+
+"email": "john@example.com",
+
+"image_192": "https://...",
+
+"title": "Software Engineer",
+
+"status_text": "In a meeting",
+
+"status_emoji": ":calendar:"
+
+},
+
+"is_admin": false,
+
+"is_owner": false,
+
+"is_bot": false,
+
+"deleted": false
+
+}
+```
+
+### File
+
+```
+{
+
+"id": "F1234567890",
+
+"name": "document.pdf",
+
+"title": "Project Proposal",
+
+"mimetype": "application/pdf",
+
+"filetype": "pdf",
+
+"size": 1234567,
+
+"url_private": "https://files.slack.com/...",
+
+"user": "U1234567890",
+
+"created": 1234567890,
+
+"channels": ["C1234567890"],
+
+"thumb_360": "https://..."
+
+}
+```
+
+warning
+url_private / url_private_download require Slack authentication. SlackVault stores file metadata
+in Firestore. When copying is switched on in our extension build, it uploads a copy to FilesHub with
+public visibility, at a hard-to-guess link anyone holding it can open.
+
+## Common error codes
+
+Code | Meaning | Resolution |
+token_expired | Slack OAuth token expired | Disconnect and reconnect to Slack in the extension |
+missing_scope | App lacks a required permission | Reinstall the app with the manifest |
+channel_not_found | Channel deleted or access lost | Skip and continue |
+rate_limited | Too many API requests | Handled automatically — sync pauses and resumes |
+firebase_permission_denied | Firestore rules blocking writes | Update your security rules |
+
+Edit this page
+Last updated on Nov 7, 2026 by Ahsan Mahmood (aoneahsan)
+
+---
+
+# Feature catalog
+
+Source: https://slackvault-docs.aoneahsan.com/reference/features/
+
+A reference list of what SlackVault does. Each item is a real, shipped capability.
+
+## Backup & capture
+
+- Complete message backup — public channels, private channels, direct messages, group DMs, threaded conversations, and emoji reactions are captured and preserved from your workspace.
+
+- File records — every shared file gets a record in your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with public visibility: a hard-to-guess link that anyone holding it can open. It isn't private storage, and it isn't your Firebase project or Google Drive. Where copying is off, your archive keeps the file's details and Slack's link, which works only while Slack serves that file.
+
+- User directory — a complete record of workspace members: roles, profiles, email addresses, and metadata.
+
+- Threads & reactions — full thread reply chains and all emoji reactions with user attribution; thread relationships are preserved so conversations read in context.
+
+## Find & use your data
+
+- Search — checks the most recent page of messages, up to 50 per query, with filters by date, channel, and user.
+
+- Export options — export as JSON (full data + metadata), CSV (tabular for spreadsheets), or HTML and Markdown (readable conversation logs). Export a single channel or your whole archive.
+
+- Import — bring in one JSON file (a SlackVault export, or Slack export data merged into one file) so older history sits alongside synced data.
+
+## Sync & control
+
+- Automatic sync — background syncing keeps backups current without manual work; configurable as manual only, every 6 hours, every 12 hours, or daily.
+
+- Sync dashboard — visual progress, totals (messages / channels / files), storage usage, and the next scheduled sync.
+
+- Granular control — choose which channels and data types to include; include or exclude private channels, DMs, and files independently; set how far back to sync.
+
+- Notifications — get notified when syncs complete or if an issue arises.
+
+## Ownership & privacy
+
+- Your messages, your control — messages are stored in your own Firebase project. Delete individual messages, entire channels, or all SlackVault data anytime. File copies are not in your storage (see above).
+
+- Read-only Slack access — every OAuth scope is read-only; SlackVault cannot post or modify anything in your workspace.
+
+- No content analytics — Slack message content is never used for analytics.
+
+- Multi-workspace — connect multiple workspaces; each stores data in its own Firebase collection.
+
+## Platforms
+
+- Web app — the product site and archive viewer at slackvault.aoneahsan.com , also packaged as an Android app.
+
+- Browser extension — Manifest V3, the engine that performs the sync.
+
+See Architecture for how these pieces fit together, or the
+FAQ for limits and costs.
+
+Edit this page
+Last updated on Nov 7, 2026 by Ahsan Mahmood (aoneahsan)
+
+---
+
+# Slack OAuth scopes
+
+Source: https://slackvault-docs.aoneahsan.com/reference/slack-scopes/
+
+SlackVault requests a fixed set of user-token scopes, all of which are read-only . The app
+cannot post messages, modify channels, or make any change to your workspace.
+
+Scope | Description | Data accessed |
+channels:history | View messages in public channels | Message content, timestamps, reactions |
+channels:read | View basic public channel info | Channel names, topics, purposes |
+groups:history | View messages in private channels | Private channel messages |
+groups:read | View private channel info | Private channel metadata |
+im:history | View direct message history | DM content and timestamps |
+im:read | View DM channel info | DM channel metadata |
+mpim:history | View group DM history | Group DM content |
+mpim:read | View group DM info | Group DM metadata |
+users:read | View user profiles | Names, avatars, status |
+users:read.email | View user email addresses | Email addresses (for search) |
+files:read | View files shared in the workspace | File metadata and content |
+team:read | View workspace info | Workspace name, domain, icon |
+
+tip
+Every scope above is read-only. SlackVault has no write scopes — by design it can only read your
+workspace, never change it.
+
+## What this means in practice
+
+- You can only back up channels you have access to . For private channels, you must be a member.
+
+- Because there are no write scopes, SlackVault literally cannot post, edit, delete, or react to
+anything in Slack.
+
+- After any scope change you must reinstall the app to your workspace for the change to take
+effect.
+
+These scopes are pre-set in the Slack app manifest ,
+so you don't configure them by hand.
+
+Edit this page
+Last updated on Jun 23, 2026 by Ahsan Mahmood
+
+---
+
+# White-label and licensing
+
+Source: https://slackvault-docs.aoneahsan.com/white-label/
+
+A white-label licence means we run SlackVault for a business on its own domain, with its name, logo and colours.
+That business offers it to the teams it looks after. Each of those teams still connects its own Firebase
+project, so their messages are written there, not to the licence holder and not to us.
+
+There are two ways to buy:
+
+- A licence. We host and update your copy; no source code changes hands, and we may license SlackVault to
+others too. See what is delivered .
+
+- A source buyout. You get the code of the repository that builds SlackVault, and we stop selling it to
+anyone else. The buyout carries a royalty: you pay us 7% of the gross revenue SlackVault earns, not counting
+sales tax or VAT collected, every quarter with a revenue statement. It runs for as long as SlackVault earns
+revenue and is still owed after you sell it on. The
+licence terms set it out.
+
+Prices are not repeated here. The pricing page reads them from our licensing service
+and works out the total for what you pick; the buyout page shows the buyout price.
+
+## In this section
+
+- What is delivered : the web group today, and why mobile and the extension are not offered yet.
+
+- Setup timeline : domain, branding, Slack app registration, deployment.
+
+- Updates and renewals : the included months and what a renewal does.
+
+- Verify a licence : by key, by domain, and the licence file.
+
+- Questions
+
+The plain-words licence is on the licence terms page ; the full wording, with
+payments, is in section 9 of the Terms of Service .
+
+Edit this page
+Last updated on Nov 13, 2026 by Ahsan Mahmood
+
+---
+
+# White-label questions
+
+Source: https://slackvault-docs.aoneahsan.com/white-label/faq/
+
+## Is the Android app included?
+
+No. It is not released on Google Play, so a licence covers the web app only.
+
+## Do I get the source code?
+
+Only with a buyout. A licence is SlackVault run for you under your brand.
+
+## Can someone else buy the same licence?
+
+Yes, until someone buys SlackVault outright. After that nobody new can, existing licences keep their terms, and the
+buyer pays us a 7% royalty on the gross revenue SlackVault earns.
+
+## Will my copy be in the Slack Marketplace?
+
+No. Your copy uses a Slack app registered in your own Slack account. We do not list it, and we do not promise a
+listing.
+
+## Where does my clients' data live?
+
+In each team's own Firebase project, the same as on SlackVault itself.
+
+## How do I pay?
+
+By bank transfer to our Wise account. Send the request on the pricing page and we reply
+by email with your quote and the next step. Once we have confirmed your transfer, the licence key arrives by email.
+
+Edit this page
+Last updated on Nov 13, 2026 by Ahsan Mahmood
+
+---
+
+# Setting up a white-label copy
+
+Source: https://slackvault-docs.aoneahsan.com/white-label/setup-timeline/
+
+Once your licence is issued, setup runs in this order. Each step waits on the one before it.
+
+- Your details. We ask for the domain your copy will use, your product name, your mark as an SVG, and your
+colours.
+
+- Your Slack app. You register a Slack app in your own Slack account. We send the manifest, with SlackVault's
+read-only scopes ( Slack scopes ), and the redirect address on your domain.
+
+- Your domain. You add the DNS record we send; we connect the domain to your copy and wait for its
+certificate.
+
+- The deploy. We build your copy with your name, mark and colours, your Slack app's client ID and your
+licence key, and deploy it.
+
+- The licence file. We add your licence file and certificate to the deployment, so
+verification answers for your domain.
+
+Your teams then connect their own Firebase projects, the same way they would on SlackVault itself
+( Quick start ).
+
+Edit this page
+Last updated on Nov 13, 2026 by Ahsan Mahmood
+
+---
+
+# Updates and renewals
+
+Source: https://slackvault-docs.aoneahsan.com/white-label/updates-and-renewals/
+
+An update is a fix or feature we ship to SlackVault itself, deployed to your copy. Release 0.2.0, for example,
+added thread replies and imports from official Slack exports.
+
+- Included: six months of updates from the day you buy, with a licence or a buyout.
+
+- Renewals: 3, 6 or 12 months at a time, bought with your licence key on the
+updates page , which lists the current price of each.
+
+- How a renewal counts: from the later of today and the day your current updates end, so renewing early loses
+nothing.
+
+- Without a renewal: your copy keeps running on the last version we deployed.
+
+A change made only for your copy is not an update; it is custom work .
+
+Edit this page
+Last updated on Nov 13, 2026 by Ahsan Mahmood
+
+---
+
+# Verify a SlackVault licence
+
+Source: https://slackvault-docs.aoneahsan.com/white-label/verify-a-licence/
+
+Anyone can check a copy on the verify page . Verification is run by our licensing service.
+
+## By key
+
+Enter the licence key, which starts with SLACKVAULT-WL . The answer is one of: valid, issued and still being
+set up, revoked, or no such key. A valid answer names the licence holder, the domains it covers and the date its
+updates run to. It never shows an email address or a price.
+
+## By domain
+
+Enter the domain where the copy runs. Our licensing service reads the licence file from that domain over HTTPS and
+checks the key it names.
+
+## The licence file
+
+Every white-label deployment serves:
+
+- /.well-known/slackvault-white-label-license.json : the product, the public licence key, the licence holder,
+the domain, a link to the verify page, and the issue date;
+
+- /.well-known/slackvault-white-label-license.pdf : the licence certificate.
+
+We add both when we deploy a copy; a licence holder does not need to.
+
+## When a licence is not active
+
+A white-label copy checks its own licence when it starts and when it is reopened. If the licence has been revoked,
+or the copy runs on a domain the licence does not cover, the app shows "This licence is not active" with a link to
+the verify page. No data is deleted. If our licensing service cannot be reached, the copy keeps working and checks
+again next time.
+
+Edit this page
+Last updated on Nov 13, 2026 by Ahsan Mahmood
+
+---
+
+# What a white-label licence delivers
+
+Source: https://slackvault-docs.aoneahsan.com/white-label/what-you-get/
+
+## The web group
+
+The one group offered today. It covers:
+
+- the SlackVault website and archive dashboard, deployed on your domain;
+
+- your name, mark and colours on the site, the dashboard and the emails it sends;
+
+- the OAuth exchange, run with your own Slack app's credentials;
+
+- every SlackVault update deployed to your copy for the included months, then for as long as you renew.
+
+## What is not offered yet
+
+Group | Why |
+Android + iOS app | The Android app builds, but it is not released on Google Play. |
+Browser extension | It builds, but it is not in the Chrome, Edge or Firefox stores. |
+
+Syncing runs in the SlackVault browser extension, which is not part of a web licence. A branded extension is
+custom work .
+
+## What stays with each team
+
+- Their Firebase project. Messages, channels and members are written there. See
+Firebase setup .
+
+- File copies , when switched on, go to our file storage at a public, hard-to-guess link, as they do on
+SlackVault itself.
+
+## What stays with you
+
+- Your Slack app registration. Your copy talks to Slack through a Slack app registered in your own Slack
+account, under your name. We set it up with you, following Slack app setup .
+It is not listed in the Slack Marketplace, and we do not promise a listing.
+
+- Your domain and any paid service you choose, and their costs.
+
+Edit this page
+Last updated on Nov 13, 2026 by Ahsan Mahmood
