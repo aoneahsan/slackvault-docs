@@ -20,7 +20,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start --port 5966 --host 127.0.0.1",
-    "build": "NODE_OPTIONS=--no-experimental-webstorage docusaurus build && yarn seo:contract",
+    "build": "NODE_OPTIONS=--no-experimental-webstorage docusaurus build && node seo/finish.mjs build docs && yarn seo:contract",
     "seo:contract": "node plugins/seo-contract.ts",
     "swizzle": "docusaurus swizzle",
     "clear": "docusaurus clear",

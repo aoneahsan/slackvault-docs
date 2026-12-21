@@ -3,7 +3,7 @@ id: architecture
 title: Architecture
 sidebar_label: Architecture
 sidebar_position: 2
-description: How SlackVault's four surfaces — website, browser extension, Cloudflare Worker, and Slack app — cooperate to back up Slack at zero cost.
+description: "How SlackVault's four parts, the website, the browser extension, a Cloudflare Worker and the Slack app, work together to back up Slack with no server costs."
 keywords: [slackvault architecture, zero-cost slack backup, cloudflare worker oauth, firebase]
 ---
 

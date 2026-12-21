@@ -97,3 +97,9 @@
 .faq p { color: var(--ifm-color-emphasis-800); margin: 0; }
 .productLinks { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 .updated { color: var(--ifm-color-emphasis-700); font-size: 0.95rem; }
+
+/* Docs home long read (src/data/home-long.ts), 2026-12-21: lists at the same measure as the intro. */
+.long ol, .long ul { padding-inline-start: 1.4em; margin: 0 0 1rem; }
+.long li { font-size: 1.05rem; line-height: 1.7; color: var(--ifm-color-emphasis-800); margin-bottom: 0.6rem; }
+.long li strong { color: var(--ifm-color-emphasis-900); }
+.long h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }

@@ -25,7 +25,7 @@ export const PLATFORMS: readonly Platform[] = [
 
 export const APPS_PAGE = {
   title: 'Get SlackVault',
-  description: 'Every place SlackVault is released: the web app and these docs.',
+  description: 'Every place SlackVault is released: the web app at slackvault.aoneahsan.com, where you connect Slack and read your archive, and these setup docs beside it.',
   lead: 'Run your archive from the web app, and keep these docs a tab away.',
 } as const;
 

@@ -11,6 +11,7 @@
 .track > li { flex: 0 0 min(300px, 82%); scroll-snap-align: start; margin: 0; }
 .card { height: 100%; box-sizing: border-box; padding: 1.25rem; border-radius: 14px; display: flex; flex-direction: column;
   gap: 0.35rem; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.card h2,
 .card h3 { margin: 0.35rem 0 0; font-size: 1.05rem; color: inherit; }
 .card p { margin: 0; font-size: 0.93rem; line-height: 1.6; opacity: 0.9; }
 .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }

@@ -8,12 +8,16 @@ import styles from './styles.module.css';
 const SLIDE_MS = 10_000;
 const PRODUCTS = ECOSYSTEM_BAND.filter((product) => product.id !== CURRENT_PRODUCT_ID);
 
-/** One product, with do-follow links to its site and its docs (our own products pass credit). */
-export function EcosystemCard({ product }: { product: EcosystemProduct }): ReactNode {
+/**
+ * One product, with do-follow links to its site and its docs (our own products pass credit). The name is an h2 on
+ * /ecosystem, straight under the page's h1, and an h3 in the band, under the band's own h2.
+ */
+export function EcosystemCard({ product, level = 3 }: { product: EcosystemProduct; level?: 2 | 3 }): ReactNode {
+  const Heading = level === 2 ? 'h2' : 'h3';
   return (
     <article className={styles.card}>
       <img src={product.logo} alt="" width={40} height={40} loading="lazy" />
-      <h3>{product.name}</h3>
+      <Heading>{product.name}</Heading>
       <p>{product.line}</p>
       <div className={styles.actions}>
         <a href={product.liveUrl} target="_blank" rel={relFor(product.liveUrl)}>Visit {product.visitName}</a>

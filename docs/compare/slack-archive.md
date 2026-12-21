@@ -2,7 +2,7 @@
 id: slack-archive
 title: "Moving from slack-archive to SlackVault"
 sidebar_label: "slack-archive"
-description: "slack-archive leaves you HTML files from each run; SlackVault copies every 15 minutes. No import between them: keep the HTML for old messages and sync new ones to Firebase."
+description: "slack-archive leaves HTML files from each run; SlackVault copies every 15 minutes. No import between them: keep the HTML for old messages, sync the new ones."
 keywords: [slack-archive, slack html archive]
 last_update:
   date: 2026-12-20

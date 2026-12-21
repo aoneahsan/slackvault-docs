@@ -3,7 +3,7 @@ id: about-the-author
 title: About the author
 sidebar_label: About the author
 sidebar_position: 9
-description: SlackVault is built and maintained by Ahsan Mahmood, a full-stack and Capacitor/React engineer.
+description: "SlackVault is built and maintained by Ahsan Mahmood, a full-stack engineer focused on React, Capacitor and zero-cost, privacy-respecting products."
 keywords: [ahsan mahmood, slackvault author, aoneahsan]
 ---
 
@@ -30,7 +30,6 @@ searchable copy of it shouldn't cost money or hand control to a vendor. The resu
 platform where the browser does the work and your archive lives in your own Firebase project.
 
 - **Product / web app:** [slackvault.aoneahsan.com](https://slackvault.aoneahsan.com)
-- **Android app:** [Google Play](https://play.google.com/store/apps/details?id=com.aoneahsan.slackvault)
 - **Documentation:** you're reading it.
 
 ## Support the project

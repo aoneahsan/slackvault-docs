@@ -2,7 +2,7 @@
 id: rocket-chat
 title: "Rocket.Chat and SlackVault"
 sidebar_label: "Rocket.Chat"
-description: "Rocket.Chat is open-source chat you host instead of Slack; SlackVault keeps the team on Slack and keeps a copy. No migration between them, and how to start with SlackVault."
+description: "Rocket.Chat is open-source chat you host instead of Slack; SlackVault keeps the team on Slack and keeps a copy. No migration between them, and how to start."
 keywords: [rocket.chat, open source team chat]
 last_update:
   date: 2026-12-20

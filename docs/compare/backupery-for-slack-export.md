@@ -1,8 +1,8 @@
 ---
 id: backupery-for-slack-export
-title: "Moving from Backupery for Slack Export to SlackVault"
+title: "Backupery for Slack Export to SlackVault"
 sidebar_label: "Backupery for Slack Export"
-description: "Backupery for Slack Export reads the ZIP Slack gives you; SlackVault can load the same ZIP, then keeps copying new messages without waiting for another admin export."
+description: "Backupery for Slack Export reads the ZIP Slack gives you. SlackVault imports that export merged into one JSON file, then keeps copying new messages after it."
 keywords: [slack export zip, slack export viewer]
 last_update:
   date: 2026-12-20
@@ -11,6 +11,8 @@ last_update:
 
 import RivalFacts from '@site/src/components/RivalFacts';
 import MergeSlackExport from './_merge-slack-export.mdx';
+
+# Moving from Backupery for Slack Export to SlackVault
 
 Backupery for Slack Export starts from the ZIP Slack gives a workspace, even a very large one, and turns it into readable HTML, downloading the files it links to. For e-discovery or records work on an export you already hold, that is exactly its job.
 

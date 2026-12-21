@@ -3,7 +3,7 @@ id: slack-scopes
 title: Slack OAuth scopes
 sidebar_label: Slack scopes
 sidebar_position: 3
-description: Every Slack OAuth scope SlackVault requests and the data it grants. All scopes are read-only — SlackVault cannot post or modify anything.
+description: "Every Slack OAuth scope SlackVault requests and the data each one grants. All twelve are read scopes, so SlackVault cannot post, edit or delete anything."
 keywords: [slack oauth scopes, slack read-only scopes, slackvault permissions]
 ---
 

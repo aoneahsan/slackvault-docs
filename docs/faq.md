@@ -3,7 +3,7 @@ id: faq
 title: Frequently asked questions
 sidebar_label: FAQ
 sidebar_position: 5
-description: SlackVault FAQ — security and privacy, where your data is stored, costs, and supported features and usage.
+description: "SlackVault questions and answers: security and privacy, where your archive is stored, what it costs, what it supports and how it behaves from day to day."
 keywords: [slackvault faq, slack backup privacy, slack backup cost, firebase free tier]
 ---
 

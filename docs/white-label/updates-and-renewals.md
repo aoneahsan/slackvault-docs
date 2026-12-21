@@ -2,7 +2,7 @@
 id: updates-and-renewals
 title: Updates and renewals
 sidebar_label: Updates and renewals
-description: What counts as an update to a white-label SlackVault copy, how long the included updates last, and what a renewal does.
+description: "What counts as an update to a white-label SlackVault copy, how long the included updates last, how a renewal is counted, and what happens if you do not renew."
 keywords: [slackvault licence renewal, slackvault white label updates]
 last_update:
   date: 2026-11-13

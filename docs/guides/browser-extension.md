@@ -3,7 +3,7 @@ id: browser-extension
 title: The browser extension
 sidebar_label: Browser extension
 sidebar_position: 3
-description: Install and configure the SlackVault browser extension (Manifest V3) that performs the actual Slack sync locally — sync settings, shortcuts, and troubleshooting.
+description: "Install the SlackVault browser extension, the Manifest V3 part that runs the Slack sync from your browser: loading it unpacked, the popup and troubleshooting."
 keywords: [slackvault extension, chrome extension slack backup, manifest v3, slack sync]
 ---
 

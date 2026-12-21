@@ -1,8 +1,8 @@
 ---
 id: syscloud
-title: "Moving from SysCloud Backup for Slack to SlackVault"
+title: "SysCloud Backup for Slack to SlackVault"
 sidebar_label: "SysCloud Backup for Slack"
-description: "SysCloud's CSV and JSON exports don't import into SlackVault, so this is a fresh start: keep the exports, start a sync, and check what Slack still returns before ending the contract."
+description: "SysCloud's CSV and JSON exports don't import into SlackVault, so this is a fresh start: keep the exports, start a sync, and check what Slack still returns."
 keywords: [syscloud slack backup, slack backup license]
 last_update:
   date: 2026-12-20
@@ -10,6 +10,8 @@ last_update:
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';
+
+# Moving from SysCloud Backup for Slack to SlackVault
 
 SysCloud is a per-license backup service with unlimited retention, point-in-time snapshots and restore into Slack, and a new account needs at least 100 licenses across the apps it backs up. SlackVault suits a small team well under 100 people that wants the archive for free in its own Firebase project.
 

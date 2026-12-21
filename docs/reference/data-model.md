@@ -1,9 +1,9 @@
 ---
 id: data-model
-title: Data model
+title: Archive data model
 sidebar_label: Data model
 sidebar_position: 4
-description: How SlackVault organizes your Slack backup in Firestore — collection layout and the message, channel, user, and file object shapes.
+description: "How SlackVault lays out your Slack backup in Cloud Firestore: the collections it writes, and the shape of each message, channel, member and file record."
 keywords: [slackvault data model, firestore slack schema, slack message object, slack export schema]
 ---
 

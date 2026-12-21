@@ -2,7 +2,7 @@
 id: faq
 title: White-label questions
 sidebar_label: Questions
-description: Answers about SlackVault white-label licences and buyouts, from mobile and source code to exclusivity, data and the Slack Marketplace.
+description: "Answers about SlackVault white-label licences and source buyouts, from mobile apps and source code to exclusivity, your users' data and the Slack Marketplace."
 keywords: [slackvault white label faq, slackvault buyout questions]
 last_update:
   date: 2026-11-13

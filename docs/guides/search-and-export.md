@@ -3,7 +3,7 @@ id: search-and-export
 title: Search & export
 sidebar_label: Search & export
 sidebar_position: 5
-description: Searching your backed-up Slack messages, files and channels, plus exporting to JSON, CSV, HTML or Markdown.
+description: "Search your backed-up Slack messages, files, people and channels in the web app, then export a channel or the whole archive to JSON, CSV, HTML or Markdown."
 keywords: [slack search, slack export json csv html markdown, search slack backup, export slack]
 ---
 

@@ -16,7 +16,7 @@ export interface Faq {
 }
 
 /** The day this page's words last changed, shown on the page. */
-export const DOCS_HOME_UPDATED = '2026-12-18';
+export const DOCS_HOME_UPDATED = '2026-12-21';
 
 export const PRODUCT_URL = 'https://slackvault.aoneahsan.com/';
 
@@ -27,7 +27,7 @@ export const DOCS_HOME = {
   heading: 'SlackVault documentation',
   tagline: 'Set up a Slack archive that lives in your own Firebase project.',
   intro: [
-    'SlackVault copies the messages, threads and reactions your Slack plan still returns into a Firebase project you own, and gives you a web app to read, search and export them. It never writes to Slack, and it is not made by or connected to Slack.',
+    'SlackVault copies the messages, threads and reactions your Slack plan still returns into a Firebase project that belongs to you, and gives you a web app to read, search and export them. It never writes to Slack, and it is not made by or connected to Slack.',
     'These docs are for the person doing the setup: usually whoever looks after the workspace, with permission to install a Slack app and a Google account for Firebase. Nothing here needs a server or a paid plan. You create three things that stay yours (a Slack app, a Firebase project and the browser extension) and SlackVault connects them.',
     'Read them in order the first time and the whole setup is one sitting. Later, come back for the reference pages: which Slack scopes do what, how the archive is laid out in Firestore, why a sync of a large workspace takes the time it does, and how to move over from Slack’s own export or another backup tool. When something here disagrees with what you see in the app, the app is right and this page is the bug.',
   ],

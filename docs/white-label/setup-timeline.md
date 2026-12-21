@@ -2,7 +2,7 @@
 id: setup-timeline
 title: Setting up a white-label copy
 sidebar_label: Setup timeline
-description: The order a white-label SlackVault copy is set up in, from your domain and branding to the Slack app registration and the deploy.
+description: "The order a white-label SlackVault copy is set up in, from your domain, name and branding to registering the Slack app and the first deploy of your copy."
 keywords: [slackvault white label setup, slackvault custom domain]
 last_update:
   date: 2026-11-13

@@ -1,8 +1,8 @@
 ---
 id: spin-ai
-title: "Moving from SpinBackup for Slack to SlackVault"
+title: "SpinBackup for Slack to SlackVault"
 sidebar_label: "SpinBackup for Slack"
-description: "SpinBackup is a security platform with retention policies, an SLA and restore into Slack. For a small team that only needs a copy of its messages: what to download before you go."
+description: "SpinBackup is a security platform with retention policies, an SLA and restore into Slack. For a small team that only needs a copy: what to download first."
 keywords: [spinbackup slack, spin.ai slack backup]
 last_update:
   date: 2026-12-20
@@ -10,6 +10,8 @@ last_update:
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';
+
+# Moving from SpinBackup for Slack to SlackVault
 
 SpinBackup is an enterprise backup and security platform. It takes daily Slack snapshots and restores messages to original or new channels, with retention policies, an SLA and a choice of cloud regions. SlackVault doesn't replace that.
 

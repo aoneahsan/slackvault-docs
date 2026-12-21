@@ -4,7 +4,7 @@ title: Introduction to SlackVault
 sidebar_label: Introduction
 sidebar_position: 1
 slug: /intro
-description: SlackVault is a zero-cost Slack backup and archive platform — connect a workspace via OAuth, sync messages and files to your own Firebase, then search and export.
+description: "SlackVault is a zero-cost Slack backup: connect a workspace, sync messages to your own Firebase project from a browser extension, then search and export them."
 keywords: [slack backup, slack archive, slack export, slackvault, self-hosted slack backup]
 ---
 

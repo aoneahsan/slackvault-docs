@@ -1,8 +1,8 @@
 ---
 id: slack
-title: "Moving from Slack's own export to SlackVault"
+title: "Slack's own export to SlackVault"
 sidebar_label: "Slack's own plans"
-description: "Staying on Slack and adding SlackVault: sync before old messages slide out of your plan's window, load an owner's export if there is one, and what never flows back."
+description: "Staying on Slack and adding SlackVault: sync before old messages leave your plan's window, import an owner's export if one exists, and what never goes back."
 keywords: [slack export, slack free plan history]
 last_update:
   date: 2026-12-20
@@ -11,6 +11,8 @@ last_update:
 
 import RivalFacts from '@site/src/components/RivalFacts';
 import MergeSlackExport from './_merge-slack-export.mdx';
+
+# Moving from Slack's own export to SlackVault
 
 Slack is the chat itself. Its paid plans keep unlimited history inside Slack, searchable where people already work, and if your team can pay per user, that is the simplest answer with nothing extra to run.
 

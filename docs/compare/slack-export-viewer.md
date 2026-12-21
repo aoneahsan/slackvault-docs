@@ -1,8 +1,8 @@
 ---
 id: slack-export-viewer
-title: "Moving from slack-export-viewer to SlackVault"
+title: "slack-export-viewer to SlackVault"
 sidebar_label: "slack-export-viewer"
-description: "slack-export-viewer shows an export you already hold. SlackVault loads that same export as one JSON file, then keeps copying new messages, private channels and DMs included."
+description: "slack-export-viewer shows an export you already hold. SlackVault imports that export as one JSON file, then keeps copying new messages, DMs included."
 keywords: [slack-export-viewer, view slack export]
 last_update:
   date: 2026-12-20
@@ -11,6 +11,8 @@ last_update:
 
 import RivalFacts from '@site/src/components/RivalFacts';
 import MergeSlackExport from './_merge-slack-export.mdx';
+
+# Moving from slack-export-viewer to SlackVault
 
 slack-export-viewer is an open-source Python viewer that turns a Slack export ZIP into a browsable page or a static site. If you already have an export and only need a quick way to scroll it, or to host it for the team, it does that well.
 

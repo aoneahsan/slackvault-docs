@@ -3,7 +3,7 @@ id: api-and-rate-limits
 title: Slack API & rate limits
 sidebar_label: API & rate limits
 sidebar_position: 5
-description: The Slack Web API endpoints SlackVault reads from, Slack's rate-limit tiers, and how long a sync takes by workspace size.
+description: "The Slack Web API endpoints SlackVault reads from, the rate-limit tiers Slack puts them in, how a sync paces itself, and how long a first sync takes by size."
 keywords: [slack web api, slack rate limits, conversations history, slack sync time]
 ---
 

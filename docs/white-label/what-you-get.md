@@ -2,7 +2,7 @@
 id: what-you-get
 title: What a white-label licence delivers
 sidebar_label: What is delivered
-description: What each SlackVault white-label platform group covers today, what stays with each team, and what is custom work.
+description: "What each SlackVault white-label platform group covers today, what stays with each team that uses your copy, and which changes count as custom work instead."
 keywords: [slackvault white label web app, slackvault licence groups]
 last_update:
   date: 2026-11-13

@@ -1,0 +1,72 @@
+{
+  "id": "slackvault",
+  "name": "SlackVault",
+  "alternateNames": ["Slack Vault"],
+  "kind": "product",
+  "tagline": "Your team’s messages, kept in a database you own.",
+  "definition": "SlackVault copies the messages, threads and reactions your Slack plan still returns into a Firebase project that belongs to you.",
+  "description": "SlackVault copies the Slack messages, threads and reactions your plan still returns into your own Firebase project. Read-only in Slack, and it costs $0.",
+  "primaryKeyword": "slack backup",
+  "secondaryKeywords": [
+    "slack archive in your own firebase",
+    "keep slack message history on the free plan",
+    "read-only slack backup extension",
+    "export slack to json csv html markdown"
+  ],
+  "audience": "Small teams that like Slack but are not ready to pay per seat, and want older messages kept in a database they own.",
+  "category": "BusinessApplication",
+  "platforms": ["Web app in any modern browser", "Browser extension for Chrome, Edge and Brave (loaded unpacked)"],
+  "pages": {
+    "pricing": "/pricing",
+    "download": "/apps",
+    "features": "/features",
+    "about": "/about",
+    "ecosystem": "/ecosystem",
+    "changelog": "/feed",
+    "compare": "/compare",
+    "faq": "/#faq",
+    "privacy": "/privacy",
+    "terms": "/terms"
+  },
+  "pricing": [
+    { "name": "Forever Free", "price": 0, "currency": "USD", "unit": null, "includes": "Everything: sync, search, export and import. Your own Firebase project holds the archive, free within Google's free tier." }
+  ],
+  "releaseDate": "2026-02-10",
+  "version": "0.2.0",
+  "themeColor": "#32582A",
+  "author": {
+    "name": "Ahsan Mahmood",
+    "url": "https://aoneahsan.com",
+    "sameAs": ["https://github.com/aoneahsan", "https://www.linkedin.com/in/aoneahsan"]
+  },
+  "publisher": {
+    "name": "Zaions",
+    "url": "https://zaions.com",
+    "logo": "https://zaions.com/assets/logos/zaions-mark.png"
+  },
+  "images": {
+    "logo": "/icons/icon-512.png",
+    "og": "/og/png/og-default.png",
+    "screenshots": []
+  },
+  "alternatives": [
+    { "name": "Slack's own paid plans", "comparePath": "/compare/slack", "factsCheckedOn": "2026-12-20" },
+    { "name": "Slackdump", "comparePath": "/compare/slackdump", "factsCheckedOn": "2026-12-20" },
+    { "name": "Backupery for Slack", "comparePath": "/compare/backupery-for-slack", "factsCheckedOn": "2026-11-07" }
+  ],
+  "facts": [
+    { "label": "Price", "value": "$0, one plan called Forever Free", "source": "/pricing", "checkedOn": "2026-12-21" },
+    { "label": "Sync interval", "value": "Every 15 minutes while the browser is open", "source": "/docs/extension-guide", "checkedOn": "2026-12-21" },
+    { "label": "Slack access", "value": "Read scopes only", "source": "/legal/security", "checkedOn": "2026-12-21" }
+  ],
+  "related": [],
+  "retired": ["Export to PDF", "beautifully formatted PDFs"],
+  "privatePaths": ["/dashboard", "/archive", "/search", "/export", "/import", "/settings", "/onboarding", "/admin", "/oauth"],
+  "locales": ["en"],
+  "socials": [],
+  "sites": {
+    "product": { "origin": "https://slackvault.aoneahsan.com", "indexNowKey": "7dfc14843e30dfc6e93c137d64ba8563", "touchIcon": "/apple-touch-icon.png" },
+    "docs": { "origin": "https://slackvault-docs.aoneahsan.com", "indexNowKey": "299858b5f5bc6cd46384e2a57f9f0d86", "touchIcon": "/img/apple-touch-icon.png", "ecosystem": "/ecosystem/" }
+  },
+  "lastReviewed": "2026-12-21"
+}

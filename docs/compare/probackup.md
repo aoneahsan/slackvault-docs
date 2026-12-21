@@ -1,6 +1,6 @@
 ---
 id: probackup
-title: "Moving from ProBackup for Slack to SlackVault"
+title: "ProBackup for Slack to SlackVault"
 sidebar_label: "ProBackup for Slack"
 description: "ProBackup restores into Slack and SlackVault does not. If budget is why you are moving: run both for a while, download ProBackup's export, then cancel."
 keywords: [probackup slack, slack saas backup]
@@ -10,6 +10,8 @@ last_update:
 ---
 
 import RivalFacts from '@site/src/components/RivalFacts';
+
+# Moving from ProBackup for Slack to SlackVault
 
 ProBackup is a paid backup service that snapshots channels, DMs, threads and files every 24 hours and can restore copies back into Slack. If restoring is why you pay for it, stay: SlackVault can't restore into Slack, and it can't read a ProBackup backup either.
 

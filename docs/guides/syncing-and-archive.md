@@ -3,7 +3,7 @@ id: syncing-and-archive
 title: Syncing & browsing your archive
 sidebar_label: Syncing & archive
 sidebar_position: 4
-description: How SlackVault syncs (full then incremental), what it captures, and how to browse your archived channels, threads, files, and users.
+description: "How a SlackVault sync works, a full pass first and then only what is new, what each run captures, and how to browse archived channels, threads and files."
 keywords: [slack sync, incremental sync, slack archive viewer, browse slack backup]
 ---
 

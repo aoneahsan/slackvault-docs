@@ -5,6 +5,8 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 
 import { DOCS_HOME, DOCS_HOME_UPDATED } from '@site/src/data/home';
+import { DOCS_LONG_AFTER, DOCS_LONG_BEFORE } from '@site/src/data/home-long';
+import LongRead from '@site/src/components/home/LongRead';
 import { OTHER_PLATFORMS } from '@site/src/data/platforms';
 import styles from './index.module.css';
 
@@ -84,6 +86,8 @@ export default function Home(): ReactNode {
           </div>
         </section>
 
+        <LongRead blocks={DOCS_LONG_BEFORE} />
+
         <section className={styles.section}>
           <div className="container">
             <h2>{DOCS_HOME.guidesHeading}</h2>
@@ -97,6 +101,8 @@ export default function Home(): ReactNode {
             </ul>
           </div>
         </section>
+
+        <LongRead blocks={DOCS_LONG_AFTER} />
 
         <section className={styles.section}>
           <div className={clsx('container', styles.intro, styles.faq)}>

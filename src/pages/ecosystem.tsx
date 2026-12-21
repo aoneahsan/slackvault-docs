@@ -10,7 +10,7 @@ const PRODUCTS = ECOSYSTEM_PRODUCTS.filter((product) => product.id !== CURRENT_P
 export default function Ecosystem(): ReactNode {
   return (
     <Layout
-      title="More from Zaions: apps by the SlackVault team"
+      title="More from Zaions: other apps by our team"
       description="The other apps and packages Ahsan Mahmood and the Zaions team build, from chat and call records to lab software and cleanup tools, each with its own docs."
     >
       <main className={`container margin-vert--xl ${styles.page}`}>
@@ -21,7 +21,7 @@ export default function Ecosystem(): ReactNode {
         </p>
         <ul className={styles.grid}>
           {PRODUCTS.map((product) => (
-            <li key={product.id}><EcosystemCard product={product} /></li>
+            <li key={product.id}><EcosystemCard product={product} level={2} /></li>
           ))}
         </ul>
         <p>From the Zaions product roster, commit {ECOSYSTEM_SOURCE_COMMIT}, updated {ECOSYSTEM_UPDATED}.</p>
