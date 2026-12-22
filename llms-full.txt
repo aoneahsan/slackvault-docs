@@ -402,11 +402,10 @@ Source: https://slackvault-docs.aoneahsan.com/compare/
 If you already use something to keep your Slack history, find it below. Each guide says what carries over, what doesn't, and the
 steps, with that product's plans and features from its own pages. Some have no real path between them, and those pages say so.
 
-Last checked December 20, 2026. The site for Backupery for Slack and Backupery for Slack Export did not open that day, so those facts are from November 7, 2026. SlackVault is not affiliated with or endorsed by Slack.
+Last checked December 20, 2026. The site for Backupery for Slack did not open that day, so those facts are from December 11, 2026. SlackVault is not affiliated with or endorsed by Slack.
 
 - Slack (own plans and export)
 - Backupery for Slack
-- Backupery for Slack Export
 - Slackdump
 - slack-archive
 - slack-export-viewer
@@ -467,14 +466,14 @@ Then upload slackvault-import.json on the Import page of the web app, as describ
 Search & export . Merge mode adds new records and updates
 existing ones. Private channels and DMs need their own export files, which this command doesn't cover.
 
-Backupery's site did not open for us on 20 December 2026, so the facts below are the ones we read on 7 November 2026. Open its page for today's prices.
+Backupery's site did not open for us on 20 or 22 December 2026, so the facts below come from the Internet Archive's copy of its product page dated 11 December 2026. Open its page for today's prices.
 
-Last checked November 7, 2026. Check Backupery for Slack for yourself . SlackVault is not affiliated with or endorsed by Slack.
+Last checked December 11, 2026. Check Backupery for Slack for yourself . SlackVault is not affiliated with or endorsed by Slack.
 
 ## Prices
 
 Plan | Price | Terms as listed | Source |
-Standard and Pro licenses | No listed price | Quote only: the pricing pages state that taxes may be added, but the price table itself did not render in the page we read | Their page |
+Standard and Pro licenses | No listed price | No price is shown: the product page offers a free trial and a 'Purchase a license' button, and the price table did not render when we first read the pricing page on 7 November | Their page |
 
 ## Side by side
 
@@ -482,14 +481,14 @@ What you need | SlackVault | Backupery for Slack |
 Saves public channel messages | Yes | Yes Their page |
 Saves private channel messages | Yes | Yes Their page |
 Saves direct messages and group DMs | Yes | Yes Their page |
-Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Yes : release notes cover thread presentation and pinned items from threads Their page |
+Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Yes : threads, pinned items and Slack Connect channels are in its list of exportable items Their page |
 Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Yes Their page |
 Runs on its own on a schedule | Yes : Every 15 minutes, while the browser runs | Yes Their page |
-Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Partly : desktop version writes to your disk; the cloud version's main storage is Backblaze B2 Their page |
+Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Partly : the desktop app keeps exports on your own machine, with settings for where files go; its cloud version is a separate product Their page |
 Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Not stated on the pages we checked |
 Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : self-contained HTML and Slack-compatible JSON Their page |
 Works without workspace admin rights | Partly : No admin scopes, though a workspace can require approval for new apps | Yes : Synthetic mode in the desktop version Their page |
-Puts records back into Slack | No : No way yet to send records back into Slack | Partly : JSON export is compatible with Slack's import tools; re-import is done with Slack's tool Their page |
+Puts records back into Slack | No : No way yet to send records back into Slack | Partly : its JSON export is compatible with Slack's import tools, so re-import is done with Slack's own tool Their page |
 Free plan with no time limit | Yes | Not stated on the pages we checked |
 
 ## What SlackVault does not do
@@ -504,79 +503,7 @@ Free plan with no time limit | Yes | Not stated on the pages we checked |
 - The extension and the Android app have no store listing yet, and the source code is in a private repository.
 
 Edit this page
-Last updated on Dec 20, 2026 by Ahsan Mahmood
-
----
-
-# Moving from Backupery for Slack Export to SlackVault
-
-Source: https://slackvault-docs.aoneahsan.com/compare/backupery-for-slack-export/
-
-Backupery for Slack Export starts from the ZIP Slack gives a workspace, even a very large one, and turns it into readable HTML, downloading the files it links to. For e-discovery or records work on an export you already hold, that is exactly its job.
-
-SlackVault doesn't wait for an admin export. It copies the history continuously into your own storage while the workspace is in use. Both can start from the same ZIP.
-
-## Starting from the ZIP you already hold
-
-- Keep Backupery's HTML for reading. Nothing here replaces it.
-
-- Get SlackVault running: the Slack app first, then Firebase setup , then the browser extension .
-
-- Load the same ZIP:
-
-SlackVault's Import page reads one JSON file , not a ZIP, so a Slack export needs merging first. Unzip it and run this
-inside the folder that holds users.json and channels.json , with jq installed:
-
-```
-jq -n --slurpfile users users.json --slurpfile channels channels.json \
-
---slurpfile msgs slackvault-import.json
-```
-
-Then upload slackvault-import.json on the Import page of the web app, as described in
-Search & export . Merge mode adds new records and updates
-existing ones. Private channels and DMs need their own export files, which this command doesn't cover.
-
-- Sync, so messages newer than the export keep arriving. Syncing & your archive explains what each run picks up.
-
-Backupery's site did not open for us on 20 December 2026, so the facts below are the ones we read on 7 November 2026. Open its page for today's prices.
-
-Last checked November 7, 2026. Check Backupery for Slack Export for yourself . SlackVault is not affiliated with or endorsed by Slack.
-
-## Prices
-
-Plan | Price | Terms as listed | Source |
-License | No listed price | Quote only: no price table was readable on the product page; a customer quote on the page mentions a purchase but that is not a price list | Their page |
-
-## Side by side
-
-What you need | SlackVault | Backupery for Slack Export |
-Saves public channel messages | Yes | Yes : processes any Slack export, Free plan included Their page |
-Saves private channel messages | Yes | Partly : only what the Slack export already contains; selective processing of channels and DMs Their page |
-Saves direct messages and group DMs | Yes | Partly : only what the Slack export already contains Their page |
-Saves thread replies | Yes : A thread that fails to save is skipped, not retried | Not stated on the pages we checked |
-Saves shared files | Yes : File details always; copies only at a public link on our storage, when switched on | Yes Their page |
-Runs on its own on a schedule | Yes : Every 15 minutes, while the browser runs | Not stated on the pages we checked |
-Copy lives in storage you control | Partly : Messages in your Firebase project; file copies are not in your storage | Yes : self-contained HTML viewed offline Their page |
-Search across the saved history | Yes : The most recent page of messages, up to 50 per query | Not stated on the pages we checked |
-Export to open file formats | Yes : JSON, CSV, HTML and Markdown | Yes : HTML Their page |
-Works without workspace admin rights | Partly : No admin scopes, though a workspace can require approval for new apps | Not stated on the pages we checked |
-Puts records back into Slack | No : No way yet to send records back into Slack | Partly : transforms Enterprise Grid exports so they can be imported into a Slack workspace Their page |
-Free plan with no time limit | Yes | Not stated on the pages we checked |
-
-## What SlackVault does not do
-
-- Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.
-- Files do not go to your Google Drive or your Firebase project. When file copying is switched on in our extension build, each file uploads to our file storage with its visibility set to public: the link is hard to guess, but anyone holding it can open the file without signing in. Where no storage key is set in the build, no copy is made, and your archive keeps the file’s details and Slack’s link, which works only while Slack serves that file.
-- There is no way yet to send records back into Slack.
-- The sync runs in a browser extension, every 15 minutes, only while that browser is running.
-- SlackVault can copy only what Slack’s API still returns, so anything older than your plan’s window is out of reach unless an earlier sync already saved it.
-- If saving one thread fails, the sync logs it and moves on without retrying those replies.
-- Search checks the most recent page of messages, up to 50 per query, not the whole archive.
-- The extension and the Android app have no store listing yet, and the source code is in a private repository.
-
-Edit this page
-Last updated on Dec 20, 2026 by Ahsan Mahmood
+Last updated on Dec 22, 2026 by Ahsan Mahmood
 
 ---
 

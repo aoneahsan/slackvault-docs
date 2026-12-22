@@ -5,8 +5,16 @@
     <link>https://slackvault-docs.aoneahsan.com/</link>
     <description>Guides and reference pages for SlackVault, a Slack archive that lives in your own Firebase project, newest change first.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://slackvault-docs.aoneahsan.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Backupery for Slack to SlackVault</title>
+      <link>https://slackvault-docs.aoneahsan.com/compare/backupery-for-slack/</link>
+      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/compare/backupery-for-slack/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <category>compare</category>
+      <description>From Backupery for Slack&apos;s exported files to a live SlackVault archive: your HTML stays readable, new messages go to Firebase, and a JSON export may import.</description>
+    </item>
     <item>
       <title>About the author</title>
       <link>https://slackvault-docs.aoneahsan.com/about-the-author/</link>
@@ -94,22 +102,6 @@
       <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
       <category>compare</category>
       <description>Guides for moving to SlackVault from Slack&apos;s own export, backup tools and other chat apps, with dated prices, sources and SlackVault&apos;s limits.</description>
-    </item>
-    <item>
-      <title>Backupery for Slack Export to SlackVault</title>
-      <link>https://slackvault-docs.aoneahsan.com/compare/backupery-for-slack-export/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/compare/backupery-for-slack-export/</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
-      <category>compare</category>
-      <description>Backupery for Slack Export reads the ZIP Slack gives you. SlackVault imports that export merged into one JSON file, then keeps copying new messages after it.</description>
-    </item>
-    <item>
-      <title>Backupery for Slack to SlackVault</title>
-      <link>https://slackvault-docs.aoneahsan.com/compare/backupery-for-slack/</link>
-      <guid isPermaLink="true">https://slackvault-docs.aoneahsan.com/compare/backupery-for-slack/</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
-      <category>compare</category>
-      <description>From Backupery for Slack&apos;s exported files to a live SlackVault archive: your HTML stays readable, new messages go to Firebase, and a JSON export may import.</description>
     </item>
     <item>
       <title>Mattermost and SlackVault</title>
