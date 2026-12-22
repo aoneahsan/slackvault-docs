@@ -175,7 +175,12 @@ const config: Config = {
     ],
   ],
 
-  plugins: [sitePages, localPaths],
+  plugins: [
+    sitePages,
+    localPaths,
+    // Retired comparison guides keep their old address working.
+    ['@docusaurus/plugin-client-redirects', { redirects: [{ from: '/compare/backupery-for-slack-export', to: '/compare/' }] }],
+  ],
 
   themeConfig: {
     image: 'img/social-card.png',

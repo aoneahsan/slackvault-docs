@@ -49,7 +49,6 @@ const sidebars: SidebarsConfig = {
       items: [
         'compare/slack',
         'compare/backupery-for-slack',
-        'compare/backupery-for-slack-export',
         'compare/slackdump',
         'compare/slack-archive',
         'compare/slack-export-viewer',

@@ -5,7 +5,7 @@ sidebar_label: "Backupery for Slack"
 description: "From Backupery for Slack's exported files to a live SlackVault archive: your HTML stays readable, new messages go to Firebase, and a JSON export may import."
 keywords: [backupery slack, slack backup desktop]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Ahsan Mahmood
 ---
 
@@ -27,6 +27,6 @@ SlackVault suits a team that would rather pay nothing and keep a live archive in
 
 <MergeSlackExport />
 
-Backupery's site did not open for us on 20 December 2026, so the facts below are the ones we read on 7 November 2026. Open its page for today's prices.
+Backupery's site did not open for us on 20 or 22 December 2026, so the facts below come from the Internet Archive's copy of its product page dated 11 December 2026. Open its page for today's prices.
 
 <RivalFacts slug="backupery-for-slack" verdict={false} />

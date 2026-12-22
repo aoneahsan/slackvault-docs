@@ -52,7 +52,7 @@
   "alternatives": [
     { "name": "Slack's own paid plans", "comparePath": "/compare/slack", "factsCheckedOn": "2026-12-20" },
     { "name": "Slackdump", "comparePath": "/compare/slackdump", "factsCheckedOn": "2026-12-20" },
-    { "name": "Backupery for Slack", "comparePath": "/compare/backupery-for-slack", "factsCheckedOn": "2026-11-07" }
+    { "name": "Backupery for Slack", "comparePath": "/compare/backupery-for-slack", "factsCheckedOn": "2026-12-11" }
   ],
   "facts": [
     { "label": "Price", "value": "$0, one plan called Forever Free", "source": "/pricing", "checkedOn": "2026-12-21" },

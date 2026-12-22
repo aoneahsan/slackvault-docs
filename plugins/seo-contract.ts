@@ -224,6 +224,13 @@ export function checkBuild(siteDir: string): string[] {
       if (!/<meta[^>]+name="robots"[^>]+content="noindex/.test(html)) problems.push(`${file}: the 404 page is not noindex`);
       continue;
     }
+    // A retired URL is a client-redirect stub, not a page: it stays out of the sitemap and must point at a built page.
+    const redirect = /<meta[^>]+http-equiv="refresh"[^>]+content="0;\s*url=([^"]+)"/i.exec(html);
+    if (redirect) {
+      const target = new URL(redirect[1] ?? '', `${SITE_URL}/`).pathname;
+      if (!existsSync(path.join(buildDir, target, 'index.html'))) problems.push(`${file}: redirects to ${target}, which was not built`);
+      continue;
+    }
     const page = pageProblems(html, file);
     problems.push(...page.problems);
     if (page.canonical) canonicals.add(page.canonical);

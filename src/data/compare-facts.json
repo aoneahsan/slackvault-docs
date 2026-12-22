@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-11-07",
+  "lastChecked": "2026-12-11",
   "affiliation": "SlackVault is not affiliated with or endorsed by Slack.",
   "limits": [
     "Messages, channels, members and file records go to your own Firebase project. Supabase is not supported yet.",
@@ -203,55 +203,55 @@
       "name": "Backupery for Slack",
       "officialUrl": "https://www.backupery.com/export-slack-data/",
       "whatItIs": "A desktop and cloud app that exports Slack messages and files on a schedule and turns them into HTML or Slack-standard JSON.",
-      "lastChecked": "2026-11-07",
+      "lastChecked": "2026-12-11",
       "prices": [
         {
           "plan": "Standard and Pro licenses",
           "amount": null,
           "currency": "USD",
           "period": "one-time",
-          "note": "Quote only: the pricing pages state that taxes may be added, but the price table itself did not render in the page we read",
-          "source": "https://www.backupery.com/backupery-for-slack-standard-pricing/",
-          "checkedOn": "2026-11-07"
+          "note": "No price is shown: the product page offers a free trial and a 'Purchase a license' button, and the price table did not render when we first read the pricing page on 7 November",
+          "source": "https://www.backupery.com/export-slack-data/",
+          "checkedOn": "2026-12-11"
         }
       ],
       "features": {
         "public-channels": {
           "status": "yes",
           "source": "https://www.backupery.com/export-slack-data/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-11"
         },
         "private-channels": {
           "status": "yes",
           "source": "https://www.backupery.com/export-slack-data/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-11"
         },
         "direct-messages": {
           "status": "yes",
           "source": "https://www.backupery.com/export-slack-data/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-11"
         },
         "threads": {
           "status": "yes",
-          "source": "https://www.backupery.com/products/backupery-for-slack-cloud/",
-          "checkedOn": "2026-11-07",
-          "note": "release notes cover thread presentation and pinned items from threads"
+          "source": "https://www.backupery.com/export-slack-data/",
+          "checkedOn": "2026-12-11",
+          "note": "threads, pinned items and Slack Connect channels are in its list of exportable items"
         },
         "files": {
           "status": "yes",
           "source": "https://www.backupery.com/export-slack-data/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-11"
         },
         "automatic-schedule": {
           "status": "yes",
           "source": "https://www.backupery.com/export-slack-data/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-11"
         },
         "own-storage": {
           "status": "partial",
-          "source": "https://www.backupery.com/products/backupery-for-slack-cloud/",
-          "checkedOn": "2026-11-07",
-          "note": "desktop version writes to your disk; the cloud version's main storage is Backblaze B2"
+          "source": "https://www.backupery.com/export-slack-data/",
+          "checkedOn": "2026-12-11",
+          "note": "the desktop app keeps exports on your own machine, with settings for where files go; its cloud version is a separate product"
         },
         "search": {
           "status": "not-stated"
@@ -259,20 +259,20 @@
         "export-formats": {
           "status": "yes",
           "source": "https://www.backupery.com/export-slack-data/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-11",
           "note": "self-contained HTML and Slack-compatible JSON"
         },
         "no-admin-needed": {
           "status": "yes",
           "source": "https://www.backupery.com/export-slack-data/",
-          "checkedOn": "2026-11-07",
+          "checkedOn": "2026-12-11",
           "note": "Synthetic mode in the desktop version"
         },
         "restore-to-slack": {
           "status": "partial",
           "source": "https://www.backupery.com/export-slack-data/",
-          "checkedOn": "2026-11-07",
-          "note": "JSON export is compatible with Slack's import tools; re-import is done with Slack's tool"
+          "checkedOn": "2026-12-11",
+          "note": "its JSON export is compatible with Slack's import tools, so re-import is done with Slack's own tool"
         },
         "free-plan": {
           "status": "not-stated"
@@ -280,84 +280,6 @@
       },
       "strongerThere": "Choose Backupery for Slack if you want a paid, mature desktop or cloud exporter with scheduled runs, selective exports per user and HTML output you can open offline.",
       "strongerHere": "Choose SlackVault if you would rather pay nothing and keep the live archive in a Firebase project you own, with search and export built into a web app instead of files on one machine."
-    },
-    {
-      "slug": "backupery-for-slack-export",
-      "name": "Backupery for Slack Export",
-      "officialUrl": "https://www.backupery.com/convert-slack-exports-to-readable-format-html-download-attachments/",
-      "whatItIs": "A converter that takes the ZIP Slack gives you and turns it into readable HTML, downloading the files it links to.",
-      "lastChecked": "2026-11-07",
-      "prices": [
-        {
-          "plan": "License",
-          "amount": null,
-          "currency": "USD",
-          "period": "one-time",
-          "note": "Quote only: no price table was readable on the product page; a customer quote on the page mentions a purchase but that is not a price list",
-          "source": "https://www.backupery.com/convert-slack-exports-to-readable-format-html-download-attachments/",
-          "checkedOn": "2026-11-07"
-        }
-      ],
-      "features": {
-        "public-channels": {
-          "status": "yes",
-          "source": "https://www.backupery.com/convert-slack-exports-to-readable-format-html-download-attachments/",
-          "checkedOn": "2026-11-07",
-          "note": "processes any Slack export, Free plan included"
-        },
-        "private-channels": {
-          "status": "partial",
-          "source": "https://www.backupery.com/convert-slack-exports-to-readable-format-html-download-attachments/",
-          "checkedOn": "2026-11-07",
-          "note": "only what the Slack export already contains; selective processing of channels and DMs"
-        },
-        "direct-messages": {
-          "status": "partial",
-          "source": "https://www.backupery.com/convert-slack-exports-to-readable-format-html-download-attachments/",
-          "checkedOn": "2026-11-07",
-          "note": "only what the Slack export already contains"
-        },
-        "threads": {
-          "status": "not-stated"
-        },
-        "files": {
-          "status": "yes",
-          "source": "https://www.backupery.com/convert-slack-exports-to-readable-format-html-download-attachments/",
-          "checkedOn": "2026-11-07"
-        },
-        "automatic-schedule": {
-          "status": "not-stated"
-        },
-        "own-storage": {
-          "status": "yes",
-          "source": "https://www.backupery.com/convert-slack-exports-to-readable-format-html-download-attachments/",
-          "checkedOn": "2026-11-07",
-          "note": "self-contained HTML viewed offline"
-        },
-        "search": {
-          "status": "not-stated"
-        },
-        "export-formats": {
-          "status": "yes",
-          "source": "https://www.backupery.com/convert-slack-exports-to-readable-format-html-download-attachments/",
-          "checkedOn": "2026-11-07",
-          "note": "HTML"
-        },
-        "no-admin-needed": {
-          "status": "not-stated"
-        },
-        "restore-to-slack": {
-          "status": "partial",
-          "source": "https://www.backupery.com/convert-slack-exports-to-readable-format-html-download-attachments/",
-          "checkedOn": "2026-11-07",
-          "note": "transforms Enterprise Grid exports so they can be imported into a Slack workspace"
-        },
-        "free-plan": {
-          "status": "not-stated"
-        }
-      },
-      "strongerThere": "Choose Backupery for Slack Export if you already hold a Slack export ZIP, possibly a very large one, and need it readable and its files downloaded for e-discovery or records work.",
-      "strongerHere": "Choose SlackVault if you do not want to wait for an admin export at all and would rather have the history copied continuously into your own storage while the workspace is in use."
     },
     {
       "slug": "slackdump",
