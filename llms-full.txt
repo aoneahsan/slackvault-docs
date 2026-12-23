@@ -26,11 +26,11 @@ Read them in order the first time and the whole setup is one sitting. Later, com
 
 Five things take part in a SlackVault setup, and three of them are yours. Most confusion during setup comes from not knowing which piece is talking to which, so here they are with what each one can see.
 
-- The Slack app. Slack’s record of what SlackVault may do in your workspace: twelve read scopes and nothing else. It is what you approve on Slack’s consent screen. Read more
-- The web app at slackvault.aoneahsan.com. Where you sign in with Google, start the Slack connection, paste your Firebase config, and later read, search, export and import. It reads your archive straight from your Firebase project. Read more
-- The browser extension. The only piece that calls Slack’s API and the only piece that writes the archive. It runs in Chrome, Edge or Brave, every 15 minutes, while the browser is open. Read more
-- The Cloudflare Worker. A small piece of ours that swaps Slack’s sign-in code for a token, and an expiring token for a fresh one. It holds the Slack app secret so neither the website nor the extension has to, and it never sees a message. Read more
-- Your Firebase project. Cloud Firestore in a project you create with your own Google account. The archive lives here and nowhere else; we have no access to it. Read more
+- The Slack app. Slack’s record of what SlackVault may do in your workspace: twelve read scopes and nothing else. It is what you approve on Slack’s consent screen. Slack scopes
+- The web app at slackvault.aoneahsan.com. Where you sign in with Google, start the Slack connection, paste your Firebase config, and later read, search, export and import. It reads your archive straight from your Firebase project. The SlackVault website
+- The browser extension. The only piece that calls Slack’s API and the only piece that writes the archive. It runs in Chrome, Edge or Brave, every 15 minutes, while the browser is open. The browser extension guide
+- The Cloudflare Worker. A small piece of ours that swaps Slack’s sign-in code for a token, and an expiring token for a fresh one. It holds the Slack app secret so neither the website nor the extension has to, and it never sees a message. Architecture
+- Your Firebase project. Cloud Firestore in a project you create with your own Google account. The archive lives here and nowhere else; we have no access to it. Configure Firebase
 The website and the extension talk through a channel Chrome only opens to the SlackVault website, so no other page you visit can hand the extension a token or read one from it. Once you see that the extension is the worker and the website is the window, most of the troubleshooting map further down explains itself.
 
 ## Setup in one sitting
@@ -38,11 +38,11 @@ The website and the extension talk through a channel Chrome only opens to the Sl
 Have these ready before you start: permission to install an app in the Slack workspace, a Google account for Firebase (the same one you will sign in to SlackVault with is simplest), and Chrome, Edge or Brave on a computer that is usually on during the working day. The extension can only sync while that browser is open, so a laptop that lives in a drawer makes a poor host.
 
 - Sign in to the web app with Google and open Get Started. It shows three steps: Connect Slack, Configure Firebase and Install Extension, and each opens only once the one before it is done.
-- Connect Slack. Slack shows its consent screen with the read scopes; approve, and you come back to the web app with the workspace connected. Read more
-- Create the Firebase project and switch on Cloud Firestore. Pick the database location with care: Firestore does not let you move it later. Firebase may offer a test mode while creating the database; it leaves the data open for a while, so replace it with SlackVault’s rules in step 5 before the first sync. Read more
+- Connect Slack. Slack shows its consent screen with the read scopes; approve, and you come back to the web app with the workspace connected. Create the Slack app
+- Create the Firebase project and switch on Cloud Firestore. Pick the database location with care: Firestore does not let you move it later. Firebase may offer a test mode while creating the database; it leaves the data open for a while, so replace it with SlackVault’s rules in step 5 before the first sync. Configure Firebase
 - Paste the project’s web config into Configure Firebase. Paste the object itself, the part between the braces with apiKey, authDomain and projectId, not the whole script around it. SlackVault tries the project before saving.
-- Publish the security rules. The Firebase setup page in the web app prints them with your Google address already in place, so only that account can read or write the archive. Copy them into the Rules tab of Firestore and publish. Read more
-- Load the extension: download the ZIP from the install page, unpack it to a folder you will keep, turn on developer mode on your browser’s extensions page and choose Load unpacked. Read more
+- Publish the security rules. The Firebase setup page in the web app prints them with your Google address already in place, so only that account can read or write the archive. Copy them into the Rules tab of Firestore and publish. Firebase setup on the website
+- Load the extension: download the ZIP from the install page, unpack it to a folder you will keep, turn on developer mode on your browser’s extensions page and choose Load unpacked. The install page
 - Go back to the web app. It hands the extension your Slack connection and a sign-in to your Firebase project; the extension popup should now show your workspace instead of “Setup Required”.
 - Start the first sync with Sync Now in the popup. Leave the browser open until it finishes; the progress bar in the popup and on the dashboard shows how far it has got.
 Deleting the unpacked folder later removes the extension, so put it somewhere you will not tidy away. When a new version comes out, it is loaded the same way, because an unpacked extension does not update itself.
@@ -54,7 +54,7 @@ A fresh archive is easiest to trust once you have used it for something real. A 
 - Open the archive in the web app and pick the channel where the decision was made.
 - Scroll back. Messages load newest first, a page at a time, and a message with replies opens its thread with the replies in the order they were written.
 - If you remember a word from it, use search and hold it to that channel. Search checks the newest 50 messages that fit, so the channel filter is what lets it reach back.
-- Export that channel as Markdown or HTML for a person to read, or as JSON if a script will read it. Pick a date range to keep the file small. Read more
+- Export that channel as Markdown or HTML for a person to read, or as JSON if a script will read it. Pick a date range to keep the file small. Search and export
 If the thread is not there at all, check the first sync finished, then check the date: anything older than your Slack plan showed on the day of the first sync was already out of reach.
 
 ## Bringing older history in
@@ -128,15 +128,15 @@ Find what you are seeing, then go where it points. Most problems are one of thes
 
 - The popup says “Setup Required”. The extension has no Slack connection yet. Authorise SlackVault on the website; the workspace is handed to the extension by itself.
 - The popup says “Almost there”. Slack is connected but the extension does not know your Firebase project. Finish Configure Firebase on the website.
-- “Invalid JSON format” when pasting the config. Paste only the config object, braces included, not the surrounding JavaScript. Read more
-- “Could not connect to Firebase”. Check the projectId is right and that Cloud Firestore has been created in that project. Read more
-- “Could not reach the extension” on the website. The extension is not loaded in this browser, or it was removed with its folder. Load it again from the install page. Read more
+- “Invalid JSON format” when pasting the config. Paste only the config object, braces included, not the surrounding JavaScript. Configure Firebase
+- “Could not connect to Firebase”. Check the projectId is right and that Cloud Firestore has been created in that project. Configure Firebase
+- “Could not reach the extension” on the website. The extension is not loaded in this browser, or it was removed with its folder. Load it again from the install page. The install page
 - Writes fail with “permission denied”. The rules were not published, or you are signed in with a different Google account from the one in the rules.
-- A private channel is missing. SlackVault reads as you, so it only sees private channels you are a member of. Read more
-- Old messages are missing. They were outside your Slack plan’s window before the first sync, and no app can fetch them now. The page on Slack’s own plans explains the window. Read more
-- Search does not find an old message. Search checks the newest 50 messages that fit. Hold it to the channel, or open the channel and scroll. Read more
-- Nothing synced since yesterday. The browser with the extension was closed. Open it; the next run catches up. Read more
-- A new version came out but nothing changed. Unpacked extensions do not update themselves. Load the new build the same way you loaded the first. Read more
+- A private channel is missing. SlackVault reads as you, so it only sees private channels you are a member of. Slack scopes
+- Old messages are missing. They were outside your Slack plan’s window before the first sync, and no app can fetch them now. The page on Slack’s own plans explains the window. Slack’s own plans
+- Search does not find an old message. Search checks the newest 50 messages that fit. Hold it to the channel, or open the channel and scroll. Search and export
+- Nothing synced since yesterday. The browser with the extension was closed. Open it; the next run catches up. Syncing and your archive
+- A new version came out but nothing changed. Unpacked extensions do not update themselves. Load the new build the same way you loaded the first. The browser extension guide
 
 ## Keeping it healthy, a few minutes a week
 
@@ -145,7 +145,7 @@ An archive nobody looks at can stop growing without anyone noticing, usually bec
 - Open the popup or Settings in the web app and read the last sync time. Anything older than a working day means the browser has not been running.
 - Glance at the storage figures in Settings, which split the archive into messages, files and attachments, user profiles, and metadata and indexes.
 - Once a month, open Usage in the Firebase console. Your project’s quota is yours, and Google, not us, bills anything past the free tier.
-- Check the install page now and then: it always carries the current extension build, and an unpacked extension never fetches one by itself. Read more
+- Check the install page now and then: it always carries the current extension build, and an unpacked extension never fetches one by itself. The install page
 
 ## Pausing or leaving cleanly
 
