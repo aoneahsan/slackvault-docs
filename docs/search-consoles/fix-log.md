@@ -3,6 +3,12 @@
 Newest first. One section per issue. The daily audit retests from the Retest block and closes the issue once
 Search Console confirms it. Indexing itself is Google's to report; nothing here says "indexed".
 
+## Lighter first load · 2026-12-23
+
+Status: pending deploy.
+
+SEO-33 and SEO-34, the speed checks. The home page's start-up script goes from 500,585 to 399,645 bytes: React sits in its own file, the code highlighter loads with the first code block, and links on screen are fetched one at a time. Long pages lay out their lower blocks as they come near, and a section link lays out the whole page first so it lands on its heading. Text links are underlined and the light code colours reach 4.5:1. The links that said only “Read more” on the docs home now name the page they open.
+
 ## 2026-12-20 — projects-finalization-record#2: the home-page check
 
 Status: live since 2026-12-20, commit `8a2dcee`, gh-pages `3252835e`. Seen at 1440 and 390; live pages match the build; IndexNow 200.

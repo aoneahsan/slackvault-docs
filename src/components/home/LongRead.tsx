@@ -5,9 +5,26 @@ import Link from '@docusaurus/Link';
 import type { LongBlock, LongItem } from '@site/src/data/home-long';
 import styles from '@site/src/pages/index.module.css';
 
+/** What each linked page is called, so a link says where it goes when it is read on its own. */
+const PAGE_NAMES: Readonly<Record<string, string>> = {
+  '/compare/slack': 'Slack’s own plans',
+  '/guides/browser-extension': 'The browser extension guide',
+  '/guides/firebase-setup': 'Configure Firebase',
+  '/guides/search-and-export': 'Search and export',
+  '/guides/slack-app-setup': 'Create the Slack app',
+  '/guides/syncing-and-archive': 'Syncing and your archive',
+  '/reference/architecture': 'Architecture',
+  '/reference/slack-scopes': 'Slack scopes',
+  'https://slackvault.aoneahsan.com': 'The SlackVault website',
+  'https://slackvault.aoneahsan.com/install': 'The install page',
+  'https://slackvault.aoneahsan.com/docs/firebase-setup': 'Firebase setup on the website',
+};
+
 /** A link to a page in these docs (`to`) or on the product site (`href`). */
 function More({ to }: { to: string }): ReactNode {
-  return to.startsWith('/') ? <Link to={to}>Read more</Link> : <Link href={to}>Read more</Link>;
+  const name = PAGE_NAMES[to];
+  if (!name) throw new Error(`LongRead: no page name for ${to}`);
+  return to.startsWith('/') ? <Link to={to}>{name}</Link> : <Link href={to}>{name}</Link>;
 }
 
 function Item({ item }: { item: LongItem }): ReactNode {

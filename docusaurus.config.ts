@@ -4,6 +4,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 import { OTHER_PLATFORMS } from './src/data/platforms';
 import sitePages from './plugins/site-pages';
 import localPaths from './plugins/local-paths';
+import noGlobalHighlighter from './plugins/no-global-highlighter';
+import reactApart from './plugins/react-apart';
+import {lightCode} from './plugins/light-code';
 
 /** One URL form for this host (SA-P26): GitHub Pages with `trailingSlash: true`, so every address ends in a slash. */
 const SITE_URL = 'https://slackvault-docs.aoneahsan.com';
@@ -175,7 +178,10 @@ const config: Config = {
     ],
   ],
 
+  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
   plugins: [
+    reactApart,
+    noGlobalHighlighter,
     sitePages,
     localPaths,
     // Retired comparison guides keep their old address working.
@@ -297,7 +303,7 @@ const config: Config = {
       copyright: `SlackVault — developed with love by the Zaions team · © ${new Date().getFullYear()} SlackVault`,
     },
     prism: {
-      theme: prismThemes.github,
+      theme: lightCode,
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['bash', 'json', 'typescript', 'javascript', 'yaml', 'diff'],
     },
