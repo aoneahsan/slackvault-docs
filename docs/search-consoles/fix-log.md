@@ -5,7 +5,7 @@ Search Console confirms it. Indexing itself is Google's to report; nothing here 
 
 ## Lighter first load · 2026-12-23
 
-Status: pending deploy.
+Status: live, gh-pages 060a1d36 (main f631bae); 15 files on the live site equal the build.
 
 SEO-33 and SEO-34, the speed checks. The home page's start-up script goes from 500,585 to 399,645 bytes: React sits in its own file, the code highlighter loads with the first code block, and links on screen are fetched one at a time. Long pages lay out their lower blocks as they come near, and a section link lays out the whole page first so it lands on its heading. Text links are underlined and the light code colours reach 4.5:1. The links that said only “Read more” on the docs home now name the page they open.
 
