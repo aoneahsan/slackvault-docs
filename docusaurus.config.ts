@@ -81,6 +81,14 @@ const PUBLISHER_GRAPH = {
 // Product site: https://slackvault.aoneahsan.com
 // ---------------------------------------------------------------------------
 
+// Page counting. The ID comes from a git-ignored `.env` (see `.env.example`); without one nothing is counted.
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // no .env: the site builds without page counting
+}
+const gaMeasurementId = process.env.GA_MEASUREMENT_ID?.trim() ?? '';
+
 const config: Config = {
   title: 'SlackVault Docs',
   tagline: 'Your team’s messages, kept in a database you own.',
@@ -139,6 +147,8 @@ const config: Config = {
   },
   themes: ['@docusaurus/theme-mermaid'],
 
+  customFields: { pageCount: { id: gaMeasurementId } },
+
   presets: [
     [
       'classic',
@@ -178,7 +188,7 @@ const config: Config = {
     ],
   ],
 
-  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
+  clientModules: ['./src/clientModules/pageCount.ts', './src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts'],
   plugins: [
     reactApart,
     noGlobalHighlighter,
