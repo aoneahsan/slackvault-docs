@@ -7,15 +7,15 @@
       "id": "rentparty",
       "name": "Rent Party",
       "category": "web-app",
-      "liveUrl": "https://rentparty.aoneahsan.com",
-      "docsUrl": "https://rentparty-docs.aoneahsan.com"
+      "liveUrl": "https://playrentparty.com",
+      "docsUrl": "https://docs.playrentparty.com"
     },
     {
       "id": "lifewell",
       "name": "LifeWell",
       "category": "web-app",
-      "liveUrl": "https://lifewell.aoneahsan.com",
-      "docsUrl": "https://lifewell-docs.aoneahsan.com"
+      "liveUrl": "https://lifewellapp.com",
+      "docsUrl": "https://docs.lifewellapp.com"
     },
     {
       "id": "native-update",

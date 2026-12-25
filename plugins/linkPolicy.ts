@@ -3,7 +3,7 @@
  * do-follow; every other site gets `nofollow`. One rule for the docs' Markdown links, the comparison facts and the
  * build check (plugins/seo-contract.ts), so they cannot disagree.
  */
-const OWN_HOSTS = ['aoneahsan.com', 'zaions.com', 'trizlink.com'] as const;
+const OWN_HOSTS = ['aoneahsan.com', 'zaions.com', 'trizlink.com', 'lifewellapp.com', 'playrentparty.com', 'nativeupdate.com', 'emporacommerce.com'] as const;
 const OWN_PATHS = [
   'github.com/aoneahsan',
   'linkedin.com/in/aoneahsan',
